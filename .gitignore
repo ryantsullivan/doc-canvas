@@ -1,0 +1,13 @@
+node_modules/
+dist/
+/engine/target/
+coverage/
+playwright-report/
+test-results/
+.doc-canvas/
+*.log
+.DS_Store
+.vite/
+out/
+evals/results/
+*.tsbuildinfo

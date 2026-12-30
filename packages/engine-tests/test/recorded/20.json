@@ -1,0 +1,504 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n[ref]: https://site.example/x \"50% -\"\n\n::::outer\n:::chart{type=line x=\"&amp; C++\" y=v}\n```csv\na,b\n1,2\n```\n:::\n:::inner\n:::diagram{id=x&amp;y}\n![“quoted”](a.svg)\n:::\n:::\n::::\n\n- <details>\n  <summary>!</summary>\n\n  ![alt](img.png)<me@site.example>\n\n  </details>\n- _ _ _\n- $$\n  x^2\n  $$\n",
+  "notes/b.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n---\ntitle: Expense approvals\nstatus: :::aft\n---\n\n# Expense approvals\n\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n## Lists\n\n- One\n- Two\n  - Nested\n- Three\n\n1. First\n\n2. Second\n\n3. Loose third\n\n- [ ] Open task\n- [x] Done task\n\n> A quote\n> over two lines.\n\n> [!NOTE]\n> Callouts render in GitHub.\n\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\n```ts\nconst x: number = 1;\n```\n\n---\n\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n![A diagram](docs/img.png)\n\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n[^1]: The note.\n\n$$\nE = mc^2\n$$\n\n<details>\n<summary>More detail</summary>\n\nHidden **text**.\n\n</details>\n\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n```\n:::\n\n:::embed{src=costs.sheet kind=sheet view=\"Unit costs!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n[ref]: https://example.com\n\nSome <mark>highlighted</mar text and a line\\\nbreak.\n\nTime is 10:30 and note:this stays text.\n\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)\n\n",
+  "c.markdown": "# The plan\n\n<!-- a comment -->\n"
+ },
+ "steps": [
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "a.md",
+    "id": "flow",
+    "module": "import { Funnel } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst stages = [\n  { id: 'visits', label: 'Visited the site', value: 48200 },\n  { id: 'installs', label: 'Installed the plugin', value: 9640 },\n  { id: 'first-doc', label: 'Opened a document', note: 'Within a day', value: 6120 },\n  { id: 'diagram', label: 'Drew a diagram', value: 2210 },\n  { id: 'weekly', label: 'Weekly users', value: 1480 },\n];\n\nexport default function Activation() {\n  return <Funnel stages={stages} title=\"Activation funnel\" />;\n}\n",
+    "alt": "What it shows"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"id\":\"flow\",\"blockId\":\"<b0>\",\"width\":720,\"height\":328,\"labels\":15}",
+    "Drew flow (720×328). Call look with its block id to check labels and spacing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":4,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b1> -->\n# The plan\n\n<!-- bid:<b2> -->\n[ref]: https://site.example/x \"50% -\"\n\n<!-- bid:<b3> -->\n::::outer\n:::chart{type=line x=\"&amp; C++\" y=v}\n```csv\na,b\n1,2\n```\n:::\n:::inner\n:::diagram{id=x&amp;y}\n![“quoted”](a.svg)\n:::\n:::\n::::\n\n<!-- bid:<b4> -->\n* <details>\n  <summary>!</summary>\n\n  ![alt](img.png)<me@site.example>\n\n  </details>\n\n* ---\n\n* $$\n  x^2\n  $$\n\n<!-- bid:<b0> -->\n:::diagram{id=flow}\n![What it shows](a.canvas/diagrams/flow.945de593.svg)\n:::\n\nOpen comments:\n- <c5> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c5>.json": "{\n  \"id\": \"<c5>\",\n  \"threadId\": \"<c5>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n￼\\n￼\\n\\n!\\n￼me@site.example\\n\\n￼\\n\\n￼\\n￼\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.canvas/diagrams/flow.945de593.jsx": "import { Funnel } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst stages = [\n  { id: 'visits', label: 'Visited the site', value: 48200 },\n  { id: 'installs', label: 'Installed the plugin', value: 9640 },\n  { id: 'first-doc', label: 'Opened a document', note: 'Within a day', value: 6120 },\n  { id: 'diagram', label: 'Drew a diagram', value: 2210 },\n  { id: 'weekly', label: 'Weekly users', value: 1480 },\n];\n\nexport default function Activation() {\n  return <Funnel stages={stages} title=\"Activation funnel\" />;\n}\n",
+    "a.canvas/diagrams/flow.945de593.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"720\" height=\"328\" viewBox=\"0 0 720 328\" role=\"img\" aria-label=\"Activation funnel\" font-family=\"Inter, ui-sans-serif, system-ui, sans-serif\" data-diagram=\"\"><title>Activation funnel</title><g data-layout=\"funnel\" transform=\"translate(16 16)\"><polygon data-anchor=\"visits.join\" points=\"144,36 624,36 432,68 336,68\" fill=\"#e8e6e1\"></polygon><polygon data-anchor=\"installs.join\" points=\"336,100 432,100 414.48,132 353.53,132\" fill=\"#e8e6e1\"></polygon><polygon data-anchor=\"first-doc.join\" points=\"353.53,164 414.48,164 395.01,196 373,196\" fill=\"#e8e6e1\"></polygon><polygon data-anchor=\"diagram.join\" points=\"373,228 395.01,228 391.37,260 376.63,260\" fill=\"#e8e6e1\"></polygon><g data-anchor=\"visits\"><rect x=\"144\" y=\"4\" width=\"480\" height=\"32\" rx=\"2\" fill=\"#257de0\"></rect><text data-label=\"visits\" x=\"0\" y=\"24.35\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Visited the site</text><text data-label=\"visits.value\" x=\"688\" y=\"24.35\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1f1e1c\">48,200</text><text data-label=\"visits.conversion\" x=\"688\" y=\"55.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" fill=\"#5f5d58\">↓ 20%</text></g><g data-anchor=\"installs\"><rect x=\"336\" y=\"68\" width=\"96\" height=\"32\" rx=\"2\" fill=\"#257de0\"></rect><text data-label=\"installs\" x=\"0\" y=\"88.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Installed the plugin</text><text data-label=\"installs.value\" x=\"688\" y=\"88.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1f1e1c\">9,640</text><text data-label=\"installs.conversion\" x=\"688\" y=\"119.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" fill=\"#5f5d58\">↓ 63%</text></g><g data-anchor=\"first-doc\"><rect x=\"353.53\" y=\"132\" width=\"60.95\" height=\"32\" rx=\"2\" fill=\"#257de0\"></rect><text data-label=\"first-doc\" x=\"0\" y=\"143.6\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Opened a document</text><text data-label=\"first-doc.note\" x=\"0\" y=\"161.52\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" fill=\"#5f5d58\">Within a day</text><text data-label=\"first-doc.value\" x=\"688\" y=\"152.35\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1f1e1c\">6,120</text><text data-label=\"first-doc.conversion\" x=\"688\" y=\"183.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" fill=\"#5f5d58\">↓ 36%</text></g><g data-anchor=\"diagram\"><rect x=\"373\" y=\"196\" width=\"22.01\" height=\"32\" rx=\"2\" fill=\"#257de0\"></rect><text data-label=\"diagram\" x=\"0\" y=\"216.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Drew a diagram</text><text data-label=\"diagram.value\" x=\"688\" y=\"216.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1f1e1c\">2,210</text><text data-label=\"diagram.conversion\" x=\"688\" y=\"247.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" fill=\"#5f5d58\">↓ 67%</text></g><g data-anchor=\"weekly\"><rect x=\"376.63\" y=\"260\" width=\"14.74\" height=\"32\" rx=\"2\" fill=\"#257de0\"></rect><text data-label=\"weekly\" x=\"0\" y=\"280.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Weekly users</text><text data-label=\"weekly.value\" x=\"688\" y=\"280.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1f1e1c\">1,480</text></g></g></svg>\n",
+    "a.md": "# The plan\n\n[ref]: https://site.example/x \"50% -\"\n\n::::outer\n:::chart{type=line x=\"&amp; C++\" y=v}\n```csv\na,b\n1,2\n```\n:::\n:::inner\n:::diagram{id=x&amp;y}\n![“quoted”](a.svg)\n:::\n:::\n::::\n\n- <details>\n  <summary>!</summary>\n\n  ![alt](img.png)<me@site.example>\n\n  </details>\n- _ _ _\n- $$\n  x^2\n  $$\n\n:::diagram{id=flow}\n![What it shows](a.canvas/diagrams/flow.945de593.svg)\n:::\n"
+   }
+  },
+  {
+   "call": "POST /diagram/label",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "file": "new-flow",
+     "label": "none",
+     "text": ""
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"That document is not open.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b15> -->\n# The plan\n\n<!-- bid:<b16> -->\n<!-- a comment -->"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /kits",
+   "arguments": {
+    "body": {
+     "active": "none"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No kit named none is installed.\"}"
+   ]
+  },
+  {
+   "call": "reply",
+   "arguments": {
+    "path": "a.md",
+    "threadId": "<c9>",
+    "body": "Done."
+   },
+   "answer": [
+    "error",
+    "No comment thread <c9> in a.md."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":4,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b1> -->\n# The plan\n\n<!-- bid:<b2> -->\n[ref]: https://site.example/x \"50% -\"\n\n<!-- bid:<b3> -->\n::::outer\n:::chart{type=line x=\"&amp; C++\" y=v}\n```csv\na,b\n1,2\n```\n:::\n:::inner\n:::diagram{id=x&amp;y}\n![“quoted”](a.svg)\n:::\n:::\n::::\n\n<!-- bid:<b4> -->\n* <details>\n  <summary>!</summary>\n\n  ![alt](img.png)<me@site.example>\n\n  </details>\n\n* ---\n\n* $$\n  x^2\n  $$\n\n<!-- bid:<b0> -->\n:::diagram{id=flow}\n![What it shows](a.canvas/diagrams/flow.945de593.svg)\n:::\n\nOpen comments:\n- <c5> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "import_review",
+   "arguments": {
+    "path": "a.md",
+    "file": "no.json"
+   },
+   "answer": [
+    "error",
+    "There is no review file at no.json."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":4,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b1> -->\n# The plan\n\n<!-- bid:<b2> -->\n[ref]: https://site.example/x \"50% -\"\n\n<!-- bid:<b3> -->\n::::outer\n:::chart{type=line x=\"&amp; C++\" y=v}\n```csv\na,b\n1,2\n```\n:::\n:::inner\n:::diagram{id=x&amp;y}\n![“quoted”](a.svg)\n:::\n:::\n::::\n\n<!-- bid:<b4> -->\n* <details>\n  <summary>!</summary>\n\n  ![alt](img.png)<me@site.example>\n\n  </details>\n\n* ---\n\n* $$\n  x^2\n  $$\n\n<!-- bid:<b0> -->\n:::diagram{id=flow}\n![What it shows](a.canvas/diagrams/flow.945de593.svg)\n:::\n\nOpen comments:\n- <c5> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /diagram/label",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "file": "flow.00000000",
+     "label": "none",
+     "text": "New words"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No diagram in that document uses that file.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b15> -->\n# The plan\n\n<!-- bid:<b16> -->\n<!-- a comment -->"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /docs",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md",
+     "template": "blank"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"path\":\"notes/b.md\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":92,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b17> -->\n# The plan\n\n<!-- bid:<b18> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b19> -->\n---\n\n<!-- bid:<b20> -->\ntitle: Expense approvals\nstatus: :::aft\n--------------\n\n<!-- bid:<b21> -->\n# Expense approvals\n\n<!-- bid:<b22> -->\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n<!-- bid:<b23> -->\n## Lists\n\n<!-- bid:<b24> -->\n- One\n- Two\n  - Nested\n- Three\n\n<!-- bid:<b25> -->\n1. First\n\n2. Second\n\n3. Loose third\n\n<!-- bid:<b26> -->\n- [ ] Open task\n- [x] Done task\n\n<!-- bid:<b27> -->\n> A quote\n> over two lines.\n\n<!-- bid:<b28> -->\n> [!NOTE]\n> Callouts render in GitHub.\n\n<!-- bid:<b29> -->\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\n<!-- bid:<b30> -->\n```ts\nconst x: number = 1;\n```\n\n<!-- bid:<b31> -->\n---\n\n<!-- bid:<b32> -->\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n<!-- bid:<b33> -->\n![A diagram](docs/img.png)\n\n<!-- bid:<b34> -->\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n<!-- bid:<b35> -->\n[^1]: The note.\n\n<!-- bid:<b36> -->\n$$\nE = mc^2\n$$\n\n<!-- bid:<b37> -->\n<details>\n<summary>More detail</summary>\n\nHidden **text**.\n\n</details>\n\n<!-- bid:<b38> -->\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b39> -->\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n```\n:::\n\n<!-- bid:<b40> -->\n:::embed{src=costs.sheet kind=sheet view=\"Unit costs!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n<!-- bid:<b41> -->\n[ref]: https://example.com\n\n<!-- bid:<b42> -->\nSome <mark>highlighted\\</mar text and a line\\\nbreak.</mark>\n\n<!-- bid:<b43> -->\nTime is 10:30 and note:this stays text.\n\n<!-- bid:<b44> -->\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "chart",
+    "src": "no.csv",
+    "x": "Month",
+    "chartType": "line"
+   },
+   "answer": [
+    "error",
+    "There is no file at no.csv."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b15> -->\n# The plan\n\n<!-- bid:<b16> -->\n<!-- a comment -->"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "notes/b.md",
+    "find": "\"50%",
+    "replace": "~~<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">   \nnext &#x41;&#0;~~ _[^1]the … 😀 … ~ café[http://site.example/(x) 日本語 #tag][ref]***— …***_ _** **[&amp;](https://site.example/é)_",
+    "reason": " Clearer "
+   },
+   "answer": [
+    "error",
+    "\"\"50%\" is not in the doc. Read the doc again and quote its text exactly."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":92,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b17> -->\n# The plan\n\n<!-- bid:<b18> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b19> -->\n---\n\n<!-- bid:<b20> -->\ntitle: Expense approvals\nstatus: :::aft\n--------------\n\n<!-- bid:<b21> -->\n# Expense approvals\n\n<!-- bid:<b22> -->\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n<!-- bid:<b23> -->\n## Lists\n\n<!-- bid:<b24> -->\n- One\n- Two\n  - Nested\n- Three\n\n<!-- bid:<b25> -->\n1. First\n\n2. Second\n\n3. Loose third\n\n<!-- bid:<b26> -->\n- [ ] Open task\n- [x] Done task\n\n<!-- bid:<b27> -->\n> A quote\n> over two lines.\n\n<!-- bid:<b28> -->\n> [!NOTE]\n> Callouts render in GitHub.\n\n<!-- bid:<b29> -->\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\n<!-- bid:<b30> -->\n```ts\nconst x: number = 1;\n```\n\n<!-- bid:<b31> -->\n---\n\n<!-- bid:<b32> -->\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n<!-- bid:<b33> -->\n![A diagram](docs/img.png)\n\n<!-- bid:<b34> -->\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n<!-- bid:<b35> -->\n[^1]: The note.\n\n<!-- bid:<b36> -->\n$$\nE = mc^2\n$$\n\n<!-- bid:<b37> -->\n<details>\n<summary>More detail</summary>\n\nHidden **text**.\n\n</details>\n\n<!-- bid:<b38> -->\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b39> -->\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n```\n:::\n\n<!-- bid:<b40> -->\n:::embed{src=costs.sheet kind=sheet view=\"Unit costs!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n<!-- bid:<b41> -->\n[ref]: https://example.com\n\n<!-- bid:<b42> -->\nSome <mark>highlighted\\</mar text and a line\\\nbreak.</mark>\n\n<!-- bid:<b43> -->\nTime is 10:30 and note:this stays text.\n\n<!-- bid:<b44> -->\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "a.md",
+    "id": "nothing",
+    "find": "label",
+    "replace": "",
+    "mode": "suggest"
+   },
+   "answer": [
+    "error",
+    "a.md has no diagram with id nothing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":4,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b1> -->\n# The plan\n\n<!-- bid:<b2> -->\n[ref]: https://site.example/x \"50% -\"\n\n<!-- bid:<b3> -->\n::::outer\n:::chart{type=line x=\"&amp; C++\" y=v}\n```csv\na,b\n1,2\n```\n:::\n:::inner\n:::diagram{id=x&amp;y}\n![“quoted”](a.svg)\n:::\n:::\n::::\n\n<!-- bid:<b4> -->\n* <details>\n  <summary>!</summary>\n\n  ![alt](img.png)<me@site.example>\n\n  </details>\n\n* ---\n\n* $$\n  x^2\n  $$\n\n<!-- bid:<b0> -->\n:::diagram{id=flow}\n![What it shows](a.canvas/diagrams/flow.945de593.svg)\n:::\n\nOpen comments:\n- <c5> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "comment",
+   "arguments": {
+    "path": "notes/b.md",
+    "body": "Is this right?",
+    "find": "Expense approvals"
+   },
+   "answer": [
+    "error",
+    "\"Expense approvals\" appears 2 times. Quote a few more words so it is unique, or use blockId."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":92,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b17> -->\n# The plan\n\n<!-- bid:<b18> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b19> -->\n---\n\n<!-- bid:<b20> -->\ntitle: Expense approvals\nstatus: :::aft\n--------------\n\n<!-- bid:<b21> -->\n# Expense approvals\n\n<!-- bid:<b22> -->\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n<!-- bid:<b23> -->\n## Lists\n\n<!-- bid:<b24> -->\n- One\n- Two\n  - Nested\n- Three\n\n<!-- bid:<b25> -->\n1. First\n\n2. Second\n\n3. Loose third\n\n<!-- bid:<b26> -->\n- [ ] Open task\n- [x] Done task\n\n<!-- bid:<b27> -->\n> A quote\n> over two lines.\n\n<!-- bid:<b28> -->\n> [!NOTE]\n> Callouts render in GitHub.\n\n<!-- bid:<b29> -->\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\n<!-- bid:<b30> -->\n```ts\nconst x: number = 1;\n```\n\n<!-- bid:<b31> -->\n---\n\n<!-- bid:<b32> -->\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n<!-- bid:<b33> -->\n![A diagram](docs/img.png)\n\n<!-- bid:<b34> -->\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n<!-- bid:<b35> -->\n[^1]: The note.\n\n<!-- bid:<b36> -->\n$$\nE = mc^2\n$$\n\n<!-- bid:<b37> -->\n<details>\n<summary>More detail</summary>\n\nHidden **text**.\n\n</details>\n\n<!-- bid:<b38> -->\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b39> -->\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n```\n:::\n\n<!-- bid:<b40> -->\n:::embed{src=costs.sheet kind=sheet view=\"Unit costs!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n<!-- bid:<b41> -->\n[ref]: https://example.com\n\n<!-- bid:<b42> -->\nSome <mark>highlighted\\</mar text and a line\\\nbreak.</mark>\n\n<!-- bid:<b43> -->\nTime is 10:30 and note:this stays text.\n\n<!-- bid:<b44> -->\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "a.md",
+    "id": "new-flow",
+    "find": "tone: 'accent'",
+    "replace": "title=\"New ",
+    "reason": " Clearer ",
+    "mode": "direct"
+   },
+   "answer": [
+    "error",
+    "a.md has no diagram with id new-flow."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":4,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b1> -->\n# The plan\n\n<!-- bid:<b2> -->\n[ref]: https://site.example/x \"50% -\"\n\n<!-- bid:<b3> -->\n::::outer\n:::chart{type=line x=\"&amp; C++\" y=v}\n```csv\na,b\n1,2\n```\n:::\n:::inner\n:::diagram{id=x&amp;y}\n![“quoted”](a.svg)\n:::\n:::\n::::\n\n<!-- bid:<b4> -->\n* <details>\n  <summary>!</summary>\n\n  ![alt](img.png)<me@site.example>\n\n  </details>\n\n* ---\n\n* $$\n  x^2\n  $$\n\n<!-- bid:<b0> -->\n:::diagram{id=flow}\n![What it shows](a.canvas/diagrams/flow.945de593.svg)\n:::\n\nOpen comments:\n- <c5> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "open_doc",
+   "arguments": {
+    "path": "x.y.md",
+    "template": "none"
+   },
+   "answer": [
+    "error",
+    "No template named none. Templates: team, memo, meeting-notes, project-plan, prd, design-doc, adr, runbook."
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "notes/b.md",
+    "find": "x^2",
+    "replace": ":name[label]{key=value}",
+    "reason": " Clearer ",
+    "mode": "suggest"
+   },
+   "answer": [
+    "error",
+    "\"x^2\" is not in the doc. Read the doc again and quote its text exactly."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":92,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b17> -->\n# The plan\n\n<!-- bid:<b18> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b19> -->\n---\n\n<!-- bid:<b20> -->\ntitle: Expense approvals\nstatus: :::aft\n--------------\n\n<!-- bid:<b21> -->\n# Expense approvals\n\n<!-- bid:<b22> -->\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n<!-- bid:<b23> -->\n## Lists\n\n<!-- bid:<b24> -->\n- One\n- Two\n  - Nested\n- Three\n\n<!-- bid:<b25> -->\n1. First\n\n2. Second\n\n3. Loose third\n\n<!-- bid:<b26> -->\n- [ ] Open task\n- [x] Done task\n\n<!-- bid:<b27> -->\n> A quote\n> over two lines.\n\n<!-- bid:<b28> -->\n> [!NOTE]\n> Callouts render in GitHub.\n\n<!-- bid:<b29> -->\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\n<!-- bid:<b30> -->\n```ts\nconst x: number = 1;\n```\n\n<!-- bid:<b31> -->\n---\n\n<!-- bid:<b32> -->\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n<!-- bid:<b33> -->\n![A diagram](docs/img.png)\n\n<!-- bid:<b34> -->\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n<!-- bid:<b35> -->\n[^1]: The note.\n\n<!-- bid:<b36> -->\n$$\nE = mc^2\n$$\n\n<!-- bid:<b37> -->\n<details>\n<summary>More detail</summary>\n\nHidden **text**.\n\n</details>\n\n<!-- bid:<b38> -->\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b39> -->\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n```\n:::\n\n<!-- bid:<b40> -->\n:::embed{src=costs.sheet kind=sheet view=\"Unit costs!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n<!-- bid:<b41> -->\n[ref]: https://example.com\n\n<!-- bid:<b42> -->\nSome <mark>highlighted\\</mar text and a line\\\nbreak.</mark>\n\n<!-- bid:<b43> -->\nTime is 10:30 and note:this stays text.\n\n<!-- bid:<b44> -->\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b45>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b46>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b47>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.md": "# The plan\n\n[ref]: https://site.example/x \"50% -\"\n\n::::outer\n:::chart{type=line x=\"&amp; C++\" y=v}\n```csv\na,b\n1,2\n```\n:::\n:::inner\n:::diagram{id=x&amp;y}\n![“quoted”](a.svg)\n:::\n:::\n::::\n\n- <details>\n  <summary>!</summary>\n\n  ![alt](img.png)<me@site.example>\n\n  </details>\n- _ _ _\n- $$\n  x^2\n  $$\n\n:::diagram{id=flow}\n![What it shows](a.canvas/diagrams/flow.945de593.svg)\n:::\n\nThe end\n",
+  "c.markdown": "# The plan\n\n<!-- a comment -->\n\nThe end\n",
+  "notes/b.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n---\ntitle: Expense approvals\nstatus: :::aft\n---\n\n# Expense approvals\n\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n## Lists\n\n- One\n- Two\n  - Nested\n- Three\n\n1. First\n\n2. Second\n\n3. Loose third\n\n- [ ] Open task\n- [x] Done task\n\n> A quote\n> over two lines.\n\n> [!NOTE]\n> Callouts render in GitHub.\n\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\n```ts\nconst x: number = 1;\n```\n\n---\n\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n![A diagram](docs/img.png)\n\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n[^1]: The note.\n\n$$\nE = mc^2\n$$\n\n<details>\n<summary>More detail</summary>\n\nHidden **text**.\n\n</details>\n\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n```\n:::\n\n:::embed{src=costs.sheet kind=sheet view=\"Unit costs!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n[ref]: https://example.com\n\nSome <mark>highlighted</mar text and a line\\\nbreak.\n\nTime is 10:30 and note:this stays text.\n\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)\n\nThe end\n"
+ }
+}

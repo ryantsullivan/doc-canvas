@@ -1,0 +1,508 @@
+{
+ "documents": {
+  "a.md": "",
+  "notes/b.md": "# The plan\n\n::leaf[\\* x < www.a.b=b}\n\n\n[r-://site.example/x \"5 0% gamma\"",
+  "c.markdown": ""
+ },
+ "steps": [
+  {
+   "call": "POST /export",
+   "arguments": {
+    "query": {
+     "doc": "c.markdown",
+     "format": "docx",
+     "anyway": "1"
+    },
+    "body": ""
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"That document is not open.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /history/restore",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b11> -->\n\n\nOpen comments:\n- <c1> on \"The plan\" (that text has changed or is gone) [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "get_selection",
+   "arguments": {
+    "path": "a.md"
+   },
+   "answer": [
+    "{\"selection\":null}",
+    "Nobody has the canvas open with a cursor in a doc right now."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b11> -->\n\n\nOpen comments:\n- <c1> on \"The plan\" (that text has changed or is gone) [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "import_review",
+   "arguments": {
+    "path": "c.markdown",
+    "file": "reviews/one.json"
+   },
+   "answer": [
+    "error",
+    "This review is for a.md, not c.markdown."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "GET /workspace",
+   "arguments": {},
+   "answer": [
+    "200 application/json",
+    "{\"docs\":[{\"openSuggestions\":0,\"openThreads\":1,\"path\":\"a.md\",\"reviewState\":\"draft\",\"title\":\"a\",\"updatedAt\":\"<time>\"},{\"openSuggestions\":0,\"openThreads\":0,\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"title\":\"c\",\"updatedAt\":\"<time>\"},{\"openSuggestions\":0,\"openThreads\":0,\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"title\":\"The plan\",\"updatedAt\":\"<time>\"},{\"openSuggestions\":0,\"openThreads\":0,\"path\":\"old.md\",\"reviewState\":\"draft\",\"title\":\"Caf�\",\"updatedAt\":\"<time>\"}],\"frame\":\"the frames\",\"person\":null,\"root\":\"the folder\"}"
+   ]
+  },
+  {
+   "call": "comment",
+   "arguments": {
+    "path": "notes/b.md",
+    "body": "Is this right?",
+    "find": "a.md · draft ·"
+   },
+   "answer": [
+    "error",
+    "\"a.md · draft ·\" is not in the doc. Read the doc again and quote its text exactly."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":10,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b12> -->\n# The plan\n\n<!-- bid:<b13> -->\n:\\:leaf\\[\\* x < [www.a.b=b](http://www.a.b=b)}\n\n<!-- bid:<b14> -->\n\\[r-://site.example/x \"5 0% gamma\""
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "a.md",
+    "find": "@name",
+    "replace": "__[&copy; +](<a b> \"AT&T\")[^1]  \nnext__",
+    "reason": "Shorter"
+   },
+   "answer": [
+    "error",
+    "\"@name\" is not in the doc. Read the doc again and quote its text exactly."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b11> -->\n\n\nOpen comments:\n- <c1> on \"The plan\" (that text has changed or is gone) [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft",
+    "decision": " "
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":10,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b12> -->\n# The plan\n\n<!-- bid:<b13> -->\n:\\:leaf\\[\\* x < [www.a.b=b](http://www.a.b=b)}\n\n<!-- bid:<b14> -->\n\\[r-://site.example/x \"5 0% gamma\""
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "check",
+   "arguments": {
+    "path": "notes/b.md"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"ok\":true,\"blocking\":0,\"warnings\":0,\"notes\":0,\"findings\":[]}",
+    "Checks for notes/b.md: No problems found.\n\nNothing blocks an export."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":10,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b12> -->\n# The plan\n\n<!-- bid:<b13> -->\n:\\:leaf\\[\\* x < [www.a.b=b](http://www.a.b=b)}\n\n<!-- bid:<b14> -->\n\\[r-://site.example/x \"5 0% gamma\""
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "a.md",
+    "blockId": [
+     "<b13>",
+     "<b13>"
+    ],
+    "replace": "::leaf[www.site.example]{a=b}\n\n[^note]: :::chart{type=line x=\"-\" y=v}\n    ```csv\n    a,b\n    1,2\n    ```\n    :::\n\n    ##### :name{.class #id}&#x41;&#0;<kbd>Ctrl</kbd>",
+    "reason": "Shorter"
+   },
+   "answer": [
+    "error",
+    "No block with id <b13>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b11> -->\n\n\nOpen comments:\n- <c1> on \"The plan\" (that text has changed or is gone) [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "notes/b.md",
+    "id": "A flow",
+    "module": "import { Timeline } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst events = [\n  { id: 'kickoff', label: 'Kick-off', date: 'Jan 8' },\n  { id: 'schema', label: 'Schema frozen', date: 'Feb 2', note: 'Round trip green' },\n  { id: 'alpha', label: 'Internal alpha', date: 'Mar 15' },\n  { id: 'diagrams', label: 'Diagrams land', date: 'Apr 20', note: 'Kit and layouts' },\n  { id: 'beta', label: 'Public beta', date: 'Jun 1' },\n  { id: 'launch', label: 'Launch', date: 'Sep 9' },\n];\n\nexport default function Milestones() {\n  return (<Timeline events={events} title=\"Milestones this year\" />;\n}\n",
+    "after": "end",
+    "reason": "Shorter",
+    "mode": "suggest"
+   },
+   "answer": [
+    "error",
+    "A diagram id is lower-case letters, digits and dashes, up to 48 characters (like \"signup-flow\")."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":10,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b12> -->\n# The plan\n\n<!-- bid:<b13> -->\n:\\:leaf\\[\\* x < [www.a.b=b](http://www.a.b=b)}\n\n<!-- bid:<b14> -->\n\\[r-://site.example/x \"5 0% gamma\""
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "import_review",
+   "arguments": {
+    "path": "a.md",
+    "file": "no.json"
+   },
+   "answer": [
+    "error",
+    "There is no review file at no.json."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b11> -->\n\n\nOpen comments:\n- <c1> on \"The plan\" (that text has changed or is gone) [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /history/restore",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":10,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b12> -->\n# The plan\n\n<!-- bid:<b13> -->\n:\\:leaf\\[\\* x < [www.a.b=b](http://www.a.b=b)}\n\n<!-- bid:<b14> -->\n\\[r-://site.example/x \"5 0% gamma\""
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /mermaid/convert",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "bid": "<b11>"
+    }
+   },
+   "answer": [
+    "409 application/json",
+    "{\"error\":\"That block is gone or is no longer a Mermaid chart.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b11> -->\n\n\nOpen comments:\n- <c1> on \"The plan\" (that text has changed or is gone) [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b15>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b16>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b17>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.md": "The end\n",
+  "c.markdown": "The end\n",
+  "notes/b.md": "# The plan\n\n::leaf[\\* x < www.a.b=b}\n\n\n[r-://site.example/x \"5 0% gamma\"\n\nThe end\n"
+ }
+}

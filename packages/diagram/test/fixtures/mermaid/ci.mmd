@@ -1,0 +1,8 @@
+flowchart LR
+  push([Push to main]) --> lint[Lint and format]
+  lint --> test[Unit tests]
+  test --> build[Build bundle]
+  build --> e2e[End-to-end tests]
+  e2e --> deploy[(Deploy to staging)]
+  test -. flaky .-> retry[Retry once]
+  retry --> test

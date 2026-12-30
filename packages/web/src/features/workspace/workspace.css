@@ -1,0 +1,299 @@
+/* A page that is not a doc: the one for a link that opens nothing */
+.dc-workspace {
+  max-width: var(--measure-page);
+  margin: var(--space-8) auto;
+  padding: 0 var(--space-5);
+}
+.dc-workspace h1 {
+  font-family: var(--font-serif);
+  font-size: var(--size-h2);
+  font-weight: 600;
+}
+/* A link to a doc that is not there */
+.dc-missing p {
+  margin: var(--space-3) 0 var(--space-5);
+  color: var(--color-text-muted);
+}
+.dc-missing-path {
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.dc-missing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Quick switcher */
+.dc-switcher-badge {
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dc-switcher-badge[data-state='in-review'] {
+  background: var(--color-comment);
+  color: var(--color-text);
+}
+.dc-switcher-badge[data-state='approved'] {
+  background: var(--color-insert-soft);
+  color: var(--color-text);
+}
+.dc-switcher-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: color-mix(in srgb, var(--color-canvas) 55%, transparent);
+  backdrop-filter: blur(2px);
+  animation: dc-fade-in var(--duration-fast) var(--easing-standard);
+}
+.dc-switcher {
+  position: fixed;
+  top: 14vh;
+  left: 50%;
+  z-index: 71;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, calc(100vw - 32px));
+  max-height: 64vh;
+  transform: translateX(-50%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  animation: dc-fade-in var(--duration-fast) var(--easing-standard);
+}
+.dc-switcher:focus {
+  outline: none;
+}
+.dc-switcher-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-faint);
+}
+.dc-switcher-input {
+  flex: 1;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--size-md);
+  outline: none;
+}
+.dc-switcher-input::placeholder {
+  color: var(--color-text-faint);
+}
+.dc-switcher-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-1);
+  overflow-y: auto;
+}
+.dc-switcher-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.dc-switcher-option[aria-selected='true'] {
+  background: var(--color-surface-hover);
+}
+.dc-switcher-icon {
+  flex: none;
+  color: var(--color-text-faint);
+}
+.dc-switcher-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.dc-switcher-title,
+.dc-switcher-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-switcher-title {
+  color: var(--color-text);
+  font-size: var(--size-md);
+}
+.dc-switcher-path {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+.dc-switcher-empty {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.dc-switcher-footer {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-switcher,
+  .dc-switcher-overlay {
+    animation: none;
+  }
+}
+
+/* ---------- New document ---------- */
+
+.dc-newdoc {
+  top: 8vh;
+  max-height: 84vh;
+  padding: var(--space-5) var(--space-5) 0;
+  overflow-y: auto;
+}
+.dc-newdoc-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--size-h4);
+  font-weight: 600;
+}
+.dc-newdoc-form {
+  display: flex;
+  flex-direction: column;
+}
+/* What the keyboard reaches stops above the footer. */
+:is(.dc-newdoc-form input, .dc-newdoc-template) {
+  scroll-margin-block: var(--space-2) calc(var(--dc-newdoc-footer) + var(--space-2));
+}
+.dc-newdoc-field {
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-weight: 500;
+}
+.dc-newdoc-input {
+  height: 36px;
+  margin-bottom: var(--space-4);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--size-md);
+}
+.dc-newdoc-input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.dc-newdoc-input[aria-invalid] {
+  border-color: var(--color-danger);
+}
+.dc-newdoc-brief {
+  height: auto;
+  margin-bottom: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+}
+.dc-newdoc-about {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.dc-newdoc-path {
+  font-family: var(--font-mono);
+  font-size: var(--size-sm);
+}
+.dc-newdoc-templates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  border: 0;
+}
+.dc-newdoc-templates legend {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-1);
+}
+.dc-newdoc-template {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.dc-newdoc-template:hover {
+  background: var(--color-surface-hover);
+}
+.dc-newdoc-template[data-checked] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+.dc-newdoc-template input.dc-radio {
+  margin: 3px 0 0;
+}
+.dc-newdoc-template:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.dc-newdoc-template-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dc-newdoc-template-title {
+  font-weight: 500;
+}
+.dc-newdoc-template-desc {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.dc-newdoc-error {
+  margin: 0 0 var(--space-3);
+  color: var(--color-danger);
+  font-size: var(--size-sm);
+}
+.dc-newdoc-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* In sight however long the list of templates is. */
+.dc-newdoc-footer {
+  position: sticky;
+  bottom: 0;
+  margin: 0 calc(-1 * var(--space-5));
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+}
+.dc-newdoc-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* Above the page of all documents, whose own controls are where a notice lies over a document */
+.dc-kept-words .dc-connection-banner-slot {
+  position: static;
+}
+.dc-kept-words .dc-connection-banner {
+  margin: var(--space-5) var(--space-5) 0;
+}

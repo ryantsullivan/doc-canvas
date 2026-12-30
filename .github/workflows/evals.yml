@@ -1,0 +1,66 @@
+name: Evals
+
+# Runs the document task suite against a Claude model with the plugin's tools mocked. It costs API
+# credit, so it runs on demand: when a new model ships, or before a release.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model for the agent under test
+        required: true
+        default: claude-sonnet-5-5
+      tag:
+        description: Only cases with this tag (smoke or full); empty runs every case
+        required: false
+        default: smoke
+      runs:
+        description: Runs per case
+        required: false
+        default: '3'
+
+jobs:
+  evals:
+    name: claude plugin eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global @anthropic-ai/claude-code@2.1.353
+      - name: Evals dry run
+        run: node scripts/check-evals.mjs .
+      - uses: pnpm/action-setup@v4
+      # The suite answers every tool from evals/mocks/, but the hooks want a plugin that is built.
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Assemble the plugin tree
+        run: node scripts/assemble-plugin.mjs --out out/plugin
+      - name: Look for an API key
+        id: key
+        env:
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: echo "present=$([ -n "$KEY" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Run the suite
+        if: steps.key.outputs.present == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          TAG: ${{ inputs.tag }}
+          RUNS: ${{ inputs.runs }}
+        run: |
+          args=(--trust-plugin --scaffold --allow-tools Edit Write --model "$MODEL"
+            --judge-model claude-haiku-5-5 --runs "$RUNS" --threshold 0.8 --no-publish
+            --max-cost-usd 25 --json out/eval-results.json)
+          if [ -n "$TAG" ]; then args+=(--tag "$TAG"); fi
+          claude plugin eval out/plugin "${args[@]}"
+      - name: No API key
+        if: steps.key.outputs.present != 'true'
+        run: echo "Add an ANTHROPIC_API_KEY repository secret to run the suite; the dry run above passed."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: out/eval-results.json
+          if-no-files-found: ignore

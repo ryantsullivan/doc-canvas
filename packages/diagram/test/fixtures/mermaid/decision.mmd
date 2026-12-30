@@ -1,0 +1,12 @@
+---
+title: Should we ship it
+---
+graph TD
+  start([Pull request opened]) --> review{Approved?}
+  review -->|Yes| checks{Checks green?}
+  review -->|No| fix[Address comments]
+  fix --> review
+  checks -->|Yes| merge[Merge]
+  checks -->|No| debug[Fix the build]
+  debug --> checks
+  merge --> done((Done))

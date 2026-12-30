@@ -1,0 +1,12 @@
+dist
+pnpm-lock.yaml
+coverage
+playwright-report
+test-results
+packages/core/test/fixtures
+packages/web/dev/docs
+out
+vendor
+engine/target
+engine/crates/doc-model/src/schema.json
+packages/engine-tests/test/recorded

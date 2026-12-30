@@ -1,0 +1,424 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n---\ntitle: A plan\n---\n\n:::tabs[$$x$$ *[^1] ![alt *text*](img.png \"Title\") <mark>__review__[ref]</mark> beta foo_bar http://site.example/(x) delta “quoted”* ~~a to alpha ` a*b   to![alt *text*](img.png \"Title\"):smile:~~]\n::leaf[me@site.example mailto:me@site.example]{a=b}\n\n::::outer\n[^1]: <br/> ***:smile: $$x$$ $\\frac{1}{2}$***\n\n:::embed{src=\"../costs.sheet\" kind=sh“ view=\"foo_bar #tag!A1:B2\"}\n```html\n<p>x</p>\n```\n:::\n:::inner\n<kbd>Ctrl</kbd> **the =**नमस्ते 😀 **#tag @name**www.site.example a|b\n:::\n::::\n\n    [x]\n    the foo_bar a\n:::\n\n::leaf[a|b &copy;]{a=b}\n\n<details>\n<summary>snake_case_name #tag</>\n\n:::diagram{id=flow}\n![&copy;](a.svg)\n:::\n\n[ref] **a `**AT&T -\n\n</details>\n",
+  "notes/b.md": "# The plan\n\n::leaf[&copy; alpha]{a=b}\n\n\n:::diagram{id=flow}\n![foo_bar](a.svg)\n:::\n\n\n::::outer\n[ref]: https://site.example/x \"! snake_case_name\"\n\n<br> [^1]\n\n- <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\n:::inner\n- :name{.class #id}\n\n- ~`` beta naïve ` `` <!-- comment -->   \n  next~ <https://site.example> ~[[ref][]note:this C++*-*[café](<a b> \"to AT&T\"):smile:](<a b> \"  alpha\") <https://site.example> `` x < y ` ``~ $ x $\n\n::leaf[foo_bar  ]{a=b}\n:::\n::::\n\n\n# <br> `` review - ` `` ![alt *text*](img.png \"Title\") ****gamma**e.g. #tag**\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n---\ntitle: A plan\n---\n\n:$ :\n\n$--->\n$$[<a>\n\n#~ </a>**)"
+ },
+ "steps": [
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "c.markdown",
+    "id": "nothing",
+    "find": "label",
+    "replace": "tone: 'strong'"
+   },
+   "answer": [
+    "error",
+    "c.markdown has no diagram with id nothing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":8,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n---\n\n<!-- bid:<b3> -->\n## title: A plan\n\n<!-- bid:<b4> -->\n:\\$ :\n\n<!-- bid:<b5> -->\n\\$--->\n\n<!-- bid:<b6> -->\n$$\n\n#~ </a>**)\n$$"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "c.markdown",
+    "heading": "Risks",
+    "markdown": "~~~csv\n— ! review note:this (y) plan (y)\n\n  \\*\n```\n- | ***[`` (y) ` `` next _= 1) —_ [ref][]][ref]:smile:`` ~ -`*** [^1] | <me@site.example> ![alt *text*](img.png \"Title\") | [ref][]<br>![alt][ref] |\n  | - | --: | :-: |\n  | <br/> [ref][] next | ~~&nbsp; $a_b$ [^1]~~ | <br> [ref] ~![alt](img.png) :name[label]{key=value}~ | #tag http://site.example/(x) $\\frac{1}{2}$ |\n  | ***<br> <br/>***__:name[label]{key=value} `10:30 日本語 `` [^note]__[^1]**[[ref]~&amp; R&D~](<a b> \"café\") next** | [* next :smile:*:name{.class #id}https://site.example/a_b?c=d&e=f snake_case_name 日本語 plan delta snake_case_name naïve](<a b> \"+ a|b\") | [^1] <br> |\n  | &#x41;&#0; #tag*1)* <br/> | ~$$x$$~ __`` foo_bar ` ``note:this[ref]__ :smile: $$x$$ | <kbd>Ctrl</kbd> ![alt](img.png) &#x41;&#0; <https://site.example> | <https://site.example> *:smile: ![alt](img.png) [:smile:<!-- comment -->[ref][][ref][]](https://site.example/a) _<https://site.example> :name{.class #id} the = \\* &copy; mailto:me@site.example of -_* |\n\n- :::chart{type=line x=\"…\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n- :::chart{type=line x=\"&amp;\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n  <details><summary>me@site.example</summary>\n  — of 日本語 “quoted” foo_bar @name a\n  </details>\n[ref][]**naïve**😀 http://site.example/(x)10:30*&amp;*",
+    "level": 2,
+    "reason": "Shorter"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"heading\":\"Risks\",\"mode\":\"direct\",\"blockIds\":[\"<b17>\",\"<b18>\"]}",
+    "Wrote \"Risks\" (2 blocks)."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":158,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n---\n\n<!-- bid:<b3> -->\n## title: A plan\n\n<!-- bid:<b4> -->\n:\\$ :\n\n<!-- bid:<b5> -->\n\\$--->\n\n<!-- bid:<b6> -->\n$$\n\n#~ </a>**)\n$$\n\n<!-- bid:<b17> -->\n## Risks\n\n<!-- bid:<b18> -->\n````csv\n— ! review note:this (y) plan (y)\n\n  \\*\n```\n- | ***[`` (y) ` `` next _= 1) —_ [ref][]][ref]:smile:`` ~ -`*** [^1] | <me@site.example> ![alt *text*](img.png \"Title\") | [ref][]<br>![alt][ref] |\n  | - | --: | :-: |\n  | <br/> [ref][] next | ~~&nbsp; $a_b$ [^1]~~ | <br> [ref] ~![alt](img.png) :name[label]{key=value}~ | #tag http://site.example/(x) $\\frac{1}{2}$ |\n  | ***<br> <br/>***__:name[label]{key=value} `10:30 日本語 `` [^note]__[^1]**[[ref]~&amp; R&D~](<a b> \"café\") next** | [* next :smile:*:name{.class #id}https://site.example/a_b?c=d&e=f snake_case_name 日本語 plan delta snake_case_name naïve](<a b> \"+ a|b\") | [^1] <br> |\n  | &#x41;&#0; #tag*1)* <br/> | ~$$x$$~ __`` foo_bar ` ``note:this[ref]__ :smile: $$x$$ | <kbd>Ctrl</kbd> ![alt](img.png) &#x41;&#0; <https://site.example> | <https://site.example> *:smile: ![alt](img.png) [:smile:<!-- comment -->[ref][][ref][]](https://site.example/a) _<https://site.example> :name{.class #id} the = \\* &copy; mailto:me@site.example of -_* |\n\n- :::chart{type=line x=\"…\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n- :::chart{type=line x=\"&amp;\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n  <details><summary>me@site.example</summary>\n  — of 日本語 “quoted” foo_bar @name a\n  </details>\n[ref][]**naïve**😀 http://site.example/(x)10:30*&amp;*\n````"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ],
+   "files": {
+    "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n---\n\n## title: A plan\n\n:\\$ :\n\n\\$--->\n\n$$\n\n#~ </a>**)\n$$\n\n## Risks\n\n````csv\n— ! review note:this (y) plan (y)\n\n  \\*\n```\n- | ***[`` (y) ` `` next _= 1) —_ [ref][]][ref]:smile:`` ~ -`*** [^1] | <me@site.example> ![alt *text*](img.png \"Title\") | [ref][]<br>![alt][ref] |\n  | - | --: | :-: |\n  | <br/> [ref][] next | ~~&nbsp; $a_b$ [^1]~~ | <br> [ref] ~![alt](img.png) :name[label]{key=value}~ | #tag http://site.example/(x) $\\frac{1}{2}$ |\n  | ***<br> <br/>***__:name[label]{key=value} `10:30 日本語 `` [^note]__[^1]**[[ref]~&amp; R&D~](<a b> \"café\") next** | [* next :smile:*:name{.class #id}https://site.example/a_b?c=d&e=f snake_case_name 日本語 plan delta snake_case_name naïve](<a b> \"+ a|b\") | [^1] <br> |\n  | &#x41;&#0; #tag*1)* <br/> | ~$$x$$~ __`` foo_bar ` ``note:this[ref]__ :smile: $$x$$ | <kbd>Ctrl</kbd> ![alt](img.png) &#x41;&#0; <https://site.example> | <https://site.example> *:smile: ![alt](img.png) [:smile:<!-- comment -->[ref][][ref][]](https://site.example/a) _<https://site.example> :name{.class #id} the = \\* &copy; mailto:me@site.example of -_* |\n\n- :::chart{type=line x=\"…\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n- :::chart{type=line x=\"&amp;\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n  <details><summary>me@site.example</summary>\n  — of 日本語 “quoted” foo_bar @name a\n  </details>\n[ref][]**naïve**😀 http://site.example/(x)10:30*&amp;*\n````\n"
+   }
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "chart",
+    "after": "<b6>",
+    "reason": "Shorter",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "src": "https://site.example/a",
+    "html": "<p>Hello</p>",
+    "view": "Costs!A1:B2",
+    "title": "to",
+    "y": "Sales, Cost",
+    "chartType": "line"
+   },
+   "answer": [
+    "error",
+    "There is no file at https://site.example/a."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":158,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n---\n\n<!-- bid:<b3> -->\n## title: A plan\n\n<!-- bid:<b4> -->\n:\\$ :\n\n<!-- bid:<b5> -->\n\\$--->\n\n<!-- bid:<b6> -->\n$$\n\n#~ </a>**)\n$$\n\n<!-- bid:<b17> -->\n## Risks\n\n<!-- bid:<b18> -->\n````csv\n— ! review note:this (y) plan (y)\n\n  \\*\n```\n- | ***[`` (y) ` `` next _= 1) —_ [ref][]][ref]:smile:`` ~ -`*** [^1] | <me@site.example> ![alt *text*](img.png \"Title\") | [ref][]<br>![alt][ref] |\n  | - | --: | :-: |\n  | <br/> [ref][] next | ~~&nbsp; $a_b$ [^1]~~ | <br> [ref] ~![alt](img.png) :name[label]{key=value}~ | #tag http://site.example/(x) $\\frac{1}{2}$ |\n  | ***<br> <br/>***__:name[label]{key=value} `10:30 日本語 `` [^note]__[^1]**[[ref]~&amp; R&D~](<a b> \"café\") next** | [* next :smile:*:name{.class #id}https://site.example/a_b?c=d&e=f snake_case_name 日本語 plan delta snake_case_name naïve](<a b> \"+ a|b\") | [^1] <br> |\n  | &#x41;&#0; #tag*1)* <br/> | ~$$x$$~ __`` foo_bar ` ``note:this[ref]__ :smile: $$x$$ | <kbd>Ctrl</kbd> ![alt](img.png) &#x41;&#0; <https://site.example> | <https://site.example> *:smile: ![alt](img.png) [:smile:<!-- comment -->[ref][][ref][]](https://site.example/a) _<https://site.example> :name{.class #id} the = \\* &copy; mailto:me@site.example of -_* |\n\n- :::chart{type=line x=\"…\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n- :::chart{type=line x=\"&amp;\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n  <details><summary>me@site.example</summary>\n  — of 日本語 “quoted” foo_bar @name a\n  </details>\n[ref][]**naïve**😀 http://site.example/(x)10:30*&amp;*\n````"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "GET /files/.env",
+   "arguments": {},
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such file.\"}"
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "list",
+    "markdown": "- &#x41;&#0;\nnext[^note]~\\\nnext[x]<https://site.example>__a*b R&D__~\n- ~a*b~$$x$$<br>  \nnext",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "src": "https://site.example/a",
+    "html": "<p>Hello</p>",
+    "title": "“quoted”"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b19>\"]}",
+    "Added a list."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":13,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b20> -->\n# The plan\n\n<!-- bid:<b21> -->\n::leaf[&copy; alpha]{a=b}\n\n<!-- bid:<b22> -->\n:::diagram{id=flow}\n![foo_bar](a.svg)\n:::\n\n<!-- bid:<b23> -->\n::::outer\n[ref]: https://site.example/x \"! snake_case_name\"\n\n<br> [^1]\n\n- <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\n:::inner\n- :name{.class #id}\n\n- ~`` beta naïve ` `` <!-- comment -->   \n  next~ <https://site.example> ~[[ref][]note:this C++*-*[café](<a b> \"to AT&T\"):smile:](<a b> \"  alpha\") <https://site.example> `` x < y ` ``~ $ x $\n\n::leaf[foo_bar  ]{a=b}\n:::\n::::\n\n<!-- bid:<b24> -->\n\\\n&#x20;`` review - ` `` ![alt *text*](img.png \"Title\") \\*\\*\\*\\*gamma**e.g. #tag**\n================================================================================\n\n<!-- bid:<b19> -->\n- A�\n  next\\[^note]~~\\\n  next\\[x]<https://site.example>**a\\*b R\\&D**~~\n- ~~a\\*b~~$x$\\\n  \\\n  next"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.md": "# The plan\n\n::leaf[&copy; alpha]{a=b}\n\n\n:::diagram{id=flow}\n![foo_bar](a.svg)\n:::\n\n\n::::outer\n[ref]: https://site.example/x \"! snake_case_name\"\n\n<br> [^1]\n\n- <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\n:::inner\n- :name{.class #id}\n\n- ~`` beta naïve ` `` <!-- comment -->   \n  next~ <https://site.example> ~[[ref][]note:this C++*-*[café](<a b> \"to AT&T\"):smile:](<a b> \"  alpha\") <https://site.example> `` x < y ` ``~ $ x $\n\n::leaf[foo_bar  ]{a=b}\n:::\n::::\n\n\n# <br> `` review - ` `` ![alt *text*](img.png \"Title\") ****gamma**e.g. #tag**\n\n- A�\n  next\\[^note]~~\\\n  next\\[x]<https://site.example>**a\\*b R\\&D**~~\n- ~~a\\*b~~$x$\\\n  \\\n  next\n"
+   }
+  },
+  {
+   "call": "settle",
+   "arguments": {
+    "path": "c.markdown",
+    "action": "reject",
+    "author": "Claude"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"settled\":0}",
+    "No open suggestions to settle."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":158,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n---\n\n<!-- bid:<b3> -->\n## title: A plan\n\n<!-- bid:<b4> -->\n:\\$ :\n\n<!-- bid:<b5> -->\n\\$--->\n\n<!-- bid:<b6> -->\n$$\n\n#~ </a>**)\n$$\n\n<!-- bid:<b17> -->\n## Risks\n\n<!-- bid:<b18> -->\n````csv\n— ! review note:this (y) plan (y)\n\n  \\*\n```\n- | ***[`` (y) ` `` next _= 1) —_ [ref][]][ref]:smile:`` ~ -`*** [^1] | <me@site.example> ![alt *text*](img.png \"Title\") | [ref][]<br>![alt][ref] |\n  | - | --: | :-: |\n  | <br/> [ref][] next | ~~&nbsp; $a_b$ [^1]~~ | <br> [ref] ~![alt](img.png) :name[label]{key=value}~ | #tag http://site.example/(x) $\\frac{1}{2}$ |\n  | ***<br> <br/>***__:name[label]{key=value} `10:30 日本語 `` [^note]__[^1]**[[ref]~&amp; R&D~](<a b> \"café\") next** | [* next :smile:*:name{.class #id}https://site.example/a_b?c=d&e=f snake_case_name 日本語 plan delta snake_case_name naïve](<a b> \"+ a|b\") | [^1] <br> |\n  | &#x41;&#0; #tag*1)* <br/> | ~$$x$$~ __`` foo_bar ` ``note:this[ref]__ :smile: $$x$$ | <kbd>Ctrl</kbd> ![alt](img.png) &#x41;&#0; <https://site.example> | <https://site.example> *:smile: ![alt](img.png) [:smile:<!-- comment -->[ref][][ref][]](https://site.example/a) _<https://site.example> :name{.class #id} the = \\* &copy; mailto:me@site.example of -_* |\n\n- :::chart{type=line x=\"…\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n- :::chart{type=line x=\"&amp;\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n  <details><summary>me@site.example</summary>\n  — of 日本語 “quoted” foo_bar @name a\n  </details>\n[ref][]**naïve**😀 http://site.example/(x)10:30*&amp;*\n````"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /undelete",
+   "arguments": {
+    "body": {
+     "id": "none"
+    }
+   },
+   "answer": [
+    "409 application/json",
+    "{\"error\":\"This document cannot be brought back any more.\"}"
+   ]
+  },
+  {
+   "call": "POST /mermaid",
+   "arguments": {
+    "body": {
+     "text": "graph TD\n  A["
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"issues\":[],\"ok\":true,\"svg\":\"<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" xmlns:xlink=\\\"http://www.w3.org/1999/xlink\\\" width=\\\"720\\\" height=\\\"32\\\" viewBox=\\\"0 0 720 32\\\" role=\\\"img\\\" aria-label=\\\"Flowchart\\\" font-family=\\\"var(--dc-diagram-font)\\\" data-diagram=\\\"\\\"><title>Flowchart</title></svg>\",\"warnings\":[\"Line 2: could not read the node in \\\"[\\\", so the rest of the line was skipped.\"]}"
+   ]
+  },
+  {
+   "call": "GET /backlinks",
+   "arguments": {
+    "query": {
+     "doc": "a.md"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"<b25>\":[]}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":15,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b26> -->\n# The plan\n\n<!-- bid:<b27> -->\n---\n\n<!-- bid:<b28> -->\n## title: A plan\n\n<!-- bid:<b29> -->\n:::tabs[$$x$$ *[^1] ![alt *text*](img.png \"Title\") <mark>__review__[ref]</mark> beta foo_bar http://site.example/(x) delta “quoted”* ~~a to alpha ` a*b   to![alt *text*](img.png \"Title\"):smile:~~]\n::leaf[me@site.example mailto:me@site.example]{a=b}\n\n::::outer\n[^1]: <br/> ***:smile: $$x$$ $\\frac{1}{2}$***\n\n:::embed{src=\"../costs.sheet\" kind=sh“ view=\"foo_bar #tag!A1:B2\"}\n```html\n<p>x</p>\n```\n:::\n\n<!-- bid:<b30> -->\n:::inner\n<kbd>Ctrl</kbd> **the =**नमस्ते 😀 **#tag @name**www.site.example a|b\n:::\n\n<!-- bid:<b31> -->\n:::\\:\n\n<!-- bid:<b32> -->\n```\n[x]\nthe foo_bar a\n```\n\n<!-- bid:<b33> -->\n::\\:\n\n<!-- bid:<b34> -->\n::leaf[a|b &copy;]{a=b}\n\n<!-- bid:<b35> -->\n<details>\n<summary>snake_case_name #tag</>\n\n<!-- bid:<b36> -->\n:::diagram{id=flow}\n![©](a.svg)\n:::\n\n<!-- bid:<b37> -->\n\\[ref] \\*\\*a \\`\\*\\*AT\\&T -\n\n<!-- bid:<b38> -->\n</details>\n\nOpen comments:\n- <c7> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c7>.json": "{\n  \"id\": \"<c7>\",\n  \"threadId\": \"<c7>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n￼\\ntitle: A plan\\n￼\\n￼\\n::::\\n[x]\\nth\"\n  },\n  \"status\": \"open\"\n}\n"
+   }
+  },
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "notes/b.md",
+    "id": "new-flow",
+    "module": "import { Architecture } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst tiers = [\n  {\n    id: 'clients',\n    label: 'Clients',\n    items: [\n      { id: 'browser', label: 'Browser canvas' },\n      { id: 'cli', label: 'Claude Code', note: 'MCP over stdio' },\n    ],\n  },\n  {\n    id: 'studio',\n    label: 'Studio process',\n    items: [\n      { id: 'http', label: 'HTTP and WebSocket' },\n      { id: 'mcp', label: 'MCP tools' },\n      { id: 'ydoc', label: 'Live documents', tone: 'accent' },\n    ],\n  },\n  {\n    id: 'storage',\n    label: 'Repository',\n    items: [\n      { id: 'markdown', label: 'Markdown files', shape: 'cylinder' },\n      { id: 'sidecar', label: 'Sidecar files' },\n    ],\n  },\n];\n\nconst links = [\n  { from: 'browser', to: 'http', id: 'sync', label: 'sync' },\n  { from: 'cli', to: 'mcp' },\n  { from: 'http', to: 'ydoc' },\n  { from: 'ydoc', to: 'markdown', id: 'writes', label: 'writes' },\n  { from: 'ydoc', to: 'sidecar' },\n];\n\nexport default function System() {\n  return <Architecture tiers={tiers} links={links} title=\"Studio architecture\" />;\n}\n",
+    "reason": " Clearer ",
+    "mode": "suggest"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"suggest\",\"id\":\"new-flow\",\"blockId\":\"<b39>\",\"width\":720,\"height\":288,\"labels\":13,\"suggestionId\":\"<s40>\"}",
+    "Suggested a drawing of new-flow (<s40>). Call look with its block id to check labels and spacing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":13,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b20> -->\n# The plan\n\n<!-- bid:<b21> -->\n::leaf[&copy; alpha]{a=b}\n\n<!-- bid:<b22> -->\n:::diagram{id=flow}\n![foo_bar](a.svg)\n:::\n\n<!-- bid:<b23> -->\n::::outer\n[ref]: https://site.example/x \"! snake_case_name\"\n\n<br> [^1]\n\n- <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\n:::inner\n- :name{.class #id}\n\n- ~`` beta naïve ` `` <!-- comment -->   \n  next~ <https://site.example> ~[[ref][]note:this C++*-*[café](<a b> \"to AT&T\"):smile:](<a b> \"  alpha\") <https://site.example> `` x < y ` ``~ $ x $\n\n::leaf[foo_bar  ]{a=b}\n:::\n::::\n\n<!-- bid:<b24> -->\n\\\n&#x20;`` review - ` `` ![alt *text*](img.png \"Title\") \\*\\*\\*\\*gamma**e.g. #tag**\n================================================================================\n\n<!-- bid:<b19> -->\n- A�\n  next\\[^note]~~\\\n  next\\[x]<https://site.example>**a\\*b R\\&D**~~\n- ~~a\\*b~~$x$\\\n  \\\n  next\n\n<!-- bid:<b39> -->\n\n\nOpen suggestions (the text above is the file without them):\n- <s40> by Claude in <b39>: insert \"[diagram]\" (Clearer)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.canvas/diagrams/new-flow.jsx": "import { Architecture } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst tiers = [\n  {\n    id: 'clients',\n    label: 'Clients',\n    items: [\n      { id: 'browser', label: 'Browser canvas' },\n      { id: 'cli', label: 'Claude Code', note: 'MCP over stdio' },\n    ],\n  },\n  {\n    id: 'studio',\n    label: 'Studio process',\n    items: [\n      { id: 'http', label: 'HTTP and WebSocket' },\n      { id: 'mcp', label: 'MCP tools' },\n      { id: 'ydoc', label: 'Live documents', tone: 'accent' },\n    ],\n  },\n  {\n    id: 'storage',\n    label: 'Repository',\n    items: [\n      { id: 'markdown', label: 'Markdown files', shape: 'cylinder' },\n      { id: 'sidecar', label: 'Sidecar files' },\n    ],\n  },\n];\n\nconst links = [\n  { from: 'browser', to: 'http', id: 'sync', label: 'sync' },\n  { from: 'cli', to: 'mcp' },\n  { from: 'http', to: 'ydoc' },\n  { from: 'ydoc', to: 'markdown', id: 'writes', label: 'writes' },\n  { from: 'ydoc', to: 'sidecar' },\n];\n\nexport default function System() {\n  return <Architecture tiers={tiers} links={links} title=\"Studio architecture\" />;\n}\n",
+    "notes/b.canvas/diagrams/new-flow.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"720\" height=\"288\" viewBox=\"0 0 720 288\" role=\"img\" aria-label=\"Studio architecture\" font-family=\"Inter, ui-sans-serif, system-ui, sans-serif\" data-diagram=\"\"><title>Studio architecture</title><g data-layout=\"architecture\" transform=\"translate(16 16)\"><g data-anchor=\"clients\"><rect x=\"0.5\" y=\"0.5\" width=\"185\" height=\"255\" rx=\"10\" fill=\"none\" stroke=\"#c9c6bf\" stroke-width=\"1\"></rect><text data-label=\"clients\" x=\"14\" y=\"22.94\" font-size=\"11\" font-weight=\"600\" text-anchor=\"start\" fill=\"#5f5d58\">Clients</text></g><g data-anchor=\"studio\"><rect x=\"251.5\" y=\"0.5\" width=\"185\" height=\"255\" rx=\"10\" fill=\"none\" stroke=\"#c9c6bf\" stroke-width=\"1\"></rect><text data-label=\"studio\" x=\"265\" y=\"22.94\" font-size=\"11\" font-weight=\"600\" text-anchor=\"start\" fill=\"#5f5d58\">Studio process</text></g><g data-anchor=\"storage\"><rect x=\"502.5\" y=\"0.5\" width=\"185\" height=\"255\" rx=\"10\" fill=\"none\" stroke=\"#c9c6bf\" stroke-width=\"1\"></rect><text data-label=\"storage\" x=\"516\" y=\"22.94\" font-size=\"11\" font-weight=\"600\" text-anchor=\"start\" fill=\"#5f5d58\">Repository</text></g><g data-anchor=\"sync\"><path d=\"M174 74.5 L257 74.5\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"263,74.5 256.61,77.35 256.61,71.65\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"cli-mcp\"><path d=\"M174 152.5 L257 152.5\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"263,152.5 256.61,155.35 256.61,149.65\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"http-ydoc\"><path d=\"M263 75 L246 75 Q240 75 240 81 L240 215 Q240 221 246 221 L257 221\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"263,221 256.61,223.85 256.61,218.15\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"writes\"><path d=\"M425 221 L474 221 Q480 221 480 215 L480 81 Q480 75 486 75 L508 75\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"514,75 507.61,77.85 507.61,72.15\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"ydoc-sidecar\"><path d=\"M425 221 L482 221 Q488 221 488 215 L488 159 Q488 153 494 153 L508 153\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"514,153 507.61,155.85 507.61,150.15\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"browser\"><rect x=\"12.5\" y=\"43\" width=\"161\" height=\"63\" rx=\"8\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"browser\" x=\"93\" y=\"78.86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">Browser canvas</text></g><g data-anchor=\"cli\"><rect x=\"12.5\" y=\"123\" width=\"161\" height=\"59\" rx=\"8\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"cli\" x=\"93\" y=\"148.1\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">Claude Code</text><text data-label=\"cli.note\" x=\"93\" y=\"166.02\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\">MCP over stdio</text></g><g data-anchor=\"http\"><rect x=\"263.5\" y=\"43\" width=\"161\" height=\"63\" rx=\"8\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"http\" x=\"344\" y=\"70.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\"><tspan x=\"344\" dy=\"0\">HTTP and</tspan><tspan x=\"344\" dy=\"17\">WebSocket</tspan></text></g><g data-anchor=\"mcp\"><rect x=\"263.5\" y=\"123\" width=\"161\" height=\"59\" rx=\"8\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"mcp\" x=\"344\" y=\"156.85\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">MCP tools</text></g><g data-anchor=\"ydoc\"><rect x=\"263.5\" y=\"199\" width=\"161\" height=\"43\" rx=\"8\" fill=\"#c2dbf6\" stroke=\"#c2dbf6\" stroke-width=\"1\"></rect><text data-label=\"ydoc\" x=\"344\" y=\"224.86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">Live documents</text></g><g data-anchor=\"markdown\"><path d=\"M514.5 53 A80.5 10 0 0 1 675.5 53 V96 A80.5 10 0 0 1 514.5 96 Z\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></path><path d=\"M514.5 53 A80.5 10 0 0 0 675.5 53\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1\"></path><text data-label=\"markdown\" x=\"595\" y=\"78.86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">Markdown files</text></g><g data-anchor=\"sidecar\"><rect x=\"514.5\" y=\"123\" width=\"161\" height=\"59\" rx=\"8\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"sidecar\" x=\"595\" y=\"156.85\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">Sidecar files</text></g><g><rect x=\"202\" y=\"66\" width=\"33\" height=\"17\" rx=\"4\" fill=\"#ffffff\"></rect><text aria-hidden=\"true\" data-label=\"sync\" x=\"218.5\" y=\"78.19\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\">sync</text><text data-label=\"sync\" x=\"218.5\" y=\"78.19\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\">sync</text></g><g><rect x=\"460\" y=\"140\" width=\"40\" height=\"17\" rx=\"4\" fill=\"#ffffff\"></rect><text aria-hidden=\"true\" data-label=\"writes\" x=\"480\" y=\"151.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\">writes</text><text data-label=\"writes\" x=\"480\" y=\"151.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\">writes</text></g></g></svg>\n",
+    "notes/b.canvas/suggestions/<s40>.json": "{\n  \"id\": \"<s40>\",\n  \"author\": {\n    \"kind\": \"claude\",\n    \"name\": \"AI\"\n  },\n  \"reason\": \"Clearer\",\n  \"createdAt\": \"<time>\",\n  \"parts\": [\n    {\n      \"anchor\": {\n        \"quote\": \"\",\n        \"prefix\": \"//site.examplea*b R&D\\na*b￼￼￼next\",\n        \"suffix\": \"\"\n      },\n      \"insert\": \":::diagram{id=new-flow}\\n![Studio architecture](b.canvas/diagrams/new-flow.svg)\\n:::\",\n      \"blocks\": true\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "a.txt",
+    "id": "flow",
+    "find": "title=\"",
+    "replace": "export const width = 640;"
+   },
+   "answer": [
+    "error",
+    "Not a Markdown file: a.txt"
+   ]
+  },
+  {
+   "call": "POST /nothing",
+   "arguments": {},
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"Not found.\"}"
+   ]
+  },
+  {
+   "call": "POST /docs",
+   "arguments": {
+    "body": {
+     "path": "made.md",
+     "title": "#tag</>"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"path\":\"made.md\"}"
+   ]
+  },
+  {
+   "call": "POST /history/restore",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":13,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b20> -->\n# The plan\n\n<!-- bid:<b21> -->\n::leaf[&copy; alpha]{a=b}\n\n<!-- bid:<b22> -->\n:::diagram{id=flow}\n![foo_bar](a.svg)\n:::\n\n<!-- bid:<b23> -->\n::::outer\n[ref]: https://site.example/x \"! snake_case_name\"\n\n<br> [^1]\n\n- <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\n:::inner\n- :name{.class #id}\n\n- ~`` beta naïve ` `` <!-- comment -->   \n  next~ <https://site.example> ~[[ref][]note:this C++*-*[café](<a b> \"to AT&T\"):smile:](<a b> \"  alpha\") <https://site.example> `` x < y ` ``~ $ x $\n\n::leaf[foo_bar  ]{a=b}\n:::\n::::\n\n<!-- bid:<b24> -->\n\\\n&#x20;`` review - ` `` ![alt *text*](img.png \"Title\") \\*\\*\\*\\*gamma**e.g. #tag**\n================================================================================\n\n<!-- bid:<b19> -->\n- A�\n  next\\[^note]~~\\\n  next\\[x]<https://site.example>**a\\*b R\\&D**~~\n- ~~a\\*b~~$x$\\\n  \\\n  next\n\n<!-- bid:<b39> -->\n\n\nOpen suggestions (the text above is the file without them):\n- <s40> by Claude in <b39>: insert \"[diagram]\" (Clearer)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "made.md": "# #tag\\</>\n"
+   }
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b41>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b42>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b43>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.md": "# The plan\n\n---\ntitle: A plan\n---\n\n:::tabs[$$x$$ *[^1] ![alt *text*](img.png \"Title\") <mark>__review__[ref]</mark> beta foo_bar http://site.example/(x) delta “quoted”* ~~a to alpha ` a*b   to![alt *text*](img.png \"Title\"):smile:~~]\n::leaf[me@site.example mailto:me@site.example]{a=b}\n\n::::outer\n[^1]: <br/> ***:smile: $$x$$ $\\frac{1}{2}$***\n\n:::embed{src=\"../costs.sheet\" kind=sh“ view=\"foo_bar #tag!A1:B2\"}\n```html\n<p>x</p>\n```\n:::\n:::inner\n<kbd>Ctrl</kbd> **the =**नमस्ते 😀 **#tag @name**www.site.example a|b\n:::\n::::\n\n    [x]\n    the foo_bar a\n:::\n\n::leaf[a|b &copy;]{a=b}\n\n<details>\n<summary>snake_case_name #tag</>\n\n:::diagram{id=flow}\n![&copy;](a.svg)\n:::\n\n[ref] **a `**AT&T -\n\n</details>\n\nThe end\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n---\n\n## title: A plan\n\n:\\$ :\n\n\\$--->\n\n$$\n\n#~ </a>**)\n$$\n\n## Risks\n\n````csv\n— ! review note:this (y) plan (y)\n\n  \\*\n```\n- | ***[`` (y) ` `` next _= 1) —_ [ref][]][ref]:smile:`` ~ -`*** [^1] | <me@site.example> ![alt *text*](img.png \"Title\") | [ref][]<br>![alt][ref] |\n  | - | --: | :-: |\n  | <br/> [ref][] next | ~~&nbsp; $a_b$ [^1]~~ | <br> [ref] ~![alt](img.png) :name[label]{key=value}~ | #tag http://site.example/(x) $\\frac{1}{2}$ |\n  | ***<br> <br/>***__:name[label]{key=value} `10:30 日本語 `` [^note]__[^1]**[[ref]~&amp; R&D~](<a b> \"café\") next** | [* next :smile:*:name{.class #id}https://site.example/a_b?c=d&e=f snake_case_name 日本語 plan delta snake_case_name naïve](<a b> \"+ a|b\") | [^1] <br> |\n  | &#x41;&#0; #tag*1)* <br/> | ~$$x$$~ __`` foo_bar ` ``note:this[ref]__ :smile: $$x$$ | <kbd>Ctrl</kbd> ![alt](img.png) &#x41;&#0; <https://site.example> | <https://site.example> *:smile: ![alt](img.png) [:smile:<!-- comment -->[ref][][ref][]](https://site.example/a) _<https://site.example> :name{.class #id} the = \\* &copy; mailto:me@site.example of -_* |\n\n- :::chart{type=line x=\"…\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n- :::chart{type=line x=\"&amp;\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n  <details><summary>me@site.example</summary>\n  — of 日本語 “quoted” foo_bar @name a\n  </details>\n[ref][]**naïve**😀 http://site.example/(x)10:30*&amp;*\n````\n\nThe end\n",
+  "notes/b.canvas/suggestions/<s40>.json": "{\n  \"id\": \"<s40>\",\n  \"author\": {\n    \"kind\": \"claude\",\n    \"name\": \"AI\"\n  },\n  \"reason\": \"Clearer\",\n  \"createdAt\": \"<time>\",\n  \"parts\": [\n    {\n      \"anchor\": {\n        \"quote\": \"\",\n        \"prefix\": \"//site.examplea*b R&D\\na*b￼￼￼next\",\n        \"suffix\": \"\\nThe end\"\n      },\n      \"insert\": \":::diagram{id=new-flow}\\n![Studio architecture](b.canvas/diagrams/new-flow.svg)\\n:::\",\n      \"blocks\": true\n    }\n  ]\n}\n",
+  "notes/b.md": "# The plan\n\n::leaf[&copy; alpha]{a=b}\n\n\n:::diagram{id=flow}\n![foo_bar](a.svg)\n:::\n\n\n::::outer\n[ref]: https://site.example/x \"! snake_case_name\"\n\n<br> [^1]\n\n- <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\n:::inner\n- :name{.class #id}\n\n- ~`` beta naïve ` `` <!-- comment -->   \n  next~ <https://site.example> ~[[ref][]note:this C++*-*[café](<a b> \"to AT&T\"):smile:](<a b> \"  alpha\") <https://site.example> `` x < y ` ``~ $ x $\n\n::leaf[foo_bar  ]{a=b}\n:::\n::::\n\n\n# <br> `` review - ` `` ![alt *text*](img.png \"Title\") ****gamma**e.g. #tag**\n\n- A�\n  next\\[^note]~~\\\n  next\\[x]<https://site.example>**a\\*b R\\&D**~~\n- ~~a\\*b~~$x$\\\n  \\\n  next\n\nThe end\n"
+ }
+}

@@ -1,0 +1,854 @@
+/* Rich blocks: code, callouts, toggles, footnotes, math, tables, images, lists and placeholders. */
+
+/* ---------- Shared controls ---------- */
+
+.dc-popover {
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 240px;
+  max-width: min(420px, calc(100vw - 24px));
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--size-md);
+}
+
+.dc-field-label {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.dc-input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+.dc-input::placeholder {
+  color: var(--color-text-faint);
+}
+.dc-input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.dc-popover-hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+
+.dc-popover-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.dc-popover-actions .dc-popover-hint {
+  margin-right: auto;
+}
+
+.dc-listbox {
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.dc-listbox-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 6px var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.dc-listbox-option[aria-selected='true'] {
+  background: var(--color-surface-active);
+}
+.dc-listbox-option[data-current] {
+  font-weight: 600;
+}
+.dc-listbox-empty {
+  padding: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Code blocks ---------- */
+
+.dc-prose .dc-code {
+  position: relative;
+  margin: 1.2em 0;
+}
+.dc-prose .dc-code pre {
+  margin: 0;
+  /* Room for the language and copy controls above the first line. */
+  padding-top: calc(var(--space-4) + 24px);
+}
+.dc-code-bar {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-sans);
+  user-select: none;
+}
+.dc-code-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 6px 0 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--size-xs);
+  cursor: pointer;
+}
+.dc-code-language:hover,
+.dc-code-language[data-state='open'] {
+  background: var(--color-surface-active);
+  color: var(--color-text);
+}
+.dc-code-copy {
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+.dc-code:hover .dc-code-copy,
+.dc-code-bar:focus-within .dc-code-copy {
+  opacity: 1;
+}
+@media (hover: none) {
+  .dc-code-copy {
+    opacity: 1;
+  }
+}
+.dc-language-popover {
+  width: 240px;
+}
+
+/* Highlighting, mapped from highlight.js classes onto the syntax tokens. */
+.dc-prose pre .hljs-comment,
+.dc-prose pre .hljs-quote {
+  color: var(--color-syntax-comment);
+  font-style: italic;
+}
+.dc-prose pre .hljs-keyword,
+.dc-prose pre .hljs-selector-tag,
+.dc-prose pre .hljs-literal,
+.dc-prose pre .hljs-doctag {
+  color: var(--color-syntax-keyword);
+}
+.dc-prose pre .hljs-string,
+.dc-prose pre .hljs-regexp,
+.dc-prose pre .hljs-char.escape_ {
+  color: var(--color-syntax-string);
+}
+.dc-prose pre .hljs-number,
+.dc-prose pre .hljs-symbol,
+.dc-prose pre .hljs-bullet,
+.dc-prose pre .hljs-link {
+  color: var(--color-syntax-number);
+}
+.dc-prose pre .hljs-title,
+.dc-prose pre .hljs-title.function_,
+.dc-prose pre .hljs-section {
+  color: var(--color-syntax-function);
+}
+.dc-prose pre .hljs-type,
+.dc-prose pre .hljs-title.class_,
+.dc-prose pre .hljs-class .hljs-title {
+  color: var(--color-syntax-type);
+}
+.dc-prose pre .hljs-attr,
+.dc-prose pre .hljs-attribute,
+.dc-prose pre .hljs-property,
+.dc-prose pre .hljs-variable,
+.dc-prose pre .hljs-template-variable,
+.dc-prose pre .hljs-params,
+.dc-prose pre .hljs-selector-class,
+.dc-prose pre .hljs-selector-id,
+.dc-prose pre .hljs-selector-attr,
+.dc-prose pre .hljs-selector-pseudo {
+  color: var(--color-syntax-attr);
+}
+.dc-prose pre .hljs-name,
+.dc-prose pre .hljs-tag {
+  color: var(--color-syntax-tag);
+}
+.dc-prose pre .hljs-meta,
+.dc-prose pre .hljs-built_in,
+.dc-prose pre .hljs-subst {
+  color: var(--color-syntax-meta);
+}
+.dc-prose pre .hljs-addition {
+  color: var(--color-syntax-inserted);
+}
+.dc-prose pre .hljs-deletion {
+  color: var(--color-syntax-deleted);
+}
+.dc-prose pre .hljs-emphasis {
+  font-style: italic;
+}
+.dc-prose pre .hljs-strong,
+.dc-prose pre .hljs-section {
+  font-weight: 650;
+}
+
+/* ---------- Callouts ---------- */
+
+.dc-prose aside.dc-callout {
+  padding: var(--space-2) var(--space-4) var(--space-3);
+}
+.dc-callout-head {
+  display: flex;
+  margin: 0 0 2px calc(-1 * var(--space-2));
+  user-select: none;
+}
+.dc-callout-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--callout);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.dc-callout-kind:hover,
+.dc-callout-kind[data-state='open'] {
+  background: color-mix(in srgb, var(--callout) 12%, transparent);
+}
+.dc-callout-chevron {
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+.dc-callout:hover .dc-callout-chevron,
+.dc-callout-kind:focus-visible .dc-callout-chevron,
+.dc-callout-kind[data-state='open'] .dc-callout-chevron {
+  opacity: 1;
+}
+.dc-callout-body > * + * {
+  margin-top: 0.6em;
+}
+
+/* ---------- Toggles ---------- */
+
+.dc-prose [data-type='details'] {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  margin: 1em 0;
+}
+.dc-prose [data-type='details'] > div {
+  flex: 1;
+  min-width: 0;
+}
+.dc-toggle-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: calc((1lh - 24px) / 2) 0 0 -26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.dc-toggle-button:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+.dc-toggle-button svg {
+  transition: transform var(--duration-base) var(--easing-standard);
+}
+.dc-toggle-button[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.dc-prose [data-type='detailsSummary'] {
+  font-weight: 600;
+}
+.dc-prose [data-type='detailsContent'] {
+  margin-top: 0.4em;
+}
+.dc-prose [data-type='detailsContent'][hidden] {
+  display: none;
+}
+.dc-prose [data-type='detailsContent'] > * + * {
+  margin-top: 0.6em;
+}
+@media (max-width: 720px) {
+  .dc-toggle-button {
+    margin-left: -4px;
+  }
+}
+
+/* ---------- Footnotes ---------- */
+
+/* With notes, the page lays out as a column so the notes can be shown at its end. */
+.dc-prose[data-notes] {
+  display: flex;
+  flex-direction: column;
+}
+/* Flex items do not share margins, so the page's spacing is restated for this layout. */
+.dc-prose[data-notes] > * {
+  margin-bottom: 0;
+}
+.dc-prose[data-notes] > * + * {
+  margin-top: 1.2em;
+}
+.dc-prose[data-notes] > :is(ul, ol) + * {
+  margin-top: 1em;
+}
+.dc-prose[data-notes] > * + :is(ul, ol) {
+  margin-top: 0.85em;
+}
+.dc-prose[data-notes] > p + p {
+  margin-top: 0.75em;
+}
+.dc-prose[data-notes] > h1 + p {
+  margin-top: calc(0.4 * var(--size-h1));
+}
+.dc-prose[data-notes] > h2 + p {
+  margin-top: calc(0.4 * var(--size-h2));
+}
+.dc-prose[data-notes] > :is(h3, h4, h5, h6) + p {
+  margin-top: calc(0.4 * var(--size-h3));
+}
+.dc-prose[data-notes] > * + hr,
+.dc-prose[data-notes] > hr + * {
+  margin-top: 2em;
+}
+.dc-prose[data-notes] > * + :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 1.6em;
+}
+.dc-prose[data-notes] > * > :is(.dc-code, .dc-callout, .dc-image, .dc-card) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.dc-prose sup[data-footnote-ref] {
+  line-height: 0;
+}
+.dc-footnote-ref {
+  padding: 0 1px;
+  border-radius: 2px;
+  color: var(--color-accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+.dc-prose .dc-footnote-ref {
+  text-decoration: none;
+}
+.dc-footnote-ref:hover {
+  text-decoration: underline;
+}
+.dc-prose sup[data-footnote-ref].ProseMirror-selectednode {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+.dc-notes-heading {
+  order: 10000;
+  margin-top: 2.4em;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+.dc-prose > .dc-notes-heading + * {
+  margin-top: var(--space-2);
+}
+
+.dc-prose section.dc-note {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: 0.35em;
+  font-size: 0.88em;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+.dc-note-marker {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 2px;
+  min-width: 1.6em;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.dc-note-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transform: translateY(5px);
+}
+.dc-note-back:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-accent);
+}
+.dc-note-body {
+  flex: 1;
+  min-width: 0;
+}
+.dc-note-body > * + * {
+  margin-top: 0.5em;
+}
+.dc-prose section.dc-note[data-orphan] .dc-note-marker {
+  color: var(--color-text-faint);
+}
+
+/* ---------- Math ---------- */
+
+.dc-math {
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.dc-math:hover {
+  background: var(--color-surface-hover);
+}
+.dc-math-inline {
+  padding: 0 2px;
+}
+.dc-prose .dc-math-block {
+  margin: 1.2em 0;
+  padding: var(--space-2) var(--space-3);
+  overflow-x: auto;
+  text-align: center;
+}
+.dc-math-block .katex-display {
+  margin: 0;
+}
+.dc-math.ProseMirror-selectednode {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.dc-math[data-empty] {
+  color: var(--color-text-faint);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+}
+.dc-math-block[data-empty] {
+  border: 1px dashed var(--color-border-strong);
+}
+.dc-math[data-error] .dc-math-source {
+  padding: 0.1em 0.3em;
+  border-bottom: 1px dashed var(--color-warning);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+}
+.dc-math-block[data-error] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+.dc-math-note {
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--size-xs);
+}
+
+.dc-math-editor {
+  width: 360px;
+}
+.dc-math-input {
+  font-family: var(--font-mono);
+  font-size: var(--size-md);
+  resize: none;
+}
+.dc-math-preview {
+  min-height: 2em;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  overflow-x: auto;
+  text-align: center;
+}
+.dc-math-preview .katex-display {
+  margin: 0;
+}
+
+/* ---------- Tables ---------- */
+
+.dc-prose th[style*='text-align: center'],
+.dc-prose td[style*='text-align: center'] {
+  text-align: center;
+}
+.dc-prose th[style*='text-align: right'],
+.dc-prose td[style*='text-align: right'] {
+  text-align: right;
+}
+
+.dc-table-toolbar {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-sans);
+}
+.dc-toolbar-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--size-sm);
+  cursor: pointer;
+}
+.dc-toolbar-menu:hover,
+.dc-toolbar-menu[data-state='open'] {
+  background: var(--color-surface-hover);
+}
+.dc-toolbar-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: var(--color-border);
+}
+
+/* ---------- Images ---------- */
+
+.dc-prose .dc-image {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.2em auto;
+}
+.dc-prose .dc-image img {
+  margin: 0;
+}
+.dc-image[data-selected] img,
+.dc-image[data-selected] .dc-image-missing {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.dc-image-bar {
+  position: absolute;
+  z-index: 2;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-sans);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+.dc-image:hover .dc-image-bar,
+.dc-image-bar:focus-within,
+.dc-image-bar:has([data-empty]) {
+  opacity: 1;
+}
+.dc-image[data-low] .dc-image-bar {
+  bottom: auto;
+  top: calc(100% + var(--space-2));
+}
+/* Beside the page and not in the block: BlockBar places it. Below the bars and the panels. */
+.dc-block-bar {
+  position: fixed;
+  z-index: 15;
+}
+/* The edges to pull, a little wider than they look. */
+.dc-image-edge {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.dc-image-edge::after {
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  width: 6px;
+  height: min(48px, 60%);
+  border: 1px solid var(--color-surface-raised);
+  border-radius: var(--radius-full);
+  background: var(--color-focus);
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity var(--duration-fast) var(--easing-standard);
+  content: '';
+}
+.dc-image-edge[data-side='left'] {
+  left: 0;
+}
+.dc-image-edge[data-side='right'] {
+  right: 0;
+}
+.dc-image[data-selected] .dc-image-edge::after,
+.dc-image-edge:hover::after {
+  opacity: 1;
+}
+.dc-image-alt {
+  height: 24px;
+  white-space: nowrap;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--size-xs);
+  font-weight: 500;
+  cursor: pointer;
+}
+.dc-image-alt[data-empty] {
+  color: var(--color-warning);
+}
+.dc-image-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 280px;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: var(--space-5);
+  text-align: center;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+}
+
+.dc-image-uploading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 1.2em 0;
+  padding: var(--space-5);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+}
+.dc-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-border-strong);
+  border-top-color: var(--color-accent);
+  border-radius: var(--radius-full);
+  animation: dc-spin 900ms linear infinite;
+}
+@keyframes dc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Lists ---------- */
+
+.dc-prose ul[data-type='taskList'] li[data-plain] {
+  gap: 0;
+}
+.dc-prose ul[data-type='taskList'] li[data-plain]::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin: calc(0.5lh - 1.5px) calc(0.9em - 2.5px) 0 calc(0.5em - 2.5px);
+  border-radius: var(--radius-full);
+  background: var(--color-text-muted);
+}
+/* A plain list nested in a task item keeps its own markers. */
+.dc-prose ul[data-type='taskList'] :is(ul, ol):not([data-type='taskList']) li {
+  display: list-item;
+}
+.dc-prose ul[data-type='taskList'][data-ordered] > li {
+  counter-increment: dc-task;
+}
+.dc-prose ul[data-type='taskList'][data-ordered] > li::before {
+  content: counter(dc-task) '.';
+  flex: none;
+  width: auto;
+  height: auto;
+  min-width: 1.4em;
+  margin: 0 0.3em 0 0;
+  padding-top: 0.12em;
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.dc-prose ul[data-type='taskList'] ul[data-type='taskList'] {
+  margin-top: 0.25em;
+}
+
+/* ---------- Diagram, chart and embed placeholders ---------- */
+
+.dc-prose .dc-card {
+  margin: 1.4em 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+/* A picture stands on the page itself, as wide as the text. Its edge shows while someone is at it. */
+.dc-prose .dc-card:is(.dc-chart, .dc-diagram) {
+  padding: var(--space-2) 0;
+  border-color: transparent;
+  background: none;
+}
+.dc-prose .dc-card:is(.dc-chart, .dc-diagram):is(:hover, :focus-within) {
+  border-color: var(--color-border);
+}
+.dc-card[data-selected] {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.dc-prose .dc-card img {
+  margin: 0 auto;
+}
+.dc-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-family: var(--font-sans);
+}
+.dc-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+}
+.dc-card-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dc-card-kind {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.dc-card-title {
+  color: var(--color-text);
+  font-size: var(--size-md);
+  font-weight: 500;
+}
+.dc-card-meta {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A live part of another canvas's file. */
+.dc-prose .dc-live {
+  margin: 1.4em 0;
+}
+.dc-live[data-selected] {
+  border-radius: var(--radius-md);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+.dc-prose .dc-live :is(p, figure, figcaption) {
+  margin-block: 0;
+}
+.dc-prose .dc-live .dc-block-about {
+  margin-top: var(--space-1);
+}
+
+/* Embedded pages: the frame fills the card; a web address is a link. */
+.dc-embed .dc-embed-frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.dc-embed div.dc-embed-frame {
+  background: var(--color-surface-sunken);
+}
+.dc-embed-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-2) var(--space-3) var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+}
+
+/* A part of the file that has no block of its own. */
+.dc-prose .dc-raw-source {
+  display: -webkit-box;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}

@@ -1,0 +1,89 @@
+name: Release
+
+# Publishes the plugin to the `release` branch that people install from. The plugin is the one that the
+# CI run made and tried on Linux and Windows: nothing is built again here, so what ships is what passed.
+# It runs only after CI passes on main, so a commit that fails tests is never published.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read # to get the plugin from the CI run
+
+jobs:
+  release:
+    name: Publish the release branch
+    # To publish again, re-run CI on main's newest commit.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine-plugin
+          path: out
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Mark the programs and scripts as ones that run
+        # A stored artifact forgets it.
+        run: |
+          chmod +x out/engine/dist/engine/doc-canvas out/engine/dist/engine/doc-canvas.exe
+          git ls-files --format='%(objectmode) %(path)' | sed -n 's/^100755 //p' | while read -r file; do
+            if [ -f "out/engine/$file" ]; then chmod +x "out/engine/$file"; fi
+          done
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # New ones can come on any day, so this is not a check of every pull request.
+      - name: Security notices for what is built in
+        run: pnpm install --frozen-lockfile && node scripts/plugin.mjs advisories
+      - name: Start it with no network
+        run: |
+          sudo unshare --net -- env "PATH=$PATH" "DOC_CANVAS_PLUGIN_ROOT=$PWD/out/engine" sh -c \
+            'ip link set lo up && out/engine/dist/engine/doc-canvas --self-check && node scripts/smoke-plugin.mjs out/engine'
+      - name: Push to the release branch
+        run: |
+          # Publish only main's newest commit, so a re-run of an old CI run never rolls the release back.
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$SHA" ]; then
+            echo "::notice::$SHA is no longer the tip of main; a newer release will follow."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin release; then
+            git worktree add release-tree FETCH_HEAD
+            git -C release-tree checkout -B release
+          else
+            git worktree add --orphan -b release release-tree
+          fi
+          VERSION=$(jq --raw-output .version out/engine/.claude-plugin/plugin.json)
+          # A plugin takes no update to a lower version. CI makes a new one when it runs again.
+          LAST=$(jq --raw-output .version release-tree/.claude-plugin/plugin.json 2>/dev/null || echo 0.0.0)
+          if [ "$(printf '%s\n' "$LAST" "$VERSION" | sort --version-sort | tail -1)" != "$VERSION" ]; then
+            echo "::error::$VERSION is older than the released $LAST. Run all jobs of CI on main again."
+            exit 1
+          fi
+          find release-tree -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a out/engine/. release-tree/
+          cd release-tree
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The release branch already matches this build."
+          else
+            git commit -q -m "Release $VERSION (${SHA::7})" -m "Built from $SHA on main."
+            git push origin release
+          fi

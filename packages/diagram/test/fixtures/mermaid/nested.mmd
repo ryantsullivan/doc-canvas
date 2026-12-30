@@ -1,0 +1,15 @@
+flowchart TB
+  user[Person] --> canvas
+  subgraph studio [Studio process]
+    direction TB
+    subgraph mcp [MCP server]
+      tools[Tools] --> ydoc[Live document]
+    end
+    subgraph web [Web server]
+      http[HTTP] --> ws[WebSocket]
+    end
+    ydoc --> file[(Markdown file)]
+    ws --> ydoc
+  end
+  canvas[Canvas] --> http
+  claude[Claude] ==> tools

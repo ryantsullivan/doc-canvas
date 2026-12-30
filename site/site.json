@@ -1,0 +1,159 @@
+{
+  "title": "Documents you write with the AI",
+  "thing": "document",
+  "repo": "ryantsullivan/doc-canvas",
+  "search": "Documentation of doc-canvas, a plugin for Claude Code to write plans, specs and reports together with the AI on one live page. How to install it, a guide with pictures, commands, keys, where files are kept and help.",
+  "hero": "canvas",
+  "highlights": [
+    {
+      "title": "You approve every edit",
+      "text": "The AI's changes show in the text, each with its reason. Accept or reject them one at a time.",
+      "picture": "suggestion",
+      "feature": "Work with AI on the same documents"
+    },
+    {
+      "title": "Diagrams you can correct",
+      "text": "Ask for a drawing, then double-click a label to change it.",
+      "picture": "diagram",
+      "feature": "Diagrams you can correct yourself"
+    },
+    {
+      "title": "See where a fact comes from",
+      "text": "Click a figure to see its source. When the source changes, the page tells you.",
+      "picture": "facts",
+      "feature": "See where a fact comes from"
+    }
+  ],
+  "guide": [
+    {
+      "title": "Side by side",
+      "features": {
+        "Work with AI on the same documents": {
+          "text": "You write in the same document at the same time. Once it has content, the AI's edits arrive as suggestions.",
+          "ask": "Make the opening shorter and say when the trial starts.",
+          "picture": "suggestion"
+        },
+        "Ask AI about anything": {
+          "text": "Select some text and press **Ask AI**, or write @ai in a comment. The AI answers there.",
+          "ask": "Is this figure still right?",
+          "picture": "ask-claude"
+        },
+        "Teach the AI how you write": {
+          "text": "When you keep rejecting the same thing, the AI asks whether to make it a rule. You say yes or no."
+        },
+        "Try it on a reader": {
+          "text": "Have the AI read it as the person who will get it, and comment where they would stop.",
+          "ask": "Read this as a finance lead with two minutes."
+        },
+        "Ask for a whole new version": {
+          "text": "Compare the new version with the old one, then take all of it or only some sections.",
+          "ask": "Cut this to two pages."
+        }
+      }
+    },
+    {
+      "title": "Write",
+      "features": {
+        "Every block from the keyboard": {
+          "text": "Type `/` for headings, tables, callouts, code, math and pictures. Markdown works as you type."
+        },
+        "Diagrams you can correct yourself": {
+          "text": "The AI draws it with the canvas's own shapes, so every label and box can be changed.",
+          "ask": "Draw how a late evening runs.",
+          "picture": "diagram"
+        },
+        "Charts from your data": {
+          "text": "Charts read their numbers from a CSV file or from rows in the document.",
+          "ask": "Chart the visits by day from visits.csv.",
+          "picture": "chart"
+        },
+        "Parts of your other files": {
+          "text": "Show a slide, a range, an artboard or a clip from another canvas. It stays up to date."
+        },
+        "Right-click for what fits the place": {
+          "text": "A right-click shows what you can do right there.",
+          "picture": "right-click"
+        }
+      }
+    },
+    {
+      "title": "Keep track",
+      "features": {
+        "Find your way between documents": {
+          "text": "**All files** lists your documents and searches the words inside them.",
+          "picture": "home"
+        },
+        "Go back to an earlier version": {
+          "text": "See what each version added and removed, and restore the one you want.",
+          "picture": "history"
+        },
+        "See where a fact comes from": {
+          "text": "A dotted line marks words with a source. Click them to see the file and its lines.",
+          "picture": "facts"
+        }
+      }
+    },
+    {
+      "title": "Share",
+      "features": {
+        "Export": {
+          "text": "Get Word, PDF, Markdown, or a review copy that people can comment in offline.",
+          "ask": "Export this as a Word file.",
+          "picture": "export"
+        },
+        "Your own brand": {
+          "text": "A brand kit changes the colors, fonts and logo of the canvas and its exports."
+        },
+        "Light and dark": {
+          "text": "The canvas follows your system, or the theme you choose under **View**.",
+          "picture": "dark"
+        }
+      }
+    }
+  ],
+  "pictures": {
+    "canvas": {
+      "phone": [57, 26, 42, 44]
+    },
+    "suggestion": {
+      "crop": [20, 18, 80, 64],
+      "phone": [57, 35, 42, 34]
+    },
+    "ask-claude": {
+      "crop": [20, 15, 62, 72],
+      "phone": [28, 52, 44, 40]
+    },
+    "chart": {
+      "crop": [20, 12, 60, 60],
+      "phone": [22, 16, 54, 54]
+    },
+    "diagram": {
+      "crop": [20, 12, 60, 66],
+      "phone": [22, 40, 56, 36]
+    },
+    "facts": {
+      "crop": [20, 20, 68, 64],
+      "phone": [50, 36, 38, 32]
+    },
+    "right-click": {
+      "crop": [20, 30, 62, 70],
+      "phone": [48, 44, 26, 56]
+    },
+    "home": {
+      "crop": [8, 4, 86, 92],
+      "phone": [10, 26, 36, 62]
+    },
+    "history": {
+      "crop": [20, 2, 80, 70],
+      "phone": [76, 4, 24, 52]
+    },
+    "export": {
+      "crop": [42, 4, 58, 70],
+      "phone": [72, 4, 28, 52]
+    },
+    "dark": {
+      "crop": [20, 8, 60, 72],
+      "phone": [22, 18, 56, 58]
+    }
+  }
+}

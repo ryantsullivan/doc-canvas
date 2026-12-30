@@ -1,0 +1,511 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n<div>\n(- #tag AT&T 10:30 … —\n</div>\n\n[ref]: https://site.eeview\"\n",
+  "notes/b.md": "# The plan\n\n]>#.<a>:|-|<br>!{#i .c}\n\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n:::chart{type=line x=\"日本語 ~\" y=v}\n```csv\na,b\n1,2\n```\n:::\n\n::::outer\n[^note]: <br/> :name[label]{key=value} *<kbd>Ctrl</kbd> $$x$$*\n\n<img src=\"\" height=\"9\"  width=\"80\">\n:::inner\n:::embed{src=\"\" kind=\"\" view=\"😀 naïve!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n:::\n::::\n\n<img src=\"a&b.png\" title=\"T\"  width=\"08\"/>\n"
+ },
+ "steps": [
+  {
+   "call": "POST /diagram/label",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "file": "flow",
+     "label": "none",
+     "text": "It's `${x}` <b>"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"That document is not open.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n:::chart{type=line x=\"日本語 ~\" y=v}\n```csv\na,b\n1,2\n```\n:::\n\n<!-- bid:<b3> -->\n::::outer\n[^note]: <br/> :name[label]{key=value} *<kbd>Ctrl</kbd> $$x$$*\n\n<img src=\"\" height=\"9\"  width=\"80\">\n:::inner\n:::embed{src=\"\" kind=\"\" view=\"😀 naïve!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n:::\n::::\n\n<!-- bid:<b4> -->\n<img src=\"a&b.png\" title=\"T\"  width=\"08\"/>"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /mermaid/convert",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "bid": "<b0>"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"That document is not open.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b15> -->\n# The plan\n\n<!-- bid:<b16> -->\n<div>\n(- #tag AT&T 10:30 … —\n</div>\n\n<!-- bid:<b17> -->\n[ref]: https://site.eeview\"\n\nOpen comments:\n- <c5> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c5>.json": "{\n  \"id\": \"<c5>\",\n  \"threadId\": \"<c5>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n￼\\n￼\"\n  },\n  \"status\": \"open\"\n}\n"
+   }
+  },
+  {
+   "call": "comment",
+   "arguments": {
+    "path": "notes/b.md",
+    "body": " @claude check ",
+    "find": "2."
+   },
+   "answer": [
+    "error",
+    "\"2.\" is not in the doc. Read the doc again and quote its text exactly."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":6,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b18> -->\n# The plan\n\n<!-- bid:<b19> -->\n]>#.<a>:|-|\\\n!{#i .c}"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "comment",
+   "arguments": {
+    "path": "a.md",
+    "body": "Is this right?",
+    "blockId": "<b1>"
+   },
+   "answer": [
+    "error",
+    "No block with id <b1>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b15> -->\n# The plan\n\n<!-- bid:<b16> -->\n<div>\n(- #tag AT&T 10:30 … —\n</div>\n\n<!-- bid:<b17> -->\n[ref]: https://site.eeview\"\n\nOpen comments:\n- <c5> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "comment",
+   "arguments": {
+    "path": "c.markdown",
+    "body": " @claude check ",
+    "blockId": "<b3>"
+   },
+   "answer": [
+    "error",
+    "That block has no text to comment on. Comment on the text near it."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n:::chart{type=line x=\"日本語 ~\" y=v}\n```csv\na,b\n1,2\n```\n:::\n\n<!-- bid:<b3> -->\n::::outer\n[^note]: <br/> :name[label]{key=value} *<kbd>Ctrl</kbd> $$x$$*\n\n<img src=\"\" height=\"9\"  width=\"80\">\n:::inner\n:::embed{src=\"\" kind=\"\" view=\"😀 naïve!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n:::\n::::\n\n<!-- bid:<b4> -->\n<img src=\"a&b.png\" title=\"T\"  width=\"08\"/>"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "GET /diagram",
+   "arguments": {
+    "query": {
+     "doc": "a.md",
+     "file": "flow"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No diagram in that document uses that file.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b15> -->\n# The plan\n\n<!-- bid:<b16> -->\n<div>\n(- #tag AT&T 10:30 … —\n</div>\n\n<!-- bid:<b17> -->\n[ref]: https://site.eeview\"\n\nOpen comments:\n- <c5> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /diagram/label",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "file": "new-flow",
+     "label": "none",
+     "text": "It's `${x}` <b>"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No diagram in that document uses that file.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n:::chart{type=line x=\"日本語 ~\" y=v}\n```csv\na,b\n1,2\n```\n:::\n\n<!-- bid:<b3> -->\n::::outer\n[^note]: <br/> :name[label]{key=value} *<kbd>Ctrl</kbd> $$x$$*\n\n<img src=\"\" height=\"9\"  width=\"80\">\n:::inner\n:::embed{src=\"\" kind=\"\" view=\"😀 naïve!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n:::\n::::\n\n<!-- bid:<b4> -->\n<img src=\"a&b.png\" title=\"T\"  width=\"08\"/>"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "search_docs",
+   "arguments": {
+    "query": ".c}",
+    "limit": 5
+   },
+   "answer": [
+    "{\"count\":1}",
+    "- notes/b.md:3 (The plan): ]>#.<a>:|-|<br>!{#i .c}"
+   ]
+  },
+  {
+   "call": "comment",
+   "arguments": {
+    "path": "a.txt",
+    "body": "Is this right?",
+    "blockId": "<b2>"
+   },
+   "answer": [
+    "error",
+    "Not a Markdown file: a.txt"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": [
+     "<b18>"
+    ]
+   },
+   "answer": [
+    "error",
+    "No block with id <b18>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n:::chart{type=line x=\"日本語 ~\" y=v}\n```csv\na,b\n1,2\n```\n:::\n\n<!-- bid:<b3> -->\n::::outer\n[^note]: <br/> :name[label]{key=value} *<kbd>Ctrl</kbd> $$x$$*\n\n<img src=\"\" height=\"9\"  width=\"80\">\n:::inner\n:::embed{src=\"\" kind=\"\" view=\"😀 naïve!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n:::\n::::\n\n<!-- bid:<b4> -->\n<img src=\"a&b.png\" title=\"T\"  width=\"08\"/>"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "notes/b.md",
+    "heading": "plan",
+    "markdown": "::::outer\n> $a_b$ [^note] delta naïve*www.site.example 10:30*\n:::inner\n`#tag @name 50%` *<https://site.example>[![alt][ref]](https://site.example/a(b))* review \\* gamma\n:::\n::::\n\n:::embed{src=page.html height=360}\n:::\n\n# *<https://site.example>*_~<kbd>Ctrl</kbd> [😀 1)](https://site.example/a b) ![alt](img.png)~ <!-- comment --> 😀 ~ ` ` R&D beta ![alt](img.png)_<br/>[ref][]",
+    "level": 2
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"heading\":\"plan\",\"mode\":\"direct\",\"blockIds\":[\"<b20>\",\"<b21>\",\"<b22>\",\"<b23>\"]}",
+    "Wrote \"plan\" (4 blocks)."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":17,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b18> -->\n# The plan\n\n<!-- bid:<b19> -->\n]>#.<a>:|-|\\\n!{#i .c}\n\n<!-- bid:<b20> -->\n## plan\n\n<!-- bid:<b21> -->\n::::outer\n> $a_b$ [^note] delta naïve*www.site.example 10:30*\n:::inner\n`#tag @name 50%` *<https://site.example>[![alt][ref]](https://site.example/a(b))* review \\* gamma\n:::\n::::\n\n<!-- bid:<b22> -->\n:::embed{src=page.html}\n:::\n\n<!-- bid:<b23> -->\n*<https://site.example>~~<kbd>Ctrl</kbd> \\[😀 1)]\\(<https://site.example/a> b) ![alt](img.png)~~ <!-- comment --> 😀 \\~ ` ` R\\&D beta ![alt](img.png)*\\\n\\[ref]\\[]\n========="
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.md": "# The plan\n\n]>#.<a>:|-|<br>!{#i .c}\n\n## plan\n\n::::outer\n> $a_b$ [^note] delta naïve*www.site.example 10:30*\n:::inner\n`#tag @name 50%` *<https://site.example>[![alt][ref]](https://site.example/a(b))* review \\* gamma\n:::\n::::\n\n:::embed{src=page.html}\n:::\n\n*<https://site.example>~~<kbd>Ctrl</kbd> \\[😀 1)]\\(<https://site.example/a> b) ![alt](img.png)~~ <!-- comment --> 😀 \\~ ` ` R\\&D beta ![alt](img.png)*\\\n\\[ref]\\[]\n=========\n"
+   }
+  },
+  {
+   "call": "POST /conflict",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "choices": "ours",
+     "expected": "x"
+    }
+   },
+   "answer": [
+    "400 application/json",
+    "{\"error\":\"choices is a list of ours, theirs or both, one per conflict.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b15> -->\n# The plan\n\n<!-- bid:<b16> -->\n<div>\n(- #tag AT&T 10:30 … —\n</div>\n\n<!-- bid:<b17> -->\n[ref]: https://site.eeview\"\n\nOpen comments:\n- <c5> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "export",
+   "arguments": {
+    "path": "c.markdown",
+    "format": "html",
+    "suggestions": "original",
+    "anyway": true
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"ok\":false,\"blocking\":2,\"warnings\":2,\"notes\":0,\"findings\":[{\"rule\":\"broken-link\",\"blockId\":\"<b1>\",\"target\":\"a.canvas/diagrams/flow.svg\"},{\"rule\":\"broken-link\",\"blockId\":\"<b4>\",\"target\":\"a&b.png\"},{\"rule\":\"missing-alt\",\"blockId\":\"<b3>\"},{\"rule\":\"missing-alt\",\"blockId\":\"<b4>\",\"target\":\"a&b.png\"}],\"exported\":true,\"file\":\"c.markdown.canvas/exports/c.html\",\"bytes\":0,\"format\":\"html\",\"suggestions\":\"original\",\"exportId\":\"<export>\"}",
+    "Exported c.markdown to c.markdown.canvas/exports/c.html, as the file on disk, without open suggestions. It is one offline file: reviewers open it in a browser, comment, and download their review, which comes back with import_review. Printing it makes a PDF. The exports folder is ignored by git.\nIt was exported past 2 blockers, as the person asked.\nChecks found 2 warnings; run check to see them."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n:::chart{type=line x=\"日本語 ~\" y=v}\n```csv\na,b\n1,2\n```\n:::\n\n<!-- bid:<b3> -->\n::::outer\n[^note]: <br/> :name[label]{key=value} *<kbd>Ctrl</kbd> $$x$$*\n\n<img src=\"\" height=\"9\"  width=\"80\">\n:::inner\n:::embed{src=\"\" kind=\"\" view=\"😀 naïve!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n:::\n::::\n\n<!-- bid:<b4> -->\n<img src=\"a&b.png\" title=\"T\"  width=\"08\"/>"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ],
+   "files": {
+    "c.markdown.canvas/exports/.gitignore": "*\n",
+    "c.markdown.canvas/exports/c.html": "a page"
+   }
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "notes/b.md",
+    "heading": ":::",
+    "markdown": "$$\nx^2\n$$\n\n<!-- a comment -->\n\n#### &nbsp; `` alpha ` `` [ref] [x] delta a e.g. alpha a|b नमस्ते",
+    "reason": "",
+    "mode": "suggest"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"heading\":\":::\",\"mode\":\"suggest\",\"blockIds\":[\"<b24>\",\"<b25>\",\"<b26>\",\"<b27>\"],\"suggestionId\":\"<s28>\"}",
+    "Suggested a new section \":::\" (<s28>)."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":17,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b18> -->\n# The plan\n\n<!-- bid:<b19> -->\n]>#.<a>:|-|\\\n!{#i .c}\n\n<!-- bid:<b20> -->\n## plan\n\n<!-- bid:<b21> -->\n::::outer\n> $a_b$ [^note] delta naïve*www.site.example 10:30*\n:::inner\n`#tag @name 50%` *<https://site.example>[![alt][ref]](https://site.example/a(b))* review \\* gamma\n:::\n::::\n\n<!-- bid:<b22> -->\n:::embed{src=page.html}\n:::\n\n<!-- bid:<b23> -->\n*<https://site.example>~~<kbd>Ctrl</kbd> \\[😀 1)]\\(<https://site.example/a> b) ![alt](img.png)~~ <!-- comment --> 😀 \\~ ` ` R\\&D beta ![alt](img.png)*\\\n\\[ref]\\[]\n=========\n\n<!-- bid:<b24> -->\n\n\n<!-- bid:<b25> -->\n\n\n<!-- bid:<b26> -->\n\n\n<!-- bid:<b27> -->\n\n\nOpen suggestions (the text above is the file without them):\n- <s28> by Claude in <b24>: insert \"::: [blockMath] [rawBlock] alpha ` [ref] [x] delta a e.g. alpha a|b नमस्ते\" (Drafted :::)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.canvas/suggestions/<s28>.json": "{\n  \"id\": \"<s28>\",\n  \"author\": {\n    \"kind\": \"claude\",\n    \"name\": \"AI\"\n  },\n  \"reason\": \"Drafted :::\",\n  \"createdAt\": \"<time>\",\n  \"parts\": [\n    {\n      \"anchor\": {\n        \"quote\": \"\",\n        \"prefix\": \"b) ￼ ￼ 😀 ~   R&D beta ￼￼[ref][]\",\n        \"suffix\": \"\"\n      },\n      \"insert\": \"## :::\\n\\n$$\\nx^2\\n$$\\n\\n<!-- a comment -->\\n\\n####   `` alpha ` `` \\\\[ref] \\\\[x] delta a e.g. alpha a|b नमस्ते\",\n      \"blocks\": true\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b29>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b30>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b31>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.canvas/comments/<c5>.json": "{\n  \"id\": \"<c5>\",\n  \"threadId\": \"<c5>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n￼\\n￼\\nThe end\"\n  },\n  \"status\": \"open\"\n}\n",
+  "a.md": "# The plan\n\n<div>\n(- #tag AT&T 10:30 … —\n</div>\n\n[ref]: https://site.eeview\"\n\nThe end\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n:::chart{type=line x=\"日本語 ~\" y=v}\n```csv\na,b\n1,2\n```\n:::\n\n::::outer\n[^note]: <br/> :name[label]{key=value} *<kbd>Ctrl</kbd> $$x$$*\n\n<img src=\"\" height=\"9\"  width=\"80\">\n:::inner\n:::embed{src=\"\" kind=\"\" view=\"😀 naïve!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n:::\n::::\n\n<img src=\"a&b.png\" title=\"T\"  width=\"08\"/>\n\nThe end\n",
+  "notes/b.canvas/suggestions/<s28>.json": "{\n  \"id\": \"<s28>\",\n  \"author\": {\n    \"kind\": \"claude\",\n    \"name\": \"AI\"\n  },\n  \"reason\": \"Drafted :::\",\n  \"createdAt\": \"<time>\",\n  \"parts\": [\n    {\n      \"anchor\": {\n        \"quote\": \"\",\n        \"prefix\": \"b) ￼ ￼ 😀 ~   R&D beta ￼￼[ref][]\",\n        \"suffix\": \"\\nThe end\"\n      },\n      \"insert\": \"## :::\\n\\n$$\\nx^2\\n$$\\n\\n<!-- a comment -->\\n\\n####   `` alpha ` `` \\\\[ref] \\\\[x] delta a e.g. alpha a|b नमस्ते\",\n      \"blocks\": true\n    }\n  ]\n}\n",
+  "notes/b.md": "# The plan\n\n]>#.<a>:|-|<br>!{#i .c}\n\n## plan\n\n::::outer\n> $a_b$ [^note] delta naïve*www.site.example 10:30*\n:::inner\n`#tag @name 50%` *<https://site.example>[![alt][ref]](https://site.example/a(b))* review \\* gamma\n:::\n::::\n\n:::embed{src=page.html}\n:::\n\n*<https://site.example>~~<kbd>Ctrl</kbd> \\[😀 1)]\\(<https://site.example/a> b) ![alt](img.png)~~ <!-- comment --> 😀 \\~ ` ` R\\&D beta ![alt](img.png)*\\\n\\[ref]\\[]\n=========\n\nThe end\n"
+ }
+}

@@ -1,0 +1,541 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n```mermaid\n\n```\n\n# <https://site.example> **[x]**café <me@site.example>\n\n~~[^1]~~ <me@site.example> <me@site.example>\n===\n\n$$\na\nb\n$$\n\n:smile:`= ``<br>\n-\n\n###### [^1] [__&nbsp; next <https://site.example>__](https://site.example/é) [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\\ next](<a b> \"of\") [ next](<a b> \"[x]\")\n\n\nnext\n",
+  "notes/b.md": "",
+  "c.markdown": "# The plan\n\n### <br>\n\n<div>\ndelta R&D नमस्ते\n</div>\n\n> [!WARNING]\n> $$\n> \\sum_i $ x\n> $$\n\n>     review ! -\n>     10:30 … to\n>     … नमस्ते  \n>     &copy; of 1) (y) +\n"
+ },
+ "steps": [
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "notes/b.md",
+    "id": "flow",
+    "module": "import { Pillars } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst roof = { id: 'vision', label: 'Other words' };\n\nconst pillars = [\n  {\n    id: 'live',\n    label: 'Live editing',\n    items: [\n      { id: 'yjs', label: 'Shared Yjs documents' },\n      { id: 'presence', label: 'Presence and cursors' },\n    ],\n  },\n  {\n    id: 'plain',\n    label: 'Plain files',\n    note: 'Markdown in the repo',\n    items: [\n      { id: 'roundtrip', label: 'Lossless round trip' },\n      { id: 'sidecars', label: 'Sidecar files for comments' },\n      { id: 'git', label: 'Readable diffs' },\n    ],\n  },\n  {\n    id: 'visuals',\n    label: 'Diagrams and charts',\n    items: [\n      { id: 'kit', label: 'Layout helpers' },\n      { id: 'look', label: 'Checked by eye' },\n    ],\n  },\n];\n\nconst base = { id: 'local', label: 'Runs locally, nothing fetched at run time' };\n\nexport default function Strategy() {\n  return <Pillars roof={roof} pillars={pillars} base={base} title=\"Product pillars\" />;\n}\n",
+    "after": "bnothere1",
+    "reason": "Shorter"
+   },
+   "answer": [
+    "error",
+    "No block with id <b0>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b1> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "quote",
+    "after": "end",
+    "reason": " Clearer ",
+    "mode": "direct",
+    "markdown": "> _[^1]_ [![alt *text*](img.png \"Title\") [ref][]](<a b> \"review 10:30\") :smile:",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "src": "https://site.example/a",
+    "height": 2211,
+    "title": "delta"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b12>\"]}",
+    "Added a quote."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":20,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n```mermaid\n```\n\n<!-- bid:<b15> -->\n# <https://site.example> \\*\\*\\[x]\\*\\*café <me@site.example>\n\n<!-- bid:<b16> -->\n# ~~\\[^1]~~ <me@site.example> <me@site.example>\n\n<!-- bid:<b17> -->\n$$\na\nb\n$$\n\n<!-- bid:<b18> -->\n## :smile:\\`= \\`\\`\n\n<!-- bid:<b19> -->\n###### \\[^1] **[  next ](https://site.example/é)<https://site.example>** [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\\ next](<a b> \"of\") [ next](<a b> \"\\[x]\")\n\n<!-- bid:<b20> -->\nnext\n\n<!-- bid:<b12> -->\n> *\\[^1]* [![alt *text*](img.png \"Title\") \\[ref\\]\\[\\]](<a b> \"review 10:30\") :smile:\n\nOpen comments:\n- <c2> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c2>.json": "{\n  \"id\": \"<c2>\",\n  \"threadId\": \"<c2>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n\\nhttps://site.example **[x]**ca\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.md": "# The plan\n\n```mermaid\n\n```\n\n# <https://site.example> **[x]**café <me@site.example>\n\n~~[^1]~~ <me@site.example> <me@site.example>\n===\n\n$$\na\nb\n$$\n\n:smile:`= ``<br>\n-\n\n###### \\[^1] **[  next ](https://site.example/é)<https://site.example>** [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\\ next](<a b> \"of\") [ next](<a b> \"\\[x]\")\n\nnext\n\n> *\\[^1]* [![alt *text*](img.png \"Title\") \\[ref\\]\\[\\]](<a b> \"review 10:30\") :smile:\n"
+   }
+  },
+  {
+   "call": "POST /conflict",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md",
+     "choices": "ours",
+     "expected": "x"
+    }
+   },
+   "answer": [
+    "400 application/json",
+    "{\"error\":\"choices is a list of ours, theirs or both, one per conflict.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b1> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /diagram/label",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md",
+     "file": "../flow",
+     "label": "none",
+     "text": "New words"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No diagram in that document uses that file.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b1> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /claude/undo",
+   "arguments": {
+    "body": {
+     "path": "a.md"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"remaining\":0,\"undone\":true}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":17,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n```mermaid\n```\n\n<!-- bid:<b15> -->\n# <https://site.example> \\*\\*\\[x]\\*\\*café <me@site.example>\n\n<!-- bid:<b16> -->\n# ~~\\[^1]~~ <me@site.example> <me@site.example>\n\n<!-- bid:<b17> -->\n$$\na\nb\n$$\n\n<!-- bid:<b18> -->\n## :smile:\\`= \\`\\`\n\n<!-- bid:<b19> -->\n###### \\[^1] **[  next ](https://site.example/é)<https://site.example>** [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\\ next](<a b> \"of\") [ next](<a b> \"\\[x]\")\n\n<!-- bid:<b20> -->\nnext\n\nOpen comments:\n- <c2> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.md": "# The plan\n\n```mermaid\n\n```\n\n# <https://site.example> **[x]**café <me@site.example>\n\n~~[^1]~~ <me@site.example> <me@site.example>\n===\n\n$$\na\nb\n$$\n\n:smile:`= ``<br>\n-\n\n###### \\[^1] **[  next ](https://site.example/é)<https://site.example>** [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\\ next](<a b> \"of\") [ next](<a b> \"\\[x]\")\n\nnext\n"
+   }
+  },
+  {
+   "call": "POST /claude/undo",
+   "arguments": {
+    "body": {
+     "path": "c.markdown"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"That document is not open.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":15,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b21> -->\n# The plan\n\n<!-- bid:<b22> -->\n###\n\n<!-- bid:<b23> -->\n<div>\ndelta R&D नमस्ते\n</div>\n\n<!-- bid:<b24> -->\n> [!WARNING]\n> $$\n> \\sum_i $ x\n> $$\n\n<!-- bid:<b25> -->\n> ```\n> review ! -\n> 10:30 … to\n> … नमस्ते  \n> &copy; of 1) (y) +\n> ```"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "a.md",
+    "id": "nothing",
+    "find": "<",
+    "replace": "",
+    "reason": "",
+    "mode": "direct"
+   },
+   "answer": [
+    "error",
+    "a.md has no diagram with id nothing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":17,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n```mermaid\n```\n\n<!-- bid:<b15> -->\n# <https://site.example> \\*\\*\\[x]\\*\\*café <me@site.example>\n\n<!-- bid:<b16> -->\n# ~~\\[^1]~~ <me@site.example> <me@site.example>\n\n<!-- bid:<b17> -->\n$$\na\nb\n$$\n\n<!-- bid:<b18> -->\n## :smile:\\`= \\`\\`\n\n<!-- bid:<b19> -->\n###### \\[^1] **[  next ](https://site.example/é)<https://site.example>** [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\\ next](<a b> \"of\") [ next](<a b> \"\\[x]\")\n\n<!-- bid:<b20> -->\nnext\n\nOpen comments:\n- <c2> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "math",
+    "after": "<b21>",
+    "reason": "",
+    "markdown": "$$\nx^2\n$$",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "canvas": "motion",
+    "view": "s1",
+    "title": "नमस्ते",
+    "x": "Nothing",
+    "chartType": "pie"
+   },
+   "answer": [
+    "error",
+    "No block with id <b21>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":17,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n```mermaid\n```\n\n<!-- bid:<b15> -->\n# <https://site.example> \\*\\*\\[x]\\*\\*café <me@site.example>\n\n<!-- bid:<b16> -->\n# ~~\\[^1]~~ <me@site.example> <me@site.example>\n\n<!-- bid:<b17> -->\n$$\na\nb\n$$\n\n<!-- bid:<b18> -->\n## :smile:\\`= \\`\\`\n\n<!-- bid:<b19> -->\n###### \\[^1] **[  next ](https://site.example/é)<https://site.example>** [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\\ next](<a b> \"of\") [ next](<a b> \"\\[x]\")\n\n<!-- bid:<b20> -->\nnext\n\nOpen comments:\n- <c2> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /copy",
+   "arguments": {
+    "body": {
+     "path": "gone.md"
+    }
+   },
+   "answer": [
+    "409 application/json",
+    "{\"error\":\"This document is not there any more.\"}"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "in review"
+   },
+   "answer": [
+    "error",
+    "Check the arguments: state must be one of \"draft\", \"in-review\", \"approved\"."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":15,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b21> -->\n# The plan\n\n<!-- bid:<b22> -->\n###\n\n<!-- bid:<b23> -->\n<div>\ndelta R&D नमस्ते\n</div>\n\n<!-- bid:<b24> -->\n> [!WARNING]\n> $$\n> \\sum_i $ x\n> $$\n\n<!-- bid:<b25> -->\n> ```\n> review ! -\n> 10:30 … to\n> … नमस्ते  \n> &copy; of 1) (y) +\n> ```"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "notes/b.md",
+    "heading": "Risks",
+    "markdown": "[ref]: https://site.example/x \"to =\"\n\n::leaf[  of]{a=b}\n\n> [!NOTE]\n> - [ ] [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">][ref]<br/>\n> - [ ] [^1] ![alt][ref] _me@site.example plan*$5 beta* foo_bar C++ ~ AT&T + a*b ~ :smile: [~! 50% &copy;~&nbsp;<br>](https://site.example/a)_\n> - [x] [^note]<kbd>Ctrl</kbd>[ref]",
+    "reason": "Shorter"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"heading\":\"Risks\",\"mode\":\"direct\",\"blockIds\":[\"<b26>\",\"<b27>\",\"<b28>\",\"<b29>\"]}",
+    "Wrote \"Risks\" (4 blocks)."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":19,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b26> -->\n## Risks\n\n<!-- bid:<b27> -->\n[ref]: https://site.example/x \"to =\"\n\n<!-- bid:<b28> -->\n::leaf[  of]{a=b}\n\n<!-- bid:<b29> -->\n> [!NOTE]\n> - [ ] [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">][ref]\n> - [ ] \\[^1] ![alt][ref] <_me@site.example> plan\\*\\$5 beta\\* foo_bar C++ \\~ AT\\&T + a\\*b \\~ :smile: [~~! 50% ©~~ \\\n>   ](https://site.example/a)\\_\n> - [x] \\[^note]<kbd>Ctrl</kbd>[ref]"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.md": "## Risks\n\n[ref]: https://site.example/x \"to =\"\n\n::leaf[  of]{a=b}\n\n> [!NOTE]\n> - [ ] [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">][ref]\n> - [ ] \\[^1] ![alt][ref] <_me@site.example> plan\\*\\$5 beta\\* foo_bar C++ \\~ AT\\&T + a\\*b \\~ :smile: [~~! 50% ©~~ \\\n>   ](https://site.example/a)\\_\n> - [x] \\[^note]<kbd>Ctrl</kbd>[ref]\n"
+   }
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"outline\",\"words\":19,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "## Risks [<b26>]\n  [<b27>] rawBlock: [rawBlock]\n  [<b28>] rawBlock: [rawBlock]\n  [<b29>] callout, 17 words: [^1] _me@site.example plan*$5 beta* foo_bar C++ ~ AT&T + a*b ~ :smile…\n\nRead blocks with range: [ids], or range: \"all\"."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":19,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b26> -->\n## Risks\n\n<!-- bid:<b27> -->\n[ref]: https://site.example/x \"to =\"\n\n<!-- bid:<b28> -->\n::leaf[  of]{a=b}\n\n<!-- bid:<b29> -->\n> [!NOTE]\n> - [ ] [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">][ref]\n> - [ ] \\[^1] ![alt][ref] <_me@site.example> plan\\*\\$5 beta\\* foo_bar C++ \\~ AT\\&T + a\\*b \\~ :smile: [~~! 50% ©~~ \\\n>   ](https://site.example/a)\\_\n> - [x] \\[^note]<kbd>Ctrl</kbd>[ref]"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "c.markdown",
+    "id": "flow",
+    "find": "<",
+    "replace": "",
+    "reason": "",
+    "mode": "direct"
+   },
+   "answer": [
+    "error",
+    "c.markdown has no diagram with id flow."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":15,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b21> -->\n# The plan\n\n<!-- bid:<b22> -->\n###\n\n<!-- bid:<b23> -->\n<div>\ndelta R&D नमस्ते\n</div>\n\n<!-- bid:<b24> -->\n> [!WARNING]\n> $$\n> \\sum_i $ x\n> $$\n\n<!-- bid:<b25> -->\n> ```\n> review ! -\n> 10:30 … to\n> … नमस्ते  \n> &copy; of 1) (y) +\n> ```"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /review",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "by": "Dana"
+    }
+   },
+   "answer": [
+    "400 application/json",
+    "{\"error\":\"Give a state, a decision, or both.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":17,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n```mermaid\n```\n\n<!-- bid:<b15> -->\n# <https://site.example> \\*\\*\\[x]\\*\\*café <me@site.example>\n\n<!-- bid:<b16> -->\n# ~~\\[^1]~~ <me@site.example> <me@site.example>\n\n<!-- bid:<b17> -->\n$$\na\nb\n$$\n\n<!-- bid:<b18> -->\n## :smile:\\`= \\`\\`\n\n<!-- bid:<b19> -->\n###### \\[^1] **[  next ](https://site.example/é)<https://site.example>** [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\\ next](<a b> \"of\") [ next](<a b> \"\\[x]\")\n\n<!-- bid:<b20> -->\nnext\n\nOpen comments:\n- <c2> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b30>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b31>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b32>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.md": "# The plan\n\n```mermaid\n\n```\n\n# <https://site.example> **[x]**café <me@site.example>\n\n~~[^1]~~ <me@site.example> <me@site.example>\n===\n\n$$\na\nb\n$$\n\n:smile:`= ``<br>\n-\n\n###### \\[^1] **[  next ](https://site.example/é)<https://site.example>** [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">\\ next](<a b> \"of\") [ next](<a b> \"\\[x]\")\n\nnext\n\nThe end\n",
+  "c.markdown": "# The plan\n\n### <br>\n\n<div>\ndelta R&D नमस्ते\n</div>\n\n> [!WARNING]\n> $$\n> \\sum_i $ x\n> $$\n\n>     review ! -\n>     10:30 … to\n>     … नमस्ते  \n>     &copy; of 1) (y) +\n\nThe end\n",
+  "notes/b.md": "## Risks\n\n[ref]: https://site.example/x \"to =\"\n\n::leaf[  of]{a=b}\n\n> [!NOTE]\n> - [ ] [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">][ref]\n> - [ ] \\[^1] ![alt][ref] <_me@site.example> plan\\*\\$5 beta\\* foo_bar C++ \\~ AT\\&T + a\\*b \\~ :smile: [~~! 50% ©~~ \\\n>   ](https://site.example/a)\\_\n> - [x] \\[^note]<kbd>Ctrl</kbd>[ref]\n\nThe end\n"
+ }
+}

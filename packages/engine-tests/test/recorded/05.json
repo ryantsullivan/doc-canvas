@@ -1,0 +1,466 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n    50%-a foo_bar !\n",
+  "notes/b.md": "# The plan\n\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n---\ntitle: Expense approvals\nstatus: draft\n---\n\n# Expense approvals\n\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n## Lists\n\n- One\n- Two\n  - Nested\n- Three\n\n1. First\n\n2. Second\n\n3. Loose third\n\n- [ ] Open task\n- [x] Done task\n\n> A quote\n> over[ ]  two lines.\n\n> [!NOTE]\n> Callouts render in GitHub.\n\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\nnst x: number = 1;\n```\n\n---\n\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n![A diagram](docs/img.png)\n\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n[^1]: The note.\n\n$$\nE = mc^2\n$$\n\n<details>\n<summaryore detail</summary>\n\nHidden **text**.\n\n</details>\n\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n```\n:::\n\n:::embed{src=costs.sheet kind=sheet view=\"Unit cos$$ts!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n[ref]: https://example.com\n\nSome <mark>highlighted</mark> text and a line\\\nbreak.\n\nTime is 10:30 and note:this stays text.\n\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)\n\n",
+  "c.markdown": "# The plan\n\n<!-a c>[$: \n"
+ },
+ "steps": [
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "a.txt",
+    "blockId": [
+     "bnothere1",
+     "bnothere1"
+    ],
+    "replace": "![alt](img.png) [&nbsp;](<a b> \"gamma alpha\")\n\n\n<div>\n! &amp; naïve - https://site.example/a_b?c=d&e=f to\n</div>\n\n\n:::other[ next **plan —**e.g. :name[label]{key=value}]\n<img src=\"a.png\" alt=\"&quot;A&quot;\"  width=\"1200\">\n\n\n:name{.class #id} \nnext [ref] ***![alt *text*](img.png \"Title\")***\n\n\n$$\nx^2\n$$\n:::",
+    "reason": " Clearer "
+   },
+   "answer": [
+    "error",
+    "Not a Markdown file: a.txt"
+   ]
+  },
+  {
+   "call": "POST /mermaid/convert",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "bid": "bnothere1"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"That document is not open.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":5,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```\n50%-a foo_bar !\n```\n\nOpen comments:\n- <c2> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c2>.json": "{\n  \"id\": \"<c2>\",\n  \"threadId\": \"<c2>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n50%-a foo_bar !\"\n  },\n  \"status\": \"open\"\n}\n"
+   }
+  },
+  {
+   "call": "POST /delete",
+   "arguments": {
+    "body": {
+     "path": "c.markdown"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"id\":\"<g12>\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "error",
+    "There is no doc at c.markdown. Use open_doc to create it."
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "error",
+    "There is no doc at c.markdown. Use open_doc to create it."
+   ],
+   "files": {
+    "c.markdown": null
+   }
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":154,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n<!-- bid:<b15> -->\n---\n\n<!-- bid:<b16> -->\ntitle: Expense approvals\nstatus: draft\n-------------\n\n<!-- bid:<b17> -->\n# Expense approvals\n\n<!-- bid:<b18> -->\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n<!-- bid:<b19> -->\n## Lists\n\n<!-- bid:<b20> -->\n- One\n- Two\n  - Nested\n- Three\n\n<!-- bid:<b21> -->\n1. First\n\n2. Second\n\n3. Loose third\n\n<!-- bid:<b22> -->\n- [ ] Open task\n- [x] Done task\n\n<!-- bid:<b23> -->\n> A quote\n> over\\[ ]  two lines.\n\n<!-- bid:<b24> -->\n> [!NOTE]\n> Callouts render in GitHub.\n\n<!-- bid:<b25> -->\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\n<!-- bid:<b26> -->\nnst x: number = 1;\n\n<!-- bid:<b27> -->\n````\n\n---\n\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n![A diagram](docs/img.png)\n\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n[^1]: The note.\n\n$$\nE = mc^2\n$$\n\n<details>\n<summaryore detail</summary>\n\nHidden **text**.\n\n</details>\n\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n````\n\n<!-- bid:<b28> -->\n::\\:\n\n<!-- bid:<b29> -->\n:::embed{src=costs.sheet kind=sheet view=\"Unit cos$$ts!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n<!-- bid:<b30> -->\n[ref]: https://example.com\n\n<!-- bid:<b31> -->\nSome <mark>highlighted</mark> text and a line\\\nbreak.\n\n<!-- bid:<b32> -->\nTime is 10:30 and note:this stays text.\n\n<!-- bid:<b33> -->\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "comment",
+   "arguments": {
+    "path": "a.txt",
+    "body": " @claude check ",
+    "blockId": "<b19>"
+   },
+   "answer": [
+    "error",
+    "Not a Markdown file: a.txt"
+   ]
+  },
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "a.md",
+    "id": "flow",
+    "find": "<",
+    "replace": "title=\"New ",
+    "reason": " Clearer "
+   },
+   "answer": [
+    "error",
+    "a.md has no diagram with id flow."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":5,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```\n50%-a foo_bar !\n```\n\nOpen comments:\n- <c2> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /mermaid/convert",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "bid": "<b15>"
+    }
+   },
+   "answer": [
+    "409 application/json",
+    "{\"error\":\"That block is gone or is no longer a Mermaid chart.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":5,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```\n50%-a foo_bar !\n```\n\nOpen comments:\n- <c2> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "open_doc",
+   "arguments": {
+    "path": "x.y.md"
+   },
+   "answer": [
+    "{\"path\":\"x.y.md\",\"url\":\"the link\",\"created\":true,\"template\":null,\"title\":\"x.y\",\"reviewState\":\"draft\",\"claudeMode\":\"auto\"}",
+    "Created x.y.md."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "math",
+    "reason": " Clearer ",
+    "markdown": "$$\nx^2\n$$",
+    "src": "https://site.example/a",
+    "x": "Month"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b34>\"]}",
+    "Added a math."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":154,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n<!-- bid:<b15> -->\n---\n\n<!-- bid:<b16> -->\ntitle: Expense approvals\nstatus: draft\n-------------\n\n<!-- bid:<b17> -->\n# Expense approvals\n\n<!-- bid:<b18> -->\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n<!-- bid:<b19> -->\n## Lists\n\n<!-- bid:<b20> -->\n- One\n- Two\n  - Nested\n- Three\n\n<!-- bid:<b21> -->\n1. First\n\n2. Second\n\n3. Loose third\n\n<!-- bid:<b22> -->\n- [ ] Open task\n- [x] Done task\n\n<!-- bid:<b23> -->\n> A quote\n> over\\[ ]  two lines.\n\n<!-- bid:<b24> -->\n> [!NOTE]\n> Callouts render in GitHub.\n\n<!-- bid:<b25> -->\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\n<!-- bid:<b26> -->\nnst x: number = 1;\n\n<!-- bid:<b27> -->\n````\n\n---\n\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n![A diagram](docs/img.png)\n\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n[^1]: The note.\n\n$$\nE = mc^2\n$$\n\n<details>\n<summaryore detail</summary>\n\nHidden **text**.\n\n</details>\n\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n````\n\n<!-- bid:<b28> -->\n::\\:\n\n<!-- bid:<b29> -->\n:::embed{src=costs.sheet kind=sheet view=\"Unit cos$$ts!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n<!-- bid:<b30> -->\n[ref]: https://example.com\n\n<!-- bid:<b31> -->\nSome <mark>highlighted</mark> text and a line\\\nbreak.\n\n<!-- bid:<b32> -->\nTime is 10:30 and note:this stays text.\n\n<!-- bid:<b33> -->\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)\n\n<!-- bid:<b34> -->\n$$\nx^2\n$$"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.md": "# The plan\n\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n---\ntitle: Expense approvals\nstatus: draft\n---\n\n# Expense approvals\n\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n## Lists\n\n- One\n- Two\n  - Nested\n- Three\n\n1. First\n\n2. Second\n\n3. Loose third\n\n- [ ] Open task\n- [x] Done task\n\n> A quote\n> over[ ]  two lines.\n\n> [!NOTE]\n> Callouts render in GitHub.\n\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\nnst x: number = 1;\n```\n\n---\n\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n![A diagram](docs/img.png)\n\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n[^1]: The note.\n\n$$\nE = mc^2\n$$\n\n<details>\n<summaryore detail</summary>\n\nHidden **text**.\n\n</details>\n\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n```\n:::\n\n:::embed{src=costs.sheet kind=sheet view=\"Unit cos$$ts!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n[ref]: https://example.com\n\nSome <mark>highlighted</mark> text and a line\\\nbreak.\n\nTime is 10:30 and note:this stays text.\n\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)\n\n$$\nx^2\n$$\n",
+    "x.y.md": ""
+   }
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "notes/b.md",
+    "blockId": [
+     "<b29>",
+     "<b21>"
+    ],
+    "replace": "<details><summary>~</summary>\nR&D e.g. &copy; +\n</details>\n\n:::embed{src=page.html height=200}\n:::",
+    "reason": " Clearer ",
+    "mode": "direct"
+   },
+   "answer": [
+    "error",
+    "Block ids must be next to each other, with no other block between them."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":154,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n<!-- bid:<b15> -->\n---\n\n<!-- bid:<b16> -->\ntitle: Expense approvals\nstatus: draft\n-------------\n\n<!-- bid:<b17> -->\n# Expense approvals\n\n<!-- bid:<b18> -->\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n<!-- bid:<b19> -->\n## Lists\n\n<!-- bid:<b20> -->\n- One\n- Two\n  - Nested\n- Three\n\n<!-- bid:<b21> -->\n1. First\n\n2. Second\n\n3. Loose third\n\n<!-- bid:<b22> -->\n- [ ] Open task\n- [x] Done task\n\n<!-- bid:<b23> -->\n> A quote\n> over\\[ ]  two lines.\n\n<!-- bid:<b24> -->\n> [!NOTE]\n> Callouts render in GitHub.\n\n<!-- bid:<b25> -->\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\n<!-- bid:<b26> -->\nnst x: number = 1;\n\n<!-- bid:<b27> -->\n````\n\n---\n\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n![A diagram](docs/img.png)\n\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n[^1]: The note.\n\n$$\nE = mc^2\n$$\n\n<details>\n<summaryore detail</summary>\n\nHidden **text**.\n\n</details>\n\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n````\n\n<!-- bid:<b28> -->\n::\\:\n\n<!-- bid:<b29> -->\n:::embed{src=costs.sheet kind=sheet view=\"Unit cos$$ts!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n<!-- bid:<b30> -->\n[ref]: https://example.com\n\n<!-- bid:<b31> -->\nSome <mark>highlighted</mark> text and a line\\\nbreak.\n\n<!-- bid:<b32> -->\nTime is 10:30 and note:this stays text.\n\n<!-- bid:<b33> -->\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)\n\n<!-- bid:<b34> -->\n$$\nx^2\n$$"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "comment",
+   "arguments": {
+    "path": "c.markdown",
+    "body": " ",
+    "find": ""
+   },
+   "answer": [
+    "error",
+    "There is no doc at c.markdown. Use open_doc to create it."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "error",
+    "There is no doc at c.markdown. Use open_doc to create it."
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "error",
+    "There is no doc at c.markdown. Use open_doc to create it."
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "no.md",
+    "find": "**text**.",
+    "replace": "~~[ref][] <me@site.example> <kbd>Ctrl</kbd>~~ $$x$$ [^note]",
+    "reason": "Shorter"
+   },
+   "answer": [
+    "error",
+    "There is no doc at no.md. Use open_doc to create it."
+   ]
+  },
+  {
+   "call": "POST /diagram/label",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md",
+     "file": "../flow",
+     "label": "none",
+     "text": ""
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No diagram in that document uses that file.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":154,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n<!-- bid:<b15> -->\n---\n\n<!-- bid:<b16> -->\ntitle: Expense approvals\nstatus: draft\n-------------\n\n<!-- bid:<b17> -->\n# Expense approvals\n\n<!-- bid:<b18> -->\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n<!-- bid:<b19> -->\n## Lists\n\n<!-- bid:<b20> -->\n- One\n- Two\n  - Nested\n- Three\n\n<!-- bid:<b21> -->\n1. First\n\n2. Second\n\n3. Loose third\n\n<!-- bid:<b22> -->\n- [ ] Open task\n- [x] Done task\n\n<!-- bid:<b23> -->\n> A quote\n> over\\[ ]  two lines.\n\n<!-- bid:<b24> -->\n> [!NOTE]\n> Callouts render in GitHub.\n\n<!-- bid:<b25> -->\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\n<!-- bid:<b26> -->\nnst x: number = 1;\n\n<!-- bid:<b27> -->\n````\n\n---\n\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n![A diagram](docs/img.png)\n\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n[^1]: The note.\n\n$$\nE = mc^2\n$$\n\n<details>\n<summaryore detail</summary>\n\nHidden **text**.\n\n</details>\n\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n````\n\n<!-- bid:<b28> -->\n::\\:\n\n<!-- bid:<b29> -->\n:::embed{src=costs.sheet kind=sheet view=\"Unit cos$$ts!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n<!-- bid:<b30> -->\n[ref]: https://example.com\n\n<!-- bid:<b31> -->\nSome <mark>highlighted</mark> text and a line\\\nbreak.\n\n<!-- bid:<b32> -->\nTime is 10:30 and note:this stays text.\n\n<!-- bid:<b33> -->\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)\n\n<!-- bid:<b34> -->\n$$\nx^2\n$$"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "export",
+   "arguments": {
+    "path": "c.markdown",
+    "format": "docx",
+    "suggestions": "tracked",
+    "anyway": true
+   },
+   "answer": [
+    "error",
+    "There is no doc at c.markdown. Use open_doc to create it."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "error",
+    "There is no doc at c.markdown. Use open_doc to create it."
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "error",
+    "There is no doc at c.markdown. Use open_doc to create it."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b35>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b36>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "error",
+    "There is no doc at c.markdown. Use open_doc to create it."
+   ]
+  }
+ ],
+ "end": {
+  "a.canvas/comments/<c2>.json": "{\n  \"id\": \"<c2>\",\n  \"threadId\": \"<c2>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n50%-a foo_bar !\\nThe end\"\n  },\n  \"status\": \"open\"\n}\n",
+  "a.md": "# The plan\n\n    50%-a foo_bar !\n\nThe end\n",
+  "notes/b.md": "# The plan\n\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n---\ntitle: Expense approvals\nstatus: draft\n---\n\n# Expense approvals\n\nA paragraph with **bold**, *italic*, ~~strike~~, `code`, a [link](https://example.com \"Title\") and **bold with *nested italic* inside**.\n\n## Lists\n\n- One\n- Two\n  - Nested\n- Three\n\n1. First\n\n2. Second\n\n3. Loose third\n\n- [ ] Open task\n- [x] Done task\n\n> A quote\n> over[ ]  two lines.\n\n> [!NOTE]\n> Callouts render in GitHub.\n\n> [!WARNING]\n> Careful.\n>\n> Second paragraph.\n\nnst x: number = 1;\n```\n\n---\n\n| Name | Count |  Note  |\n| :--- | ----: | :----: |\n| A    |     1 |    x   |\n| B    |     2 | y<br>z |\n\n![A diagram](docs/img.png)\n\nText with a footnote.[^1] And inline math $a^2 + b^2$.\n\n[^1]: The note.\n\n$$\nE = mc^2\n$$\n\n<details>\n<summaryore detail</summary>\n\nHidden **text**.\n\n</details>\n\n:::diagram{id=flow}\n![Flow of approvals](expense.canvas/diagrams/flow.svg)\n:::\n\n:::chart{type=line x=quarter y=revenue title=\"Revenue by quarter\"}\n```csv\nquarter,revenue\nQ1,10\nQ2,12\n```\n:::\n\n:::embed{src=costs.sheet kind=sheet view=\"Unit cos$$ts!A1:B9\" height=320 title=\"Unit costs\"}\n:::\n\n[ref]: https://example.com\n\nSome <mark>highlighted</mark> text and a line\\\nbreak.\n\nTime is 10:30 and note:this stays text.\n\n[![Build](https://ci.example/badge.svg)](https://ci.example/builds) [![Docs](https://docs.example/badge.svg)](https://docs.example)\n\n$$\nx^2\n$$\n\nThe end\n"
+ }
+}

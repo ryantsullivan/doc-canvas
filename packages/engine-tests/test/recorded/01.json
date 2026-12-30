@@ -1,0 +1,404 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n:::chart[[ref]]\n1. <details>\n   <summary>C++ &copy;</summary>\n\n   __*<https://site.example> **(y) café**&copy;   \n   next <!-- comment -->****[plan][ref] [10:30](https://site.example/a(b)) **“quoted”** café 日本語*gamma******a the (y) 50% snake_case_name AT&T $$x$$**__\n\n   </detai::ls>\n10. > <me@site.example>\n10. [^note]: **alpha**नमस्ते @name ~~~<me@site.example> `` … ` ``~~~ **R&D**to the\n10. <details><summary>AT&T</su_mmary>\n    note:this 2. www.site.example to 😀 the “quoted”\n    </details>\n:::\n\n- _`` https://site.example/a_b?c=d&e=f ` `` me@site.example \\* note:this café 50% - R&D $$x$$ $ x $_\n+ :::chart{type=line x=\"[x]\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n- - [x] ::::outer\n        `` e&amp;.g. ` ``note:this a*b a*b \\* &amp; 10:30![alt *text*](img.png \"Title\")\n        :::inner\n        [**of**snake_case_name $ x $][ref] <kbd>Ctrl</kbd> :name[label]{key=value} :name[label]{key=value}\n        :::\n     ***\n  - [x] <!-- a comment -->\n",
+  "notes/b.md": "",
+  "c.markdown": "# The plan\n\n    50%\n    日本語 &amp;   a|b &copy; http://site.example/(x) plan\n\n\n    a*b x < y -\n    foo_bar —\n\n\n:::chart{type=line x=\"=\" y=v}\n```csv\na,b\n1,2\n```\n:::\n"
+ },
+ "steps": [
+  {
+   "call": "POST /mermaid/convert",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "bid": "bnothere1",
+     "text": "graph TD\n  A["
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"That document is not open.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":16,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```\n50%\n日本語 &amp;   a|b &copy; http://site.example/(x) plan\n\n\na*b x < y -\nfoo_bar —\n```\n\n<!-- bid:<b2> -->\n:::chart{type=line x=\"=\" y=v}\n```csv\na,b\n1,2\n```\n:::"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "open_doc",
+   "arguments": {
+    "path": "new"
+   },
+   "answer": [
+    "{\"path\":\"new.md\",\"url\":\"the link\",\"created\":true,\"template\":null,\"title\":\"new\",\"reviewState\":\"draft\",\"claudeMode\":\"auto\"}",
+    "Created new.md."
+   ]
+  },
+  {
+   "call": "GET /home",
+   "arguments": {},
+   "answer": [
+    "200 application/json",
+    "{\"deleted\":[],\"docs\":[{\"path\":\"a.md\",\"reviewState\":\"draft\",\"start\":\"# The plan\\n\\n:::chart[[ref]]\\n1. <details>\\n   <summary>C++ &copy;</summary>\\n\\n   __*<https://site.example> **(y) café**&copy;   \\n   next <!-- comment -->****[plan][ref] [10:30](https://site.example/a(b)) **“quoted”** café 日本語*gamma******a the (y) 50% snake_case_name AT&T $$x$$**__\\n\\n   </detai::ls>\\n10. > <me@site.example>\\n10. [^note]: **alpha**नमस्ते @name ~~~<me@site.example> `` … ` ``~~~ **R&D**to the\\n10. <details><summary>AT&T</su_mmary>\\n    note:this 2. www.site.example to 😀 the “quoted”\\n    </details>\\n:::\\n\\n- _`` https://site.example/a_b?c=d&e=f ` `` me@site.example \\\\* note:this café 50% - R&D $$x$$ $ x $_\\n+ :::chart{type=line x=\\\"[x]\\\" y=v}\\n  ```csv\\n  a,b\\n  1,2\\n  ```\\n  :::\\n- - [x] ::::outer\\n        `` e&amp;.g. ` ``note:this a*b a*b \\\\* &amp; 10:30![alt *text*](img.png \\\"Title\\\")\\n        :::inner\\n        [**of**snake_case_name $ x $][ref] <kbd>Ctrl</kbd> :name[label]{key=value} :name[label]{key=value}\\n        :::\\n     ***\\n  - [x] <!-- a comment -->\\n\",\"title\":\"The plan\",\"updatedAt\":\"<time>\",\"words\":34},{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"start\":\"# The plan\\n\\n    50%\\n    日本語 &amp;   a|b &copy; http://site.example/(x) plan\\n\\n\\n    a*b x < y -\\n    foo_bar —\\n\\n\\n:::chart{type=line x=\\\"=\\\" y=v}\\n```csv\\na,b\\n1,2\\n```\\n:::\\n\",\"title\":\"The plan\",\"updatedAt\":\"<time>\",\"words\":18},{\"path\":\"new.md\",\"reviewState\":\"draft\",\"start\":\"\",\"title\":\"new\",\"updatedAt\":\"<time>\",\"words\":0},{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"start\":\"\",\"title\":\"b\",\"updatedAt\":\"<time>\",\"words\":0},{\"ask\":\"Please convert `old.md` to UTF-8 text without changing its words, so that doc-canvas can open it.\",\"path\":\"old.md\",\"problem\":\"It is not saved as UTF-8 text, and opening it could damage it.\",\"reviewState\":\"draft\",\"title\":\"old\",\"updatedAt\":\"<time>\",\"words\":0}]}"
+   ]
+  },
+  {
+   "call": "POST /conflict",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "choices": [
+      "ours"
+     ],
+     "expected": "x"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"That document is not open.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":24,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n:::chart[[ref]]\n1. <details>\n   <summary>C++ &copy;</summary>\n\n   __*<https://site.example> **(y) café**&copy;   \n   next <!-- comment -->****[plan][ref] [10:30](https://site.example/a(b)) **“quoted”** café 日本語*gamma******a the (y) 50% snake_case_name AT&T $$x$$**__\n\n   </detai::ls>\n10. > <me@site.example>\n10. [^note]: **alpha**नमस्ते @name ~~~<me@site.example> `` … ` ``~~~ **R&D**to the\n10. <details><summary>AT&T</su_mmary>\n    note:this 2. www.site.example to 😀 the “quoted”\n    </details>\n:::\n\n<!-- bid:<b15> -->\n- *`` https://site.example/a_b?c=d&e=f ` `` <me@site.example> \\* note:this café 50% - R\\&D $x$ $x$*\n\n<!-- bid:<b16> -->\n- :::chart{type=line x=[x] y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n<!-- bid:<b17> -->\n- - [x] :::\\:outer\n    `` e&amp;.g. ` ``note:this a*b a*b \\* & 10:30![alt *text*](img.png \"Title\")\n    ::\\:inner\n    \\[**of**snake_case_name $x$]\\[ref] <kbd>Ctrl</kbd> :name[label]{key=value} :name[label]{key=value}\n    ::\\:\n\n    ---\n  - [x] <!-- a comment -->\n\nOpen comments:\n- <c3> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c3>.json": "{\n  \"id\": \"<c3>\",\n  \"threadId\": \"<c3>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n￼\\nhttps://site.example/a_b?c=d&\"\n  },\n  \"status\": \"open\"\n}\n",
+    "new.md": ""
+   }
+  },
+  {
+   "call": "GET /search",
+   "arguments": {
+    "query": {
+     "q": ":::"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"results\":[{\"line\":3,\"path\":\"a.md\",\"text\":\":::chart[[ref]]\",\"title\":\"The plan\"},{\"line\":11,\"path\":\"c.markdown\",\"text\":\":::chart{type=line x=\\\"=\\\" y=v}\",\"title\":\"The plan\"}]}"
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "c.markdown",
+    "blockId": "<b15>",
+    "replace": "",
+    "reason": "Because",
+    "mode": "suggest"
+   },
+   "answer": [
+    "error",
+    "No block with id <b15>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":16,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```\n50%\n日本語 &amp;   a|b &copy; http://site.example/(x) plan\n\n\na*b x < y -\nfoo_bar —\n```\n\n<!-- bid:<b2> -->\n:::chart{type=line x=\"=\" y=v}\n```csv\na,b\n1,2\n```\n:::"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "search_docs",
+   "arguments": {
+    "query": "this"
+   },
+   "answer": [
+    "{\"count\":3}",
+    "- a.md:14 (The plan): note:this 2. www.site.example to 😀 the “quoted”\n- a.md:18 (The plan): - _`` https://site.example/a_b?c=d&e=f ` `` me@site.example \\* note:this café 50% - R&D $$x$$ $ x $_\n- a.md:26 (The plan): `` e&amp;.g. ` ``note:this a*b a*b \\* &amp; 10:30![alt *text*](img.png \"Title\")"
+   ]
+  },
+  {
+   "call": "POST /claude/undo",
+   "arguments": {
+    "body": {
+     "path": "c.markdown"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"remaining\":0,\"undone\":false}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":16,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```\n50%\n日本語 &amp;   a|b &copy; http://site.example/(x) plan\n\n\na*b x < y -\nfoo_bar —\n```\n\n<!-- bid:<b2> -->\n:::chart{type=line x=\"=\" y=v}\n```csv\na,b\n1,2\n```\n:::"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "list_docs",
+   "arguments": {},
+   "answer": [
+    "{\"count\":5,\"open\":[\"a.md\",\"c.markdown\",\"new.md\"]}",
+    "- a.md · \"The plan\" · draft · 1 open comment · open\n- c.markdown · \"The plan\" · draft · open\n- new.md · \"new\" · draft · open\n- notes/b.md · \"b\" · draft\n- old.md · \"Caf�\" · draft"
+   ]
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "notes/b.md",
+    "heading": "Risks",
+    "markdown": "- <details>\n  <summary>10:30 plan +</summary>\n\n  ****<https://site.example> :name[label]{key=value} a*b a*b 10:30   — x < y** <kbd>Ctrl</kbd>**\n\n  </details>\n- <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> ~[^note]~ _~[ref][]![alt *text*](img.png \"Title\")~_ ~~[<!-- comment -->***(y) — नमस्ते***<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"><br>](<a b> \"“quoted” [x]\") ~**2.**- [beta delta][ref] [^note]~ `C++` ![alt][ref]~~\n  =",
+    "after": "<b14>"
+   },
+   "answer": [
+    "error",
+    "No block with id <b14>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b18> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /history/restore",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":16,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```\n50%\n日本語 &amp;   a|b &copy; http://site.example/(x) plan\n\n\na*b x < y -\nfoo_bar —\n```\n\n<!-- bid:<b2> -->\n:::chart{type=line x=\"=\" y=v}\n```csv\na,b\n1,2\n```\n:::"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "c.markdown",
+    "id": "flow",
+    "module": "import { Pillars } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst roof = { id: 'vision', label: 'Documents people and Claude edit together' };\n\nconst pillars = [\n  {\n    id: 'live',\n    label: 'Live editing',\n    items: [\n      { id: 'yjs', label: 'Shared Yjs documents' },\n      { id: 'presence', label: 'Presence and cursors' },\n    ],\n  },\n  {\n    id: 'plain',\n    label: 'Plain files',\n    note: 'Markdown in the repo',\n    items: [\n      { id: 'roundtrip', label: 'Lossless round trip' },\n      { id: 'sidecars', label: 'Sidecar files for comments' },\n      { id: 'git', label: 'Readable diffs' },\n    ],\n  },\n  {\n    id: 'visuals',\n    label: 'Diagrams and charts',\n    items: [\n      { id: 'kit', label: 'Layout helpers' },\n      { id: 'look', label: 'Checked by eye' },\n    ],\n  },\n];\n\nconst base = { id: 'local', label: 'Runs locally, nothing fetched at run time' };\n\nexport default function Strategy() {\n  return <Pillars roof={roof} pillars={pillars} base={base} title=\"Product pillars\" />;\n}\n",
+    "alt": " ",
+    "after": "<b14>",
+    "reason": " Clearer ",
+    "mode": "direct"
+   },
+   "answer": [
+    "error",
+    "No block with id <b14>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":16,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```\n50%\n日本語 &amp;   a|b &copy; http://site.example/(x) plan\n\n\na*b x < y -\nfoo_bar —\n```\n\n<!-- bid:<b2> -->\n:::chart{type=line x=\"=\" y=v}\n```csv\na,b\n1,2\n```\n:::"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "GET /history",
+   "arguments": {
+    "query": {
+     "doc": "no.md"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"versions\":[]}"
+   ]
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "c.markdown",
+    "heading": "Risks",
+    "markdown": "![alt](img.png)<!-- comment -->\n\n\n[ref]: https://site.example/x \"snake_case_name\"",
+    "after": "<b15>",
+    "level": 2,
+    "reason": " Clearer ",
+    "mode": "suggest"
+   },
+   "answer": [
+    "error",
+    "No block with id <b15>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":16,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```\n50%\n日本語 &amp;   a|b &copy; http://site.example/(x) plan\n\n\na*b x < y -\nfoo_bar —\n```\n\n<!-- bid:<b2> -->\n:::chart{type=line x=\"=\" y=v}\n```csv\na,b\n1,2\n```\n:::"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b19>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b20>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b21>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.md": "# The plan\n\n:::chart[[ref]]\n1. <details>\n   <summary>C++ &copy;</summary>\n\n   __*<https://site.example> **(y) café**&copy;   \n   next <!-- comment -->****[plan][ref] [10:30](https://site.example/a(b)) **“quoted”** café 日本語*gamma******a the (y) 50% snake_case_name AT&T $$x$$**__\n\n   </detai::ls>\n10. > <me@site.example>\n10. [^note]: **alpha**नमस्ते @name ~~~<me@site.example> `` … ` ``~~~ **R&D**to the\n10. <details><summary>AT&T</su_mmary>\n    note:this 2. www.site.example to 😀 the “quoted”\n    </details>\n:::\n\n- _`` https://site.example/a_b?c=d&e=f ` `` me@site.example \\* note:this café 50% - R&D $$x$$ $ x $_\n+ :::chart{type=line x=\"[x]\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n- - [x] ::::outer\n        `` e&amp;.g. ` ``note:this a*b a*b \\* &amp; 10:30![alt *text*](img.png \"Title\")\n        :::inner\n        [**of**snake_case_name $ x $][ref] <kbd>Ctrl</kbd> :name[label]{key=value} :name[label]{key=value}\n        :::\n     ***\n  - [x] <!-- a comment -->\n\nThe end\n",
+  "c.markdown": "# The plan\n\n    50%\n    日本語 &amp;   a|b &copy; http://site.example/(x) plan\n\n\n    a*b x < y -\n    foo_bar —\n\n\n:::chart{type=line x=\"=\" y=v}\n```csv\na,b\n1,2\n```\n:::\n\nThe end\n",
+  "notes/b.md": "The end\n"
+ }
+}

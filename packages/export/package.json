@@ -1,0 +1,21 @@
+{
+  "name": "@doc-canvas/export",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./walk": "./src/walk.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@doc-canvas/core": "workspace:*",
+    "docx": "^9.18.0",
+    "fflate": "^0.8.4",
+    "katex": "^0.19.1"
+  }
+}

@@ -1,0 +1,16 @@
+packages:
+  - packages/*
+  - vendor/*
+onlyBuiltDependencies:
+  - esbuild
+# docx 9.18 lists nanoid 6 (Node 22+) but ships it inlined in its build and never imports it; nanoid 5
+# keeps installs clean on Node 20.19, which the repo supports.
+overrides:
+  docx>nanoid: ^5.1.6
+  # remark-math asks for an older KaTeX with a known flaw. One copy is enough.
+  katex: 0.19.1
+# Its licence is only named in its README, and THIRD-PARTY-NOTICES.txt needs the text.
+patchedDependencies:
+  format@0.2.2: patches/format@0.2.2.patch
+  # Keeps the marks of formulas and other inline parts that are not text (a suggestion, a comment, a link).
+  '@tiptap/y-tiptap@3.3.3': patches/@tiptap__y-tiptap@3.3.3.patch

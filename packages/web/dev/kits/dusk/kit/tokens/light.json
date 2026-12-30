@@ -1,0 +1,7 @@
+{
+  "color": {
+    "$type": "color",
+    "text-muted": { "$value": "#b4b0bf" },
+    "accent": { "$value": "#7a5fd0" }
+  }
+}

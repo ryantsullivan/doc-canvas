@@ -1,0 +1,5 @@
+doc-canvas: Markdown docs in this repo, open in a live canvas where the person and Claude write together.
+While a doc is open, change it with these tools rather than Edit or Write, so edits show up live, arrive as suggestions when they should, and undo in one step.
+Start with read_doc (outline), then read only the blocks you need. Quote text exactly in find. Never invent facts: leave a comment asking for what you do not have.
+Once a doc is open the plugin listens for comments to you and wakes you when one arrives, so end your turn as usual; the person never has to start it.
+Accepting or rejecting suggestions, and switching the Claude mode, are the person's decisions; settle and set_claude_mode are only for when they ask you to in this session.

@@ -1,0 +1,114 @@
+/* Comments: highlights in the page, and how the rail places threads. The thread card is in @canvas/design. */
+
+/* The mark itself is drawn plain; the highlight comes from decorations, so resolved threads fade. */
+.dc-prose span[data-comment]:not(.dc-comment) {
+  background: none;
+  border-bottom: 0;
+}
+.dc-prose .dc-comment {
+  background: var(--color-comment);
+  border-bottom: 2px solid color-mix(in srgb, var(--color-comment-active) 70%, transparent);
+  border-radius: 1px;
+  transition: background var(--duration-fast) var(--easing-standard);
+}
+/* A highlight in more than one piece, as where Find marks a word in it: not two comments of a card. */
+.dc-prose .dc-comment + .dc-comment {
+  padding-top: 0;
+  border-top: 0;
+}
+.dc-prose .dc-comment-active {
+  background: var(--color-comment-active);
+  border-bottom-color: var(--color-comment-active);
+}
+/* The color of a link is too light on this one in the dark theme. Its line still tells it apart. */
+.dc-prose :is(a .dc-comment-active, .dc-comment-active a) {
+  color: var(--color-text);
+}
+/* A comment on a whole block, such as an image. The outline stays clear of the selection's. */
+.dc-prose .dc-block-commented {
+  background: none;
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-comment-active) 55%, transparent);
+}
+.dc-prose .dc-block-commented.dc-comment-active {
+  box-shadow: 0 0 0 4px var(--color-comment-active);
+}
+/* The rail. */
+.dc-comments-rail {
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+}
+.dc-comments-rail[data-mode='rail'] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100%;
+  max-width: 320px;
+}
+.dc-comments-rail[data-mode='rail'] .dc-comments-stack {
+  position: relative;
+  flex: none;
+}
+.dc-comments-rail[data-mode='rail'] .dc-thread {
+  left: 0;
+  right: 0;
+}
+.dc-thread[data-settled] {
+  transition:
+    top var(--duration-base) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+.dc-comments-footer {
+  padding: var(--space-4) 0 var(--space-2);
+}
+.dc-resolved-toggle {
+  color: var(--color-text-muted);
+}
+.dc-statusbar .dc-resolved-toggle {
+  height: 24px;
+  font-size: inherit;
+}
+.dc-comments-detached {
+  display: grid;
+  gap: var(--space-2);
+}
+.dc-comments-detached h3 {
+  margin: 0;
+  font-size: var(--size-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.dc-comments-detached > p {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+.dc-comments-rail[data-mode='rail'] .dc-comments-detached {
+  position: absolute;
+  inset-inline: 0;
+}
+.dc-comments-rail[data-mode='panel'] .dc-comments-stack {
+  display: grid;
+  gap: var(--space-2);
+}
+.dc-comments-empty {
+  margin: var(--space-2) 0;
+  color: var(--color-text-muted);
+}
+
+/* Hands a plain comment to Claude, under the thread it belongs to. */
+.dc-send-to-claude {
+  margin-top: var(--space-2);
+  color: var(--color-claude);
+}
+/* On the line of the other words in the status bar. */
+.dc-comments-status {
+  display: flex;
+  align-items: center;
+}
+.dc-comments-status > span {
+  margin-inline-end: var(--space-1);
+}

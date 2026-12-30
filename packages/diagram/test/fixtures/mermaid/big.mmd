@@ -1,0 +1,16 @@
+graph TD
+  A[Request arrives] --> B{Authenticated?}
+  B -->|No| C[Return 401]
+  B -->|Yes| D[Load session]
+  D --> E{Rate limited?}
+  E -->|Yes| F[Return 429]
+  E -->|No| G[Parse body]
+  G --> H{Valid?}
+  H -->|No| I[Return 400]
+  H -->|Yes| J[Check cache]
+  J --> K{Hit?}
+  K -->|Yes| L[Serve cached]
+  K -->|No| M[(Query database)]
+  M --> N[Render response]
+  N --> O[Store in cache]
+  O --> L

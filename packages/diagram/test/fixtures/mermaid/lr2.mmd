@@ -1,0 +1,7 @@
+graph LR
+  A[Write] --> B{Review}
+  subgraph ship [Ship it]
+    C[Merge] --> D([Release])
+  end
+  B -->|ok| C
+  B -->|changes| A

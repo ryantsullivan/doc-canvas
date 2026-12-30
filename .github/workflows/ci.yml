@@ -1,0 +1,377 @@
+name: CI
+
+# Minutes cost money. A push to a pull request runs the quick checks. The slow ones run when it has the label
+# `ready to merge`, and never twice for the same files: main takes over what passed in the pull request.
+# `scripts/ci-plan.mjs` decides.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  push:
+    branches: [main]
+
+concurrency:
+  # Another label must not stop the checks that are running.
+  group: ci-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'ready to merge' && '-label' || '' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: read # to see what passed before, and to take the plugin from there
+
+jobs:
+  plan:
+    name: Which checks are needed
+    if: ${{ !(github.event.action == 'labeled' && github.event.label.name != 'ready to merge') }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    outputs:
+      check: ${{ steps.plan.outputs.check }}
+      check-mark: ${{ steps.plan.outputs.check-mark }}
+      page: ${{ steps.plan.outputs.page }}
+      page-mark: ${{ steps.plan.outputs.page-mark }}
+      engine: ${{ steps.plan.outputs.engine }}
+      engine-mark: ${{ steps.plan.outputs.engine-mark }}
+      parity: ${{ steps.plan.outputs.parity }}
+      parity-mark: ${{ steps.plan.outputs.parity-mark }}
+      plugin: ${{ steps.plan.outputs.plugin }}
+      plugin-mark: ${{ steps.plan.outputs.plugin-mark }}
+      windows: ${{ steps.plan.outputs.windows }}
+      windows-mark: ${{ steps.plan.outputs.windows-mark }}
+      plugin-run: ${{ steps.plan.outputs.plugin-run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: node scripts/ci-plan.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          IS_READY: ${{ contains(github.event.pull_request.labels.*.name, 'ready to merge') }}
+
+  check:
+    name: Lint, types and unit tests
+    needs: plan
+    if: needs.plan.outputs.check == 'run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Evals dry run
+        run: node scripts/check-evals.mjs .
+      - name: Names that must stay out
+        run: node scripts/plugin.mjs names
+        env: { FORBIDDEN_TERMS: '${{ secrets.FORBIDDEN_TERMS }}' }
+      - name: Notices of what is built in
+        run: node scripts/plugin.mjs notices --check
+      - run: echo "$GITHUB_RUN_ID" > passed
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.check-mark }}
+          path: passed
+          overwrite: true
+          retention-days: 30
+
+  page:
+    name: End-to-end tests of the page
+    needs: plan
+    if: needs.plan.outputs.page == 'run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      # Those of the page with the program are below, with what ships.
+      - run: pnpm --filter @doc-canvas/web --filter @doc-canvas/export test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: packages/*/playwright-report
+          retention-days: 7
+      - run: echo "$GITHUB_RUN_ID" > passed
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.page-mark }}
+          path: passed
+          overwrite: true
+          retention-days: 30
+
+  engine:
+    name: Rust engine
+    needs: plan
+    if: needs.plan.outputs.engine == 'run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # Smaller to build and to keep for the next run.
+    env: { CARGO_INCREMENTAL: 0, CARGO_PROFILE_DEV_DEBUG: 0, CARGO_PROFILE_TEST_DEBUG: 0 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            engine/target
+          key: engine-tests-${{ hashFiles('engine/Cargo.lock') }}
+          restore-keys: engine-tests-
+      - run: pnpm install --frozen-lockfile
+      - run: cargo fmt --check
+        working-directory: engine
+      - run: cargo clippy --all-targets --locked -- -D warnings
+        working-directory: engine
+      # The tests draw and export with them.
+      - run: pnpm engine:scripts
+      - run: cargo test --locked
+        working-directory: engine
+      - run: echo "$GITHUB_RUN_ID" > passed
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.engine-mark }}
+          path: passed
+          overwrite: true
+          retention-days: 30
+
+  parity:
+    name: Same results as the page
+    needs: plan
+    if: needs.plan.outputs.parity == 'run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # Smaller to build and to keep for the next run.
+    env: { CARGO_INCREMENTAL: 0, CARGO_PROFILE_DEV_DEBUG: 0, CARGO_PROFILE_TEST_DEBUG: 0 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            engine/target
+          key: engine-parity-${{ hashFiles('engine/Cargo.lock') }}
+          restore-keys: engine-parity-
+      - run: pnpm install --frozen-lockfile
+      # The same generated files every time, so that a rare difference never holds back a release.
+      - run: pnpm engine:parity --count 3000 --seed 1
+      # New ones in every pull request that changes either version; the seed is in the log.
+      - if: github.event_name == 'pull_request'
+        run: |
+          git diff --quiet HEAD^1 -- engine packages/core packages/engine-tests/parity ||
+            pnpm engine:parity --count 3000 --seed ${{ github.run_number }}
+      - run: echo "$GITHUB_RUN_ID" > passed
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.parity-mark }}
+          path: passed
+          overwrite: true
+          retention-days: 30
+
+  plugin:
+    name: Plugin
+    needs: plan
+    if: needs.plan.outputs.plugin == 'run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      PROGRAM: engine/target/x86_64-unknown-linux-musl/release/doc-canvas
+      FOR_WINDOWS: engine/target/x86_64-pc-windows-gnu/release/doc-canvas.exe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/cache/restore@v4
+        id: built
+        with:
+          path: |
+            ~/.cargo/registry
+            engine/target
+          key: engine-plugin-${{ hashFiles('engine/Cargo.lock') }}
+          restore-keys: engine-plugin-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build --without-program
+      - name: Static program
+        run: |
+          rustup target add x86_64-unknown-linux-musl
+          cargo build --locked --release --target x86_64-unknown-linux-musl -p doc-canvas --manifest-path engine/Cargo.toml
+          file "$PROGRAM" | tee /dev/stderr | grep -q static
+      # Made here, since a minute on Windows costs twice as much. It needs nothing but Windows.
+      - name: Program for Windows
+        run: |
+          sudo apt-get install --yes --no-install-recommends gcc-mingw-w64-x86-64
+          rustup target add x86_64-pc-windows-gnu
+          cargo build --locked --release --target x86_64-pc-windows-gnu -p doc-canvas --manifest-path engine/Cargo.toml
+          ! x86_64-w64-mingw32-objdump -p "$FOR_WINDOWS" | grep -E 'DLL Name: (lib|vcruntime)'
+          # What meets the system: processes, files and git. They run on Windows below.
+          mkdir -p out/tests
+          cargo test --locked --release --no-run --target x86_64-pc-windows-gnu --message-format json \
+            -p doc-scripts --test process -p doc-canvas --test page --manifest-path engine/Cargo.toml |
+            jq --raw-output 'select(.executable and .profile.test) | "\(.executable) out/tests/\(.target.name).exe"' |
+            xargs --max-args 2 cp
+          ls out/tests/process.exe out/tests/page.exe
+      # Here, so that it is kept too when a check below fails.
+      - if: steps.built.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            engine/target
+          key: ${{ steps.built.outputs.cache-primary-key }}
+      - run: install --mode 755 "$PROGRAM" "$FOR_WINDOWS" dist/engine/
+      - run: node scripts/assemble-plugin.mjs --out out/engine --require-dist --build "$GITHUB_RUN_NUMBER"
+      # The release workflow publishes this once every job has passed on main.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-plugin
+          path: |
+            out/engine
+            out/tests
+          include-hidden-files: true
+          overwrite: true
+          # Main takes it from here after the merge.
+          retention-days: 3
+      - name: Start it with no network
+        run: |
+          sudo unshare --net -- env "PATH=$PATH" "DOC_CANVAS_PLUGIN_ROOT=$PWD/out/engine" sh -c \
+            'ip link set lo up && out/engine/dist/engine/doc-canvas --self-check && node scripts/smoke-plugin.mjs out/engine'
+      - run: pnpm test:engine
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm --filter @doc-canvas/engine-tests test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-plugin
+          path: packages/engine-tests/playwright-report
+          retention-days: 7
+      - run: npm install --global @anthropic-ai/claude-code@2.1.353
+      - run: claude plugin validate --strict out/engine
+      - run: node packages/engine-tests/wake/check.mjs out/engine
+      - run: echo "$GITHUB_RUN_ID" > passed
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.plugin-mark }}
+          path: passed
+          overwrite: true
+          retention-days: 30
+
+  windows:
+    name: Plugin on Windows
+    needs: [plan, plugin]
+    # The plugin can be from an earlier run.
+    if: >-
+      !cancelled() && needs.plan.outputs.windows == 'run' &&
+      (needs.plugin.result == 'success' || needs.plan.outputs.plugin == 'passed')
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      DOC_CANVAS_ENGINE: ${{ github.workspace }}/out/engine/dist/engine/doc-canvas.exe
+      PW_CHROMIUM_PATH: C:/Program Files/Google/Chrome/Application/chrome.exe
+    # Each step runs also when one before it failed, so that one run shows all that is wrong.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build --without-program
+      - run: npm install --global @anthropic-ai/claude-code@2.1.353
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine-plugin
+          path: out
+          run-id: ${{ needs.plan.outputs.plugin-run }}
+          github-token: ${{ github.token }}
+      - run: pnpm exec vitest run hooks
+      - if: '!cancelled()'
+        name: Its processes
+        run: ./out/tests/process.exe
+      - if: '!cancelled()'
+        name: Its files and git
+        run: ./out/tests/page.exe
+      - if: '!cancelled()'
+        name: The program alone
+        env: { DOC_CANVAS_PLUGIN_ROOT: '${{ github.workspace }}/out/engine' }
+        run: ./out/engine/dist/engine/doc-canvas.exe --self-check
+      - if: '!cancelled()'
+        name: The plugin as Claude Code starts it
+        run: node scripts/smoke-plugin.mjs out/engine
+      # The real Claude Code with a scripted model; no account is needed.
+      - if: '!cancelled()'
+        name: Comments wake Claude
+        run: node packages/engine-tests/wake/check.mjs out/engine
+      - if: '!cancelled()'
+        name: The program from outside
+        run: pnpm test:engine
+      - if: '!cancelled()'
+        name: The page with it
+        run: pnpm --filter '@doc-canvas/engine-tests' test:e2e
+      - run: echo "$GITHUB_RUN_ID" > passed
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.windows-mark }}
+          path: passed
+          overwrite: true
+          retention-days: 30
+
+  done:
+    name: Everything has passed
+    needs: [plan, check, page, engine, parity, plugin, windows]
+    if: ${{ always() && !(github.event.action == 'labeled' && github.event.label.name != 'ready to merge') }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/ci-plan.mjs --done
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+      # The release workflow looks for the plugin in the run on main.
+      - if: github.event_name == 'push' && needs.plan.outputs.plugin == 'passed'
+        uses: actions/download-artifact@v4
+        with:
+          name: engine-plugin
+          path: out
+          run-id: ${{ needs.plan.outputs.plugin-run }}
+          github-token: ${{ github.token }}
+      - if: github.event_name == 'push' && needs.plan.outputs.plugin == 'passed'
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-plugin
+          path: |
+            out/engine
+            out/tests
+          include-hidden-files: true
+          overwrite: true
+          retention-days: 1

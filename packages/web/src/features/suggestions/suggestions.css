@@ -1,0 +1,186 @@
+/* Suggestions in the page: inline marks and block outlines. Cards and controls are in @canvas/design. */
+.dc-review-foot {
+  display: contents;
+}
+
+/* Inline: insertions underlined in green, deletions struck through in red (base styles in page.css). */
+.dc-prose ins[data-suggestion] {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  border-radius: 2px;
+}
+.dc-prose del[data-suggestion] {
+  text-decoration-thickness: 1.5px;
+  border-radius: 2px;
+}
+.dc-prose ins[data-suggestion].dc-suggestion-active,
+.dc-prose ins[data-suggestion] .dc-suggestion-active,
+.dc-prose .dc-suggestion-active ins[data-suggestion] {
+  box-shadow: 0 0 0 1px var(--color-insert);
+}
+.dc-prose del[data-suggestion].dc-suggestion-active,
+.dc-prose del[data-suggestion] .dc-suggestion-active,
+.dc-prose .dc-suggestion-active del[data-suggestion] {
+  box-shadow: 0 0 0 1px var(--color-delete);
+}
+/* Blocks that carry their suggestion as an attribute: code, rules, images, diagrams. */
+.dc-prose [data-suggestion-kind] {
+  position: relative;
+  border-radius: var(--radius-sm);
+}
+.dc-prose [data-suggestion-kind]::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 calc(-1 * var(--space-3));
+  width: 3px;
+  border-radius: var(--radius-full);
+}
+.dc-prose [data-suggestion-kind='insert'] {
+  outline: 1.5px solid color-mix(in srgb, var(--color-insert) 45%, transparent);
+  outline-offset: 2px;
+}
+.dc-prose [data-suggestion-kind='insert']::before {
+  background: var(--color-insert);
+}
+.dc-prose [data-suggestion-kind='delete'] {
+  opacity: 0.6;
+  outline: 1.5px dashed color-mix(in srgb, var(--color-delete) 60%, transparent);
+  outline-offset: 2px;
+}
+.dc-prose [data-suggestion-kind='delete']::before {
+  background: var(--color-delete);
+}
+.dc-prose [data-suggestion-kind].dc-suggestion-active {
+  outline-style: solid;
+  outline-width: 2px;
+}
+
+/* Read as it would be, or as it was: no mark of what changes, and only one side of it. */
+@media screen {
+  .dc-prose .dc-not-shown,
+  .dc-prose[data-reading='new'] :is(del[data-suggestion], [data-suggestion-kind='delete']),
+  .dc-prose[data-reading='old'] :is(ins[data-suggestion], [data-suggestion-kind='insert']) {
+    display: none !important;
+  }
+  .dc-prose:is([data-reading='new'], [data-reading='old']) {
+    :is(ins, del)[data-suggestion] {
+      background: none;
+      box-shadow: none;
+      color: inherit;
+      text-decoration: none;
+    }
+    [data-suggestion-kind] {
+      opacity: 1;
+      outline: none;
+    }
+    [data-suggestion-kind]::before {
+      content: none;
+    }
+  }
+}
+
+/* The review bar floats over the bottom of the page: keep room for it, so the last lines and cards
+   can always scroll clear of it, and so focus never lands under it. */
+:root[data-review-bar] {
+  --review-bar-bottom: var(--space-7);
+  /* From the bottom of the window to the top of the bar. */
+  --review-bar-reach: calc(var(--review-bar-bottom) + var(--review-bar-height));
+  scroll-padding-bottom: calc(var(--review-bar-reach) + 1.5rem);
+}
+:root[data-review-bar] .dc-body {
+  /* A short page gives up this much of its height, so it still does not scroll (page.css). */
+  --page-foot: calc(var(--review-bar-reach) + 1.5rem);
+  padding-bottom: var(--page-foot);
+}
+
+/* At 400% the bar is at the end of the page, and nothing needs room kept for it. */
+@media (max-height: 360px) and (max-width: 720px) {
+  :root[data-review-bar] {
+    scroll-padding-bottom: 0;
+  }
+  :root[data-review-bar] .dc-body {
+    --page-foot: 0px;
+  }
+}
+
+/* Too narrow for the rail: the active suggestion's card is docked above the review bar. */
+.dc-suggestion-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--review-bar-reach, var(--space-7)) + 1rem);
+  z-index: 30;
+  width: min(22rem, calc(100vw - 2 * var(--space-4)));
+  transform: translateX(-50%);
+}
+.dc-suggestion-dock[data-side='top'] {
+  top: calc(var(--dc-topbar-height, 48px) + var(--space-3));
+  bottom: auto;
+}
+/* On the card's corner, clear of the card's own buttons. */
+.dc-dock-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
+}
+.dc-suggestion-dock .dc-suggestion-card {
+  position: static;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+}
+.dc-review-bar .dc-button {
+  white-space: nowrap;
+}
+/* Narrow screens: the bar moves left so the comments button at the right stays clear. */
+@media (max-width: 759px) {
+  .dc-review-bar {
+    left: var(--space-4);
+    transform: none;
+  }
+}
+/* Phone width: no room for the bar beside the comments button, so it sits just above it. */
+@media (max-width: 560px) {
+  :root[data-review-bar] {
+    --review-bar-bottom: calc(var(--space-7) + 3rem);
+  }
+  .dc-review-bar {
+    bottom: var(--review-bar-bottom);
+    max-width: calc(100vw - 2 * var(--space-4));
+  }
+}
+/* With the comments panel open beside the page, the bar and the docked card move to what is left:
+   centred where there is room to spare, against the left edge where there is only just enough. The
+   bar takes a second row rather than run under the panel, as with a large font size. */
+@media (min-width: 760px) {
+  :root:has(.dc-side-panel[data-mode='panel']:not([hidden])) {
+    :is(.dc-review-bar, .dc-suggestion-dock) {
+      left: var(--space-2);
+      /* Percentages leave out the scroll bar, as the panel's own right edge does. */
+      max-width: calc(100% - 360px - 2 * var(--space-2));
+      transform: none;
+    }
+    .dc-review-bar {
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      border-radius: 1.5rem;
+    }
+  }
+}
+@media (min-width: 820px) {
+  :root:has(.dc-side-panel[data-mode='panel']:not([hidden])) {
+    :is(.dc-review-bar, .dc-suggestion-dock) {
+      left: calc((100% - 360px) / 2);
+      width: max-content;
+      transform: translateX(-50%);
+    }
+    .dc-suggestion-dock {
+      width: 22rem;
+    }
+    .dc-review-bar {
+      gap: var(--space-2);
+    }
+  }
+}

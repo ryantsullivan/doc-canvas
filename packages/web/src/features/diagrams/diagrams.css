@@ -1,0 +1,258 @@
+/*
+ * Diagrams name their colours as `--dc-diagram-*` tokens. The neutral ones follow the canvas's own
+ * tokens (so a brand kit and the dark theme carry over); the series and fills are the diagram
+ * package's validated categorical palette, kept in step by test/diagram-tokens.test.ts.
+ */
+:root {
+  --dc-diagram-page: var(--color-surface);
+  --dc-diagram-ink: var(--color-text);
+  --dc-diagram-ink-muted: var(--color-text-muted);
+  --dc-diagram-ink-faint: var(--color-text-faint);
+  --dc-diagram-line: var(--color-border);
+  /* Arrows carry the meaning, so they stand out from the page as much as faint text does. */
+  --dc-diagram-line-strong: var(--color-text-faint);
+  --dc-diagram-grid: var(--color-surface-sunken);
+  --dc-diagram-surface: var(--color-surface-sunken);
+  --dc-diagram-surface-raised: var(--color-surface-raised);
+  /* The first colour of charts, so that charts and drawings on one page share a hue. A kit has its own, below. */
+  --dc-diagram-accent: var(--dc-diagram-series-1);
+  --dc-diagram-accent-fill: var(--dc-diagram-fill-1);
+  /* Steps from the page to the accent, and a grey for what stands back, light enough for words on them. */
+  --dc-diagram-accent-light: color-mix(in srgb, var(--dc-diagram-accent) 28%, var(--color-surface));
+  --dc-diagram-accent-mid: color-mix(in srgb, var(--dc-diagram-accent) 50%, var(--color-surface));
+  --dc-diagram-back: color-mix(in srgb, var(--color-text) 12%, var(--color-surface));
+  /* With the grey above, three layers of a cut that can be told apart. */
+  --dc-diagram-ground: color-mix(in srgb, var(--color-text) 6%, var(--color-surface));
+  --dc-diagram-ground-deep: color-mix(in srgb, var(--color-text) 24%, var(--color-surface));
+  /* Colours that stand for something. The `ink` of each is for words on the page. */
+  --dc-diagram-accent-ink: color-mix(in srgb, var(--dc-diagram-accent) 65%, var(--color-text));
+  --dc-diagram-warm: var(--dc-diagram-series-2);
+  --dc-diagram-warm-light: color-mix(in srgb, var(--dc-diagram-warm) 28%, var(--color-surface));
+  --dc-diagram-warm-mid: color-mix(in srgb, var(--dc-diagram-warm) 50%, var(--color-surface));
+  --dc-diagram-warm-ink: color-mix(in srgb, var(--dc-diagram-warm) 65%, var(--color-text));
+  --dc-diagram-cold: var(--dc-diagram-series-1);
+  --dc-diagram-cold-light: color-mix(in srgb, var(--dc-diagram-cold) 28%, var(--color-surface));
+  --dc-diagram-cold-mid: color-mix(in srgb, var(--dc-diagram-cold) 50%, var(--color-surface));
+  --dc-diagram-cold-ink: color-mix(in srgb, var(--dc-diagram-cold) 65%, var(--color-text));
+  --dc-diagram-green: var(--dc-diagram-series-6);
+  --dc-diagram-green-light: color-mix(in srgb, var(--dc-diagram-green) 28%, var(--color-surface));
+  --dc-diagram-green-mid: color-mix(in srgb, var(--dc-diagram-green) 50%, var(--color-surface));
+  --dc-diagram-green-ink: color-mix(in srgb, var(--dc-diagram-green) 65%, var(--color-text));
+  --dc-diagram-red: var(--dc-diagram-series-8);
+  --dc-diagram-red-light: color-mix(in srgb, var(--dc-diagram-red) 28%, var(--color-surface));
+  --dc-diagram-red-mid: color-mix(in srgb, var(--dc-diagram-red) 50%, var(--color-surface));
+  --dc-diagram-red-ink: color-mix(in srgb, var(--dc-diagram-red) 65%, var(--color-text));
+  --dc-diagram-font: var(--font-sans);
+  --dc-diagram-font-mono: var(--font-mono);
+  --dc-diagram-series-1: #257de0;
+  --dc-diagram-series-2: #f47230;
+  --dc-diagram-series-3: #00b894;
+  --dc-diagram-series-4: #f2a600;
+  --dc-diagram-series-5: #ee7fac;
+  --dc-diagram-series-6: #008a17;
+  --dc-diagram-series-7: #6a4ce2;
+  --dc-diagram-series-8: #ec4647;
+  --dc-diagram-fill-1: #e6f0fc;
+  --dc-diagram-fill-2: #fdece3;
+  --dc-diagram-fill-3: #e0f6f1;
+  --dc-diagram-fill-4: #fdf3dc;
+  --dc-diagram-fill-5: #fcedf3;
+  --dc-diagram-fill-6: #e0f0e2;
+  --dc-diagram-fill-7: #ebe7fb;
+  --dc-diagram-fill-8: #fce5e5;
+}
+:root[data-theme='dark'] {
+  --dc-diagram-accent-mid: color-mix(in srgb, var(--dc-diagram-accent) 45%, var(--color-surface));
+  --dc-diagram-back: color-mix(in srgb, var(--color-text) 14%, var(--color-surface));
+  --dc-diagram-ground-deep: color-mix(in srgb, var(--color-text) 30%, var(--color-surface));
+  --dc-diagram-warm-mid: color-mix(in srgb, var(--dc-diagram-warm) 45%, var(--color-surface));
+  --dc-diagram-cold-mid: color-mix(in srgb, var(--dc-diagram-cold) 45%, var(--color-surface));
+  --dc-diagram-green-mid: color-mix(in srgb, var(--dc-diagram-green) 45%, var(--color-surface));
+  --dc-diagram-red-mid: color-mix(in srgb, var(--dc-diagram-red) 45%, var(--color-surface));
+  --dc-diagram-series-1: #338ced;
+  --dc-diagram-series-2: #e76624;
+  --dc-diagram-series-3: #00a888;
+  --dc-diagram-series-4: #d28e05;
+  --dc-diagram-series-5: #e24d8b;
+  --dc-diagram-series-6: #0aac23;
+  --dc-diagram-series-7: #9887ef;
+  --dc-diagram-series-8: #eb6263;
+  --dc-diagram-fill-1: #1c2c40;
+  --dc-diagram-fill-2: #3a2418;
+  --dc-diagram-fill-3: #123330;
+  --dc-diagram-fill-4: #362a10;
+  --dc-diagram-fill-5: #3a1d29;
+  --dc-diagram-fill-6: #15321a;
+  --dc-diagram-fill-7: #29243f;
+  --dc-diagram-fill-8: #3d1f1f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --dc-diagram-accent-mid: color-mix(in srgb, var(--dc-diagram-accent) 45%, var(--color-surface));
+    --dc-diagram-back: color-mix(in srgb, var(--color-text) 14%, var(--color-surface));
+    --dc-diagram-ground-deep: color-mix(in srgb, var(--color-text) 30%, var(--color-surface));
+    --dc-diagram-warm-mid: color-mix(in srgb, var(--dc-diagram-warm) 45%, var(--color-surface));
+    --dc-diagram-cold-mid: color-mix(in srgb, var(--dc-diagram-cold) 45%, var(--color-surface));
+    --dc-diagram-green-mid: color-mix(in srgb, var(--dc-diagram-green) 45%, var(--color-surface));
+    --dc-diagram-red-mid: color-mix(in srgb, var(--dc-diagram-red) 45%, var(--color-surface));
+    --dc-diagram-series-1: #338ced;
+    --dc-diagram-series-2: #e76624;
+    --dc-diagram-series-3: #00a888;
+    --dc-diagram-series-4: #d28e05;
+    --dc-diagram-series-5: #e24d8b;
+    --dc-diagram-series-6: #0aac23;
+    --dc-diagram-series-7: #9887ef;
+    --dc-diagram-series-8: #eb6263;
+    --dc-diagram-fill-1: #1c2c40;
+    --dc-diagram-fill-2: #3a2418;
+    --dc-diagram-fill-3: #123330;
+    --dc-diagram-fill-4: #362a10;
+    --dc-diagram-fill-5: #3a1d29;
+    --dc-diagram-fill-6: #15321a;
+    --dc-diagram-fill-7: #29243f;
+    --dc-diagram-fill-8: #3d1f1f;
+  }
+}
+:root[data-kit] {
+  --dc-diagram-accent: var(--color-accent);
+  --dc-diagram-accent-fill: var(--color-accent-soft);
+  --dc-diagram-accent-light: var(--color-accent-soft);
+}
+
+.dc-diagram-stage {
+  position: relative;
+}
+.dc-diagram-host {
+  display: flex;
+  justify-content: center;
+}
+.dc-diagram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Parts the person can pick (to comment) and labels they can change in place. */
+.dc-diagram-stage[data-editable] [data-anchor] {
+  cursor: pointer;
+  outline: none;
+}
+.dc-diagram-stage[data-editable] text[data-label] {
+  cursor: text;
+}
+.dc-diagram-stage text[data-free]:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.dc-diagram-stage[data-editable] [data-anchor]:hover > :first-child,
+.dc-diagram-stage [data-anchor][data-picked] > :first-child,
+.dc-diagram-stage [data-anchor]:focus-visible > :first-child {
+  stroke: var(--color-focus);
+  stroke-width: 2;
+}
+.dc-diagram-stage [data-anchor][data-commented] > :first-child {
+  stroke: var(--color-comment);
+  stroke-width: 2;
+}
+.dc-diagram-stage [data-anchor][data-comment-active] > :first-child {
+  stroke: var(--color-comment-active);
+  stroke-width: 2.5;
+}
+.dc-diagram-stage text[data-editing] {
+  visibility: hidden;
+}
+
+.dc-diagram-label-input {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-focus);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 25%, transparent);
+}
+.dc-diagram-label-input:focus {
+  outline: none;
+}
+.dc-diagram-label-input[aria-invalid] {
+  border-color: var(--color-danger);
+}
+.dc-diagram-label-input:disabled {
+  opacity: 0.7;
+}
+
+.dc-diagram-toolbar {
+  position: absolute;
+  z-index: 3;
+  transform: translateY(calc(-100% - 6px));
+}
+
+.dc-diagram-error,
+.dc-diagram-issues {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+}
+.dc-diagram-error {
+  color: var(--color-danger);
+}
+.dc-diagram-issues {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+}
+.dc-diagram-issues p,
+.dc-diagram-issues ul {
+  margin: 0;
+}
+.dc-diagram-issues ul {
+  padding-left: var(--space-4);
+}
+
+/* A Mermaid code block's drawing, under its code. */
+.dc-mermaid {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-sans);
+  white-space: normal;
+  user-select: none;
+}
+.dc-mermaid-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 28px;
+  margin-bottom: var(--space-2);
+}
+.dc-mermaid-label {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+.dc-mermaid-drawing {
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+.dc-mermaid[data-drawing] .dc-mermaid-drawing {
+  opacity: 0.6;
+}
+.dc-mermaid-drawing:empty {
+  display: none;
+}
+.dc-mermaid-empty,
+.dc-mermaid-warnings {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-mermaid-drawing {
+    transition: none;
+  }
+}

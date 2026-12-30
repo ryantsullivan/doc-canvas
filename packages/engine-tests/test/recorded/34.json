@@ -1,0 +1,464 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n<div>\nreview the = &copy;\n</div>\n:::embed{src=\"\" kind=deck view=\"review!A1:B2\"}\n:::\n```js\nthe\n\n  AT&T the न1.\n[^note]: :::diagram{id=\"a b\"}\n    ![-](a.svg)\n    :::\n",
+  "notes/b.md": "# The plan\n\n---\ntitle: A plan\n---\n\nSetext title\n============\n\n* star bullets\n* with __underscored bold__ and _underscore italics_\n\n+ plus list\n\nSome text<br>with html break and <kbd>Ctrl</kbd> keys.\n\n<div align=\"center\">\n  <img src=\"logo.png\" width=\"80\">\n</div>\n\n    indented code\n\n<img src=\"logopng\" alt=\"The &quot;logo&quot;\" width=\"80\">\n\nTerm with trailing spaces  \nhard break.\n\n[link ref][ref] and ![inline img](a;png) inside text.\n\n[ref]: https://example.com\n\n:known{a=1}\nKeep me.\n:::\n\n::leaf[label]{x=y}\n\n| a |\n|---|\n| `pipe \\| inside` |\n\n1) paren ordered\n2) list\n\n> nested\n> > quote\n\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n:name{.class #id} <!-- comment -->\n"
+ },
+ "steps": [
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "notes/b.md",
+    "find": "R&D",
+    "replace": "snake_case_name a*b AT&T ~ $5 e.g.",
+    "reason": "Because",
+    "mode": "direct"
+   },
+   "answer": [
+    "error",
+    "\"R&D\" is not in the doc. Read the doc again and quote its text exactly."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":48,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n---\n\n<!-- bid:<b2> -->\n## title: A plan\n\n<!-- bid:<b3> -->\n# Setext title\n\n<!-- bid:<b4> -->\n- star bullets\n- with **underscored bold** and *underscore italics*\n\n<!-- bid:<b5> -->\n- plus list\n\n<!-- bid:<b6> -->\nSome text\\\nwith html break and <kbd>Ctrl</kbd> keys.\n\n<!-- bid:<b7> -->\n<div align=\"center\">\n  <img src=\"logo.png\" width=\"80\">\n</div>\n\n<!-- bid:<b8> -->\n```\nindented code\n```\n\n<!-- bid:<b9> -->\n<img src=\"logopng\" alt=\"The &quot;logo&quot;\" width=\"80\">\n\n<!-- bid:<b10> -->\nTerm with trailing spaces\\\nhard break.\n\n<!-- bid:<b11> -->\n[link ref][ref] and ![inline img](a;png) inside text.\n\n<!-- bid:<b12> -->\n[ref]: https://example.com\n\n<!-- bid:<b13> -->\n:known{a=1}\nKeep me.\n::\\:\n\n<!-- bid:<b14> -->\n::leaf[label]{x=y}\n\n<!-- bid:<b15> -->\n| a                |\n| ---------------- |\n| `pipe \\| inside` |\n\n<!-- bid:<b16> -->\n1. paren ordered\n2. list\n\n<!-- bid:<b17> -->\n> nested\n>\n> > quote"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "GET /home",
+   "arguments": {},
+   "answer": [
+    "200 application/json",
+    "{\"deleted\":[],\"docs\":[{\"path\":\"a.md\",\"reviewState\":\"draft\",\"start\":\"# The plan\\n\\n```mermaid\\nsequenceDiagram\\n  A->>B: Hi\\n```\\n\\n<div>\\nreview the = &copy;\\n</div>\\n:::embed{src=\\\"\\\" kind=deck view=\\\"review!A1:B2\\\"}\\n:::\\n```js\\nthe\\n\\n  AT&T the न1.\\n[^note]: :::diagram{id=\\\"a b\\\"}\\n    ![-](a.svg)\\n    :::\\n\",\"title\":\"The plan\",\"updatedAt\":\"<time>\",\"words\":10},{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"start\":\"# The plan\\n\\n:::diagram{id=flow}\\n![A flow](a.canvas/diagrams/flow.svg)\\n:::\\n\\n```mermaid\\nflowchart LR\\n  subgraph one\\n    a --> b\\n  end\\n  b --> c([Round])\\n  click a \\\"x\\\"\\n```\\n\\n:name{.class #id} <!-- comment -->\\n\",\"title\":\"The plan\",\"updatedAt\":\"<time>\",\"words\":15},{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"start\":\"# The plan\\n\\n---\\ntitle: A plan\\n---\\n\\nSetext title\\n============\\n\\n* star bullets\\n* with __underscored bold__ and _underscore italics_\\n\\n+ plus list\\n\\nSome text<br>with html break and <kbd>Ctrl</kbd> keys.\\n\\n<div align=\\\"center\\\">\\n  <img src=\\\"logo.png\\\" width=\\\"80\\\">\\n</div>\\n\\n    indented code\\n\\n<img src=\\\"logopng\\\" alt=\\\"The &quot;logo&quot;\\\" width=\\\"80\\\">\\n\\nTerm with trailing spaces  \\nhard break.\\n\\n[link ref][ref] and ![inline img](a;png) inside text.\\n\\n[ref]: https://example.com\\n\\n:known{a=1}\\nKeep me.\\n:::\\n\\n::leaf[label]{x=y}\\n\\n| a |\\n|---|\\n| `pipe \\\\| inside` |\\n\\n1) paren ordered\\n2) list\\n\\n> nested\\n> > quote\\n\\n\",\"title\":\"The plan\",\"updatedAt\":\"<time>\",\"words\":46},{\"ask\":\"Please convert `old.md` to UTF-8 text without changing its words, so that doc-canvas can open it.\",\"path\":\"old.md\",\"problem\":\"It is not saved as UTF-8 text, and opening it could damage it.\",\"reviewState\":\"draft\",\"title\":\"old\",\"updatedAt\":\"<time>\",\"words\":0}]}"
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "notes/b.md",
+    "blockId": [
+     "<b6>",
+     "<b16>"
+    ],
+    "replace": "$$x$$ next café\n=\n:::embed{src=\"a b.deck\" kind=sheet view=\"of C++!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::",
+    "reason": "Shorter",
+    "mode": "suggest"
+   },
+   "answer": [
+    "error",
+    "Block ids must be next to each other, with no other block between them."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":48,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n---\n\n<!-- bid:<b2> -->\n## title: A plan\n\n<!-- bid:<b3> -->\n# Setext title\n\n<!-- bid:<b4> -->\n- star bullets\n- with **underscored bold** and *underscore italics*\n\n<!-- bid:<b5> -->\n- plus list\n\n<!-- bid:<b6> -->\nSome text\\\nwith html break and <kbd>Ctrl</kbd> keys.\n\n<!-- bid:<b7> -->\n<div align=\"center\">\n  <img src=\"logo.png\" width=\"80\">\n</div>\n\n<!-- bid:<b8> -->\n```\nindented code\n```\n\n<!-- bid:<b9> -->\n<img src=\"logopng\" alt=\"The &quot;logo&quot;\" width=\"80\">\n\n<!-- bid:<b10> -->\nTerm with trailing spaces\\\nhard break.\n\n<!-- bid:<b11> -->\n[link ref][ref] and ![inline img](a;png) inside text.\n\n<!-- bid:<b12> -->\n[ref]: https://example.com\n\n<!-- bid:<b13> -->\n:known{a=1}\nKeep me.\n::\\:\n\n<!-- bid:<b14> -->\n::leaf[label]{x=y}\n\n<!-- bid:<b15> -->\n| a                |\n| ---------------- |\n| `pipe \\| inside` |\n\n<!-- bid:<b16> -->\n1. paren ordered\n2. list\n\n<!-- bid:<b17> -->\n> nested\n>\n> > quote"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "notes/b.md",
+    "find": "inside text.",
+    "replace": "<me@site.example>  \nnext**नमस्ते alpha**“quoted” foo_bar*<br> &nbsp; [^1]*",
+    "reason": "Because",
+    "mode": "direct"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"changes\":1,\"blockId\":\"<b11>\"}",
+    "Changed directly."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":51,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n---\n\n<!-- bid:<b2> -->\n## title: A plan\n\n<!-- bid:<b3> -->\n# Setext title\n\n<!-- bid:<b4> -->\n- star bullets\n- with **underscored bold** and *underscore italics*\n\n<!-- bid:<b5> -->\n- plus list\n\n<!-- bid:<b6> -->\nSome text\\\nwith html break and <kbd>Ctrl</kbd> keys.\n\n<!-- bid:<b7> -->\n<div align=\"center\">\n  <img src=\"logo.png\" width=\"80\">\n</div>\n\n<!-- bid:<b8> -->\n```\nindented code\n```\n\n<!-- bid:<b9> -->\n<img src=\"logopng\" alt=\"The &quot;logo&quot;\" width=\"80\">\n\n<!-- bid:<b10> -->\nTerm with trailing spaces\\\nhard break.\n\n<!-- bid:<b11> -->\n[link ref][ref] and ![inline img](a;png) <me@site.example>\\\nnext**नमस्ते alpha**“quoted” foo_bar\\*\\\n&#x20;  \\[^1]\\*\n\n<!-- bid:<b12> -->\n[ref]: https://example.com\n\n<!-- bid:<b13> -->\n:known{a=1}\nKeep me.\n::\\:\n\n<!-- bid:<b14> -->\n::leaf[label]{x=y}\n\n<!-- bid:<b15> -->\n| a                |\n| ---------------- |\n| `pipe \\| inside` |\n\n<!-- bid:<b16> -->\n1. paren ordered\n2. list\n\n<!-- bid:<b17> -->\n> nested\n>\n> > quote"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.md": "# The plan\n\n---\ntitle: A plan\n---\n\nSetext title\n============\n\n* star bullets\n* with __underscored bold__ and _underscore italics_\n\n+ plus list\n\nSome text<br>with html break and <kbd>Ctrl</kbd> keys.\n\n<div align=\"center\">\n  <img src=\"logo.png\" width=\"80\">\n</div>\n\n    indented code\n\n<img src=\"logopng\" alt=\"The &quot;logo&quot;\" width=\"80\">\n\nTerm with trailing spaces  \nhard break.\n\n[link ref][ref] and ![inline img](a;png) <me@site.example>\\\nnext**नमस्ते alpha**“quoted” foo_bar\\*\\\n&#x20;  \\[^1]\\*\n\n[ref]: https://example.com\n\n:known{a=1}\nKeep me.\n:::\n\n::leaf[label]{x=y}\n\n| a |\n|---|\n| `pipe \\| inside` |\n\n1) paren ordered\n2) list\n\n> nested\n> > quote\n\n"
+   }
+  },
+  {
+   "call": "settle",
+   "arguments": {
+    "path": "c.markdown",
+    "action": "reject"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"settled\":0}",
+    "No open suggestions to settle."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":16,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b28> -->\n# The plan\n\n<!-- bid:<b29> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b30> -->\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n<!-- bid:<b31> -->\n:name{.class #id} <!-- comment -->"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "c.markdown",
+    "heading": "The plan",
+    "markdown": "<div>\n@name &amp; snake_case_name नमस्ते ~ x < y “quoted”\n</div>",
+    "after": "<b3>",
+    "level": 6,
+    "reason": "Shorter",
+    "mode": "suggest"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"heading\":\"The plan\",\"blockId\":\"<b28>\",\"mode\":\"suggest\",\"changes\":1,\"suggestionId\":\"<s32>\"}",
+    "Suggested a revision of \"The plan\" (<s32>)."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":16,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b28> -->\n# The plan\n\n<!-- bid:<b29> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b30> -->\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n<!-- bid:<b31> -->\n:name{.class #id} <!-- comment -->\n\n<!-- bid:<b33> -->\n\n\nOpen suggestions (the text above is the file without them):\n- <s32> by Claude in <b29>: delete \"[diagram] flowchart LR subgraph one a --> b end b --> c([Round]) click a \"x\"\", insert \"[rawBlock]\" (Shorter)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ],
+   "files": {
+    "c.markdown.canvas/suggestions/<s32>.json": "{\n  \"id\": \"<s32>\",\n  \"author\": {\n    \"kind\": \"claude\",\n    \"name\": \"AI\"\n  },\n  \"reason\": \"Shorter\",\n  \"createdAt\": \"<time>\",\n  \"parts\": [\n    {\n      \"anchor\": {\n        \"quote\": \"\",\n        \"prefix\": \"--> c([Round])\\n  click a \\\"x\\\"\\n￼ ￼\",\n        \"suffix\": \"\"\n      },\n      \"insert\": \"<div>\\n@name &amp; snake_case_name नमस्ते ~ x < y “quoted”\\n</div>\",\n      \"blocks\": true\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼\",\n        \"prefix\": \"The plan\\n\",\n        \"suffix\": \"\\nflowchart LR\\n  subgraph one\\n   \"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"\\nflowchart LR\\n  subgraph one\\n    a --> b\\n  end\\n  b --> c([Round])\\n  click a \\\"x\\\"\\n\",\n        \"prefix\": \"The plan\\n￼\",\n        \"suffix\": \"￼ ￼\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼ ￼\",\n        \"prefix\": \" b --> c([Round])\\n  click a \\\"x\\\"\\n\",\n        \"suffix\": \"\"\n      },\n      \"insert\": \"\"\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "c.markdown",
+    "find": "delta",
+    "replace": "~[&amp; gamma to](<a b> \"gamma\")~ <me@site.example>",
+    "reason": "",
+    "mode": "suggest"
+   },
+   "answer": [
+    "error",
+    "A suggestion needs a reason: one plain line shown in the margin."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":16,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b28> -->\n# The plan\n\n<!-- bid:<b29> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b30> -->\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n<!-- bid:<b31> -->\n:name{.class #id} <!-- comment -->\n\n<!-- bid:<b33> -->\n\n\nOpen suggestions (the text above is the file without them):\n- <s32> by Claude in <b29>: delete \"[diagram] flowchart LR subgraph one a --> b end b --> c([Round]) click a \"x\"\", insert \"[rawBlock]\" (Shorter)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /mermaid",
+   "arguments": {
+    "body": {
+     "text": "sequenceDiagram\n  A->>B: Hi"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"issues\":[{\"code\":\"mermaid\",\"line\":1,\"message\":\"Only Mermaid flowcharts (graph or flowchart) convert to an editable diagram; this is a sequenceDiagram.\"}],\"ok\":false,\"svg\":\"\",\"warnings\":[]}"
+   ]
+  },
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "c.markdown",
+    "id": "new-flow",
+    "find": "tone: 'accent'",
+    "replace": "export const width = 640;",
+    "reason": ""
+   },
+   "answer": [
+    "error",
+    "c.markdown has no diagram with id new-flow."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":16,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b28> -->\n# The plan\n\n<!-- bid:<b29> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b30> -->\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n<!-- bid:<b31> -->\n:name{.class #id} <!-- comment -->\n\n<!-- bid:<b33> -->\n\n\nOpen suggestions (the text above is the file without them):\n- <s32> by Claude in <b29>: delete \"[diagram] flowchart LR subgraph one a --> b end b --> c([Round]) click a \"x\"\", insert \"[rawBlock]\" (Shorter)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "set_claude_mode",
+   "arguments": {
+    "path": "a.md",
+    "mode": "auto"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"claudeMode\":\"auto\"}",
+    "Claude mode is now auto."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":8,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b34> -->\n# The plan\n\n<!-- bid:<b35> -->\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n<!-- bid:<b36> -->\n<div>\nreview the = &copy;\n</div>\n:::embed{src=\"\" kind=deck view=\"review!A1:B2\"}\n:::\n```js\nthe\n\n<!-- bid:<b37> -->\nAT\\&T the न1.\n\n<!-- bid:<b38> -->\n[^note]: :::diagram{id=\"a b\"}\n    ![-](a.svg)\n    :::\n\nOpen comments:\n- <c18> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c18>.json": "{\n  \"id\": \"<c18>\",\n  \"threadId\": \"<c18>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\nsequenceDiagram\\n  A->>B: Hi\\n￼\\nA\"\n  },\n  \"status\": \"open\"\n}\n"
+   }
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "a.md",
+    "find": "plus list",
+    "replace": "~~![alt *text*](img.png \"Title\") **`**#tag~~ <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> ~~[^note]~~",
+    "reason": ""
+   },
+   "answer": [
+    "error",
+    "A suggestion needs a reason: one plain line shown in the margin."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":8,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b34> -->\n# The plan\n\n<!-- bid:<b35> -->\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n<!-- bid:<b36> -->\n<div>\nreview the = &copy;\n</div>\n:::embed{src=\"\" kind=deck view=\"review!A1:B2\"}\n:::\n```js\nthe\n\n<!-- bid:<b37> -->\nAT\\&T the न1.\n\n<!-- bid:<b38> -->\n[^note]: :::diagram{id=\"a b\"}\n    ![-](a.svg)\n    :::\n\nOpen comments:\n- <c18> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "open_doc",
+   "arguments": {
+    "path": "new"
+   },
+   "answer": [
+    "{\"path\":\"new.md\",\"url\":\"the link\",\"created\":true,\"template\":null,\"title\":\"new\",\"reviewState\":\"draft\",\"claudeMode\":\"auto\"}",
+    "Created new.md."
+   ]
+  },
+  {
+   "call": "search_docs",
+   "arguments": {
+    "query": "a"
+   },
+   "answer": [
+    "{\"count\":30}",
+    "- a.md:1 (The plan): # The plan\n- a.md:3 (The plan): ```mermaid\n- a.md:4 (The plan): sequenceDiagram\n- a.md:5 (The plan): A->>B: Hi\n- a.md:11 (The plan): :::embed{src=\"\" kind=deck view=\"review!A1:B2\"}\n- a.md:16 (The plan): AT&T the न1.\n- a.md:17 (The plan): [^note]: :::diagram{id=\"a b\"}\n- a.md:18 (The plan): ![-](a.svg)\n- c.markdown:1 (The plan): # The plan\n- c.markdown:3 (The plan): :::diagram{id=flow}\n- c.markdown:4 (The plan): ![A flow](a.canvas/diagrams/flow.svg)\n- c.markdown:7 (The plan): ```mermaid\n- c.markdown:8 (The plan): flowchart LR\n- c.markdown:9 (The plan): subgraph one\n- c.markdown:10 (The plan): a --> b\n- c.markdown:13 (The plan): click a \"x\"\n- c.markdown:16 (The plan): :name{.class #id} <!-- comment -->\n- notes/b.md:1 (The plan): # The plan\n- notes/b.md:4 (The plan): title: A plan\n- notes/b.md:10 (The plan): * star bullets\n- notes/b.md:11 (The plan): * with __underscored bold__ and _underscore italics_\n- notes/b.md:15 (The plan): Some text<br>with html break and <kbd>Ctrl</kbd> keys.\n- notes/b.md:17 (The plan): <div align=\"center\">\n- notes/b.md:23 (The plan): <img src=\"logopng\" alt=\"The &quot;logo&quot;\" width=\"80\">\n- notes/b.md:25 (The plan): Term with trailing spaces\n- notes/b.md:26 (The plan): hard break.\n- notes/b.md:28 (The plan): [link ref][ref] and ![inline img](a;png) <me@site.example>\\\n- notes/b.md:29 (The plan): next**नमस्ते alpha**“quoted” foo_bar\\*\\\n- notes/b.md:32 (The plan): [ref]: https://example.com\n- notes/b.md:34 (The plan): :known{a=1}"
+   ]
+  },
+  {
+   "call": "import_review",
+   "arguments": {
+    "path": "a.md",
+    "file": "reviews/one.json"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewer\":\"Sam\",\"exportId\":\"the copy with original\",\"newThreads\":2,\"replies\":2,\"statusChanged\":1,\"skipped\":0}",
+    "Imported Sam's review of a.md: 2 new comments, 2 replies, 1 status change.\n1 new comment could not be placed, because the text is no longer in the doc; they are in the comments list."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":8,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":2,\"waitingOnClaude\":1}",
+    "<!-- bid:<b34> -->\n# The plan\n\n<!-- bid:<b35> -->\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n<!-- bid:<b36> -->\n<div>\nreview the = &copy;\n</div>\n:::embed{src=\"\" kind=deck view=\"review!A1:B2\"}\n:::\n```js\nthe\n\n<!-- bid:<b37> -->\nAT\\&T the न1.\n\n<!-- bid:<b38> -->\n[^note]: :::diagram{id=\"a b\"}\n    ![-](a.svg)\n    :::\n\nOpen comments:\n- <c21> on \"plan\" [waiting on you]\n  - Sam: Which plan?\n  - Sam: @claude look\n- <c23> on \"xyzzy\" (that text has changed or is gone)\n  - Sam: Gone"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c18>.json": "{\n  \"id\": \"<c18>\",\n  \"threadId\": \"<c18>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\"\n  },\n  \"status\": \"resolved\"\n}\n",
+    "a.canvas/comments/<c20>.json": "{\n  \"id\": \"<c20>\",\n  \"threadId\": \"<c18>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"I agree\",\n  \"createdAt\": \"<time>\"\n}\n",
+    "a.canvas/comments/<c21>.json": "{\n  \"id\": \"<c21>\",\n  \"threadId\": \"<c21>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"Which plan?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"plan\",\n    \"prefix\": \"The \",\n    \"suffix\": \"\\nsequenceDiagram\\n  A->>B: Hi\\n￼\\nA\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.canvas/comments/<c22>.json": "{\n  \"id\": \"<c22>\",\n  \"threadId\": \"<c21>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"@claude look\",\n  \"createdAt\": \"<time>\",\n  \"toClaude\": true\n}\n",
+    "a.canvas/comments/<c23>.json": "{\n  \"id\": \"<c23>\",\n  \"threadId\": \"<c23>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"Gone\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"xyzzy\",\n    \"prefix\": \"\",\n    \"suffix\": \"\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.canvas/review-imports.json": "{\n  \"applied\": [\n    \"the copy with original\\u0000c_000000000000001\\u0000resolved\\u0000<time>\"\n  ]\n}\n",
+    "new.md": ""
+   }
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b39>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b40>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b41>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.md": "# The plan\n\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n<div>\nreview the = &copy;\n</div>\n:::embed{src=\"\" kind=deck view=\"review!A1:B2\"}\n:::\n```js\nthe\n\n  AT&T the न1.\n[^note]: :::diagram{id=\"a b\"}\n    ![-](a.svg)\n    :::\n\nThe end\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n:name{.class #id} <!-- comment -->\n\nThe end\n",
+  "c.markdown.canvas/suggestions/<s32>.json": "{\n  \"id\": \"<s32>\",\n  \"author\": {\n    \"kind\": \"claude\",\n    \"name\": \"AI\"\n  },\n  \"reason\": \"Shorter\",\n  \"createdAt\": \"<time>\",\n  \"parts\": [\n    {\n      \"anchor\": {\n        \"quote\": \"\",\n        \"prefix\": \"--> c([Round])\\n  click a \\\"x\\\"\\n￼ ￼\",\n        \"suffix\": \"\\nThe end\"\n      },\n      \"insert\": \"<div>\\n@name &amp; snake_case_name नमस्ते ~ x < y “quoted”\\n</div>\",\n      \"blocks\": true\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼\",\n        \"prefix\": \"The plan\\n\",\n        \"suffix\": \"\\nflowchart LR\\n  subgraph one\\n   \"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"\\nflowchart LR\\n  subgraph one\\n    a --> b\\n  end\\n  b --> c([Round])\\n  click a \\\"x\\\"\\n\",\n        \"prefix\": \"The plan\\n￼\",\n        \"suffix\": \"￼ ￼\\nThe end\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼ ￼\",\n        \"prefix\": \" b --> c([Round])\\n  click a \\\"x\\\"\\n\",\n        \"suffix\": \"\\nThe end\"\n      },\n      \"insert\": \"\"\n    }\n  ]\n}\n",
+  "notes/b.md": "# The plan\n\n---\ntitle: A plan\n---\n\nSetext title\n============\n\n* star bullets\n* with __underscored bold__ and _underscore italics_\n\n+ plus list\n\nSome text<br>with html break and <kbd>Ctrl</kbd> keys.\n\n<div align=\"center\">\n  <img src=\"logo.png\" width=\"80\">\n</div>\n\n    indented code\n\n<img src=\"logopng\" alt=\"The &quot;logo&quot;\" width=\"80\">\n\nTerm with trailing spaces  \nhard break.\n\n[link ref][ref] and ![inline img](a;png) <me@site.example>\\\nnext**नमस्ते alpha**“quoted” foo_bar\\*\\\n&#x20;  \\[^1]\\*\n\n[ref]: https://example.com\n\n:known{a=1}\nKeep me.\n:::\n\n::leaf[label]{x=y}\n\n| a |\n|---|\n| `pipe \\| inside` |\n\n1) paren ordered\n2) list\n\n> nested\n> > quote\n\nThe end\n"
+ }
+}

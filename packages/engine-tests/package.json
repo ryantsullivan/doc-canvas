@@ -1,0 +1,24 @@
+{
+  "name": "@doc-canvas/engine-tests",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@doc-canvas/core": "workspace:*",
+    "@doc-canvas/export": "workspace:*",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/y-tiptap": "^3.3.3",
+    "@types/ws": "^8.18.2",
+    "fflate": "^0.8.4",
+    "lib0": "^0.2.121",
+    "ws": "^8.23.4",
+    "y-protocols": "^1.0.7",
+    "y-websocket": "^3.1.0",
+    "yjs": "^13.6.33"
+  }
+}

@@ -1,0 +1,488 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n---\ntitle: A plan\n---\n\n[^1][<me@site.example> ~~~(y) + x < y~~ <mark>the ~ delta</mark>~ \nnext](<a b> \"“quoted”\")**1)**+\n\n| ~~&#x41;&#0; <me@site.example> ![alt *text*](img.png \"Title\")~~ | <me@site.example> <me@site.example> &#x41;&#0; | `(y)` $$x$$ next café x < y |\n| :-: | --: | --: |\n",
+  "notes/b.md": "# The plan\n\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n@&amp;[^1]__b$$</a>www.a.b\n\n$'[ ] **** é*\n",
+  "c.markdown": "# The plan\n\n    to @name to #tag\n    @name a*b mailto:me@site.example\nnote]: ~![alt][ref] `` a*b ` `` ![alt][ref]~ &#x41;&#0; _\n ) next&nbsp;_ ***el]{key=value}***\n\n<img src=\"\" height=\"9\"  width=\"80\" />\n\n<img s>rc=\"\" title=\"T\"  width=\"08\">\n"
+ },
+ "steps": [
+  {
+   "call": "POST /conflict",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "choices": [
+      "mine"
+     ],
+     "expected": "x"
+    }
+   },
+   "answer": [
+    "400 application/json",
+    "{\"error\":\"choices is a list of ours, theirs or both, one per conflict.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":26,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n---\n\n<!-- bid:<b3> -->\n## title: A plan\n\n<!-- bid:<b4> -->\n\\[^1]<me@site.example>[ \\~\\~\\~(y) + x < y\\~\\~ <mark>the \\~ delta</mark>\\~\nnext](<a b> \"“quoted”\")**1)**+\n\n<!-- bid:<b5> -->\n| ~~A� <me@site.example> ![alt *text*](img.png \"Title\")~~ | <me@site.example> <me@site.example> A� | `(y)` $x$ next café x < y |\n| :-----------------------------------------------------: | -------------------------------------: | ------------------------: |\n\nOpen comments:\n- <c6> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c6>.json": "{\n  \"id\": \"<c6>\",\n  \"threadId\": \"<c6>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n￼\\n￼\\ntitle: A plan\\n[^1]me@site.e\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n---\ntitle: A plan\n---\n\n\\[^1]<me@site.example>[ \\~\\~\\~(y) + x < y\\~\\~ <mark>the \\~ delta</mark>\\~\nnext](<a b> \"“quoted”\")**1)**+\n\n| ~~&#x41;&#0; <me@site.example> ![alt *text*](img.png \"Title\")~~ | <me@site.example> <me@site.example> &#x41;&#0; | `(y)` $$x$$ next café x < y |\n| :-: | --: | --: |\n"
+   }
+  },
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "c.markdown",
+    "id": "flow",
+    "find": "tone: 'accent'",
+    "replace": ""
+   },
+   "answer": [
+    "error",
+    "c.markdown has no diagram with id flow."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":23,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b16> -->\n# The plan\n\n<!-- bid:<b17> -->\n```\nto @name to #tag\n@name a*b mailto:me@site.example\n```\n\n<!-- bid:<b18> -->\nnote]: ~~!\\[alt]\\[ref] `` a*b ` `` !\\[alt]\\[ref]~~ A� \\_\n) next \\_ **_el]{key=value}_**\n\n<!-- bid:<b19> -->\n<img src=\"\" height=\"9\"  width=\"80\" />\n\n<!-- bid:<b20> -->\n<img s>rc=\"\" title=\"T\"  width=\"08\">"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /mermaid/convert",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "bid": "<b4>"
+    }
+   },
+   "answer": [
+    "409 application/json",
+    "{\"error\":\"That block is gone or is no longer a Mermaid chart.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":23,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b16> -->\n# The plan\n\n<!-- bid:<b17> -->\n```\nto @name to #tag\n@name a*b mailto:me@site.example\n```\n\n<!-- bid:<b18> -->\nnote]: ~~!\\[alt]\\[ref] `` a*b ` `` !\\[alt]\\[ref]~~ A� \\_\n) next \\_ **_el]{key=value}_**\n\n<!-- bid:<b19> -->\n<img src=\"\" height=\"9\"  width=\"80\" />\n\n<!-- bid:<b20> -->\n<img s>rc=\"\" title=\"T\"  width=\"08\">"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "set_claude_mode",
+   "arguments": {
+    "path": "a.txt",
+    "mode": "auto"
+   },
+   "answer": [
+    "error",
+    "Not a Markdown file: a.txt"
+   ]
+  },
+  {
+   "call": "POST /delete",
+   "arguments": {
+    "body": {
+     "path": "a.md"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"id\":\"<g21>\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "error",
+    "There is no doc at a.md. Use open_doc to create it."
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "error",
+    "There is no doc at a.md. Use open_doc to create it."
+   ],
+   "files": {
+    "a.canvas/comments/<c6>.json": null,
+    "a.canvas/diagrams/flow.jsx": null,
+    "a.md": null
+   }
+  },
+  {
+   "call": "POST /undelete",
+   "arguments": {
+    "body": {
+     "id": "<g21>"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{}"
+   ]
+  },
+  {
+   "call": "POST /history/restore",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":22,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b22> -->\n# The plan\n\n<!-- bid:<b23> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b24> -->\n@&\\[^1]\\_\\_b\\$\\$</a>[www.a.b](http://www.a.b)\n\n<!-- bid:<b25> -->\n\\$'\\[ ] \\*\\*\\*\\* é\\*"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c6>.json": "{\n  \"id\": \"<c6>\",\n  \"threadId\": \"<c6>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n￼\\n￼\\ntitle: A plan\\n[^1]me@site.e\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.canvas/diagrams/flow.jsx": "export default () => <svg />;\n\n",
+    "a.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n---\ntitle: A plan\n---\n\n\\[^1]<me@site.example>[ \\~\\~\\~(y) + x < y\\~\\~ <mark>the \\~ delta</mark>\\~\nnext](<a b> \"“quoted”\")**1)**+\n\n| ~~&#x41;&#0; <me@site.example> ![alt *text*](img.png \"Title\")~~ | <me@site.example> <me@site.example> &#x41;&#0; | `(y)` $$x$$ next café x < y |\n| :-: | --: | --: |\n"
+   }
+  },
+  {
+   "call": "POST /diagram/label",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "file": "flow",
+     "label": "none",
+     "text": "New words"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No diagram in that document uses that file.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":23,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b16> -->\n# The plan\n\n<!-- bid:<b17> -->\n```\nto @name to #tag\n@name a*b mailto:me@site.example\n```\n\n<!-- bid:<b18> -->\nnote]: ~~!\\[alt]\\[ref] `` a*b ` `` !\\[alt]\\[ref]~~ A� \\_\n) next \\_ **_el]{key=value}_**\n\n<!-- bid:<b19> -->\n<img src=\"\" height=\"9\"  width=\"80\" />\n\n<!-- bid:<b20> -->\n<img s>rc=\"\" title=\"T\"  width=\"08\">"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "settle",
+   "arguments": {
+    "path": "a.md",
+    "action": "accept"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"settled\":0}",
+    "No open suggestions to settle."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":26,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b26> -->\n# The plan\n\n<!-- bid:<b27> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b28> -->\n---\n\n<!-- bid:<b29> -->\n## title: A plan\n\n<!-- bid:<b30> -->\n\\[^1]<me@site.example>[ \\~\\~\\~(y) + x < y\\~\\~ <mark>the \\~ delta</mark>\\~\nnext](<a b> \"“quoted”\")**1)**+\n\n<!-- bid:<b31> -->\n| ~~A� <me@site.example> ![alt *text*](img.png \"Title\")~~ | <me@site.example> <me@site.example> A� | `(y)` $x$ next café x < y |\n| :-----------------------------------------------------: | -------------------------------------: | ------------------------: |\n\nOpen comments:\n- <c6> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "export",
+   "arguments": {
+    "path": "notes/b.md",
+    "format": "docx",
+    "anyway": true
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"ok\":true,\"blocking\":0,\"warnings\":0,\"notes\":0,\"findings\":[],\"exported\":true,\"file\":\"notes/b.canvas/exports/b.docx\",\"bytes\":0,\"format\":\"docx\",\"suggestions\":\"original\"}",
+    "Exported notes/b.md to notes/b.canvas/exports/b.docx, as the file on disk, without open suggestions. Open comments are Word comments. Word tracks what reviewers change: when the file comes back into the repo, import_review brings their changes and comments in. The exports folder is ignored by git."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":22,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b22> -->\n# The plan\n\n<!-- bid:<b23> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b24> -->\n@&\\[^1]\\_\\_b\\$\\$</a>[www.a.b](http://www.a.b)\n\n<!-- bid:<b25> -->\n\\$'\\[ ] \\*\\*\\*\\* é\\*"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.canvas/exports/.gitignore": "*\n",
+    "notes/b.canvas/exports/b.docx": "The plan\n\n@&amp;[^1]__b$$www.a.b\n$&apos;[ ] **** é*\n"
+   }
+  },
+  {
+   "call": "set_claude_mode",
+   "arguments": {
+    "path": "c.markdown",
+    "mode": "suggest"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"claudeMode\":\"suggest\"}",
+    "Claude mode is now suggest."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":23,\"reviewState\":\"draft\",\"claudeMode\":\"suggest\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b16> -->\n# The plan\n\n<!-- bid:<b17> -->\n```\nto @name to #tag\n@name a*b mailto:me@site.example\n```\n\n<!-- bid:<b18> -->\nnote]: ~~!\\[alt]\\[ref] `` a*b ` `` !\\[alt]\\[ref]~~ A� \\_\n) next \\_ **_el]{key=value}_**\n\n<!-- bid:<b19> -->\n<img src=\"\" height=\"9\"  width=\"80\" />\n\n<!-- bid:<b20> -->\n<img s>rc=\"\" title=\"T\"  width=\"08\">"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "GET /history/version",
+   "arguments": {
+    "query": {
+     "doc": "notes/b.md",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":22,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b22> -->\n# The plan\n\n<!-- bid:<b23> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b24> -->\n@&\\[^1]\\_\\_b\\$\\$</a>[www.a.b](http://www.a.b)\n\n<!-- bid:<b25> -->\n\\$'\\[ ] \\*\\*\\*\\* é\\*"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "settle",
+   "arguments": {
+    "path": "c.markdown",
+    "action": "accept",
+    "ids": [
+     "s_nothere"
+    ]
+   },
+   "answer": [
+    "error",
+    "No open suggestion s_nothere."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":23,\"reviewState\":\"draft\",\"claudeMode\":\"suggest\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b16> -->\n# The plan\n\n<!-- bid:<b17> -->\n```\nto @name to #tag\n@name a*b mailto:me@site.example\n```\n\n<!-- bid:<b18> -->\nnote]: ~~!\\[alt]\\[ref] `` a*b ` `` !\\[alt]\\[ref]~~ A� \\_\n) next \\_ **_el]{key=value}_**\n\n<!-- bid:<b19> -->\n<img src=\"\" height=\"9\"  width=\"80\" />\n\n<!-- bid:<b20> -->\n<img s>rc=\"\" title=\"T\"  width=\"08\">"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /copy",
+   "arguments": {
+    "body": {
+     "path": "old.md"
+    }
+   },
+   "answer": [
+    "500 application/json",
+    "{\"error\":\"Something went wrong in the canvas. Try again.\"}"
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b32>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b33>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"suggest\",\"blockIds\":[\"<b34>\"],\"suggestionId\":\"<s35>\"}",
+    "Suggested a new markdown (<s35>)."
+   ]
+  }
+ ],
+ "end": {
+  "a.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n---\ntitle: A plan\n---\n\n\\[^1]<me@site.example>[ \\~\\~\\~(y) + x < y\\~\\~ <mark>the \\~ delta</mark>\\~\nnext](<a b> \"“quoted”\")**1)**+\n\n| ~~&#x41;&#0; <me@site.example> ![alt *text*](img.png \"Title\")~~ | <me@site.example> <me@site.example> &#x41;&#0; | `(y)` $$x$$ next café x < y |\n| :-: | --: | --: |\n\nThe end\n",
+  "c.markdown.canvas/suggestions/<s35>.json": "{\n  \"id\": \"<s35>\",\n  \"author\": {\n    \"kind\": \"claude\",\n    \"name\": \"AI\"\n  },\n  \"reason\": \"Added a markdown\",\n  \"createdAt\": \"<time>\",\n  \"parts\": [\n    {\n      \"anchor\": {\n        \"quote\": \"\",\n        \"prefix\": \"\\n￼\\n￼rc=\\\"\\\" title=\\\"T\\\"  width=\\\"08\\\">\",\n        \"suffix\": \"\"\n      },\n      \"insert\": \"The end\",\n      \"blocks\": true\n    }\n  ]\n}\n",
+  "notes/b.md": "# The plan\n\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n@&amp;[^1]__b$$</a>www.a.b\n\n$'[ ] **** é*\n\nThe end\n"
+ }
+}

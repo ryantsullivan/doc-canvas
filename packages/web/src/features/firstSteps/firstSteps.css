@@ -1,0 +1,30 @@
+/* The ways to begin, at the foot of the empty page and clear of the status bar. */
+.dc-shell:has(.dc-start) {
+  --page-foot: 4.5rem;
+}
+.dc-start {
+  position: sticky;
+  z-index: 5;
+  bottom: 40px;
+  margin: calc(-1 * var(--space-6)) 0 var(--space-5);
+}
+.dc-start .dc-first-steps {
+  flex-wrap: wrap;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+button.dc-newdoc-template {
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+button.dc-newdoc-template:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+/* There is nothing to comment on yet, and the button would lie over the ways to begin. */
+.dc-shell:has(.dc-start) .dc-panel-toggle {
+  display: none;
+}

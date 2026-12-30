@@ -1,0 +1,25 @@
+[package]
+name = "doc-scripts"
+version = "0.1.0"
+description = "Runs the JavaScript for diagrams, checks and exports, each script in a process of its own."
+publish = false
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+base64 = "0.22"
+boa_engine = { version = "0.22", features = ["annex-b"] }
+rand = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
+
+[[test]]
+name = "process"
+harness = false

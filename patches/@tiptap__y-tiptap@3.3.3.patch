@@ -1,0 +1,93 @@
+diff --git a/dist/index.js b/dist/index.js
+index d16fd4cd6e9517fab63faccf21788640bf840ca9..d12046d5ffd709db24258e1b5e6a438b23c66af6 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -852,6 +852,18 @@ const mergeNextYText = (text) => {
+ 		nextItem.delete(transaction);
+ 	});
+ };
++// doc-canvas: the marks of an inline node that is not text, such as a formula, are attributes of its element,
++// one for each: "mark:" and the key that a mark has as the format of a text. `tree.rs` of doc-live does the same.
++const MARK = "mark:";
++const splitMarks = (stored) => {
++	const attrs = {};
++	const marks = {};
++	for (const key in stored) if (key.startsWith(MARK)) marks[key.slice(MARK.length)] = stored[key];
++	else attrs[key] = stored[key];
++	return { attrs, marks };
++};
++const knownMarks = (marks, schema) => Object.fromEntries(Object.entries(marks).filter(([key]) => schema.marks[yattr2markname(key)]));
++const equalNodeMarks = (stored, node, meta) => equalAttrs(marksToAttributes(node.marks, meta ?? { isOMark: /* @__PURE__ */ new Map() }), stored);
+ // src/lib/utils/conversion/createNodeFromYElement.ts
+ const isAbsentFromSnapshots = (type, snapshot, prevSnapshot) => snapshot !== void 0 && prevSnapshot !== void 0 && type._item !== null && !isVisible(type._item, snapshot) && !isVisible(type._item, prevSnapshot);
+ const getSnapshotChildren = (el, snapshot, prevSnapshot, contentSnapshot) => {
+@@ -899,10 +911,10 @@ const createNodeFromYElement = (el, schema, meta, snapshot, prevSnapshot, comput
+ 	};
+ 	getSnapshotChildren(el, snapshot, prevSnapshot, contentSnapshot).forEach(createChildren);
+ 	try {
+-		const attrs = el.getAttributes(contentSnapshot);
++		const { attrs, marks } = splitMarks(el.getAttributes(contentSnapshot));
+ 		const ychange = snapshot ? getYChange(el, snapshot, prevSnapshot, computeYChange) : void 0;
+ 		if (ychange !== void 0) attrs.ychange = ychange;
+-		let node = schema.node(el.nodeName, attrs, children);
++		let node = schema.node(el.nodeName, attrs, children, attributesToMarks(knownMarks(marks, schema), schema));
+ 		if (cachedSingleNode === null || cachedSingleNode === void 0 ? void 0 : cachedSingleNode.eq(node)) node = cachedSingleNode;
+ 		if (hasSkippedChild && meta.reportInvalidContent) {
+ 			deleteMapping(meta.mapping, el);
+@@ -975,6 +987,8 @@ const createTypeFromElementNode = (node, meta) => {
+ 		const val = node.attrs[key];
+ 		if (val !== null && key !== "ychange") type.setAttribute(key, val);
+ 	}
++	const marks = marksToAttributes(node.marks, meta);
++	for (const key in marks) type.setAttribute(MARK + key, { ...marks[key] });
+ 	type.insert(0, normalizePNodeContent(node).map((n) => createTypeFromTextOrElementNode(n, meta)));
+ 	meta.mapping.set(type, node);
+ 	return type;
+@@ -1048,7 +1062,8 @@ const mappedIdentity = (mapped, pcontent) => mapped === pcontent || mapped insta
+ const matchNodeName = (yElement, pNode) => !(pNode instanceof Array) && yElement.nodeName === pNode.type.name;
+ // src/lib/utils/reconciliation/equalYTypePNode.ts
+ const equalYElementAttrs = (element, node, allowMissingDefaults) => {
+-	const stored = element.getAttributes();
++	const { attrs: stored, marks } = splitMarks(element.getAttributes());
++	if (!equalNodeMarks(marks, node)) return false;
+ 	if (allowMissingDefaults) {
+ 		var _node$type$spec$attrs;
+ 		for (const [key, spec] of Object.entries((_node$type$spec$attrs = node.type.spec.attrs) !== null && _node$type$spec$attrs !== void 0 ? _node$type$spec$attrs : {})) if (spec.default != null && hasProperty(spec, "default") && !hasProperty(stored, key)) stored[key] = spec.default;
+@@ -1222,8 +1237,11 @@ const computeChildEqualityFactor = (ytype, pnode, meta) => {
+ 	};
+ };
+ // src/lib/utils/reconciliation/updateYElementAttributes.ts
+-const updateYElementAttributes = (element, node, mapped) => {
+-	const previous = element.getAttributes();
++const updateYElementAttributes = (element, node, mapped, meta) => {
++	const { attrs: previous, marks } = splitMarks(element.getAttributes());
++	const nextMarks = marksToAttributes(node.marks, meta);
++	for (const key in nextMarks) if (!equalAttributeValue(marks[key], nextMarks[key])) element.setAttribute(MARK + key, { ...nextMarks[key] });
++	for (const key in marks) if (nextMarks[key] === void 0) element.removeAttribute(MARK + key);
+ 	const { attrs } = node;
+ 	for (const key in attrs) {
+ 		var _node$type$spec$attrs;
+@@ -1245,7 +1263,7 @@ const updateYFragment = (y, yDomFragment, pNode, meta) => {
+ 	if (yDomFragment instanceof Y.XmlElement && yDomFragment.nodeName !== pNode.type.name) throw new Error("node name mismatch!");
+ 	const mapped = meta.mapping.get(yDomFragment);
+ 	meta.mapping.set(yDomFragment, pNode);
+-	if (yDomFragment instanceof Y.XmlElement) updateYElementAttributes(yDomFragment, pNode, Array.isArray(mapped) ? void 0 : mapped);
++	if (yDomFragment instanceof Y.XmlElement) updateYElementAttributes(yDomFragment, pNode, Array.isArray(mapped) ? void 0 : mapped, meta);
+ 	const pChildren = normalizePNodeContent(pNode);
+ 	const pChildCnt = pChildren.length;
+ 	const yChildren = yDomFragment.toArray();
+@@ -1996,8 +2014,13 @@ function yXmlFragmentToProsemirrorJSON(xmlFragment) {
+ 		});
+ 		else if (item instanceof Y.XmlElement) {
+ 			response = { type: item.nodeName };
+-			const attrs = item.getAttributes();
++			const { attrs, marks } = splitMarks(item.getAttributes());
+ 			if (Object.keys(attrs).length) response.attrs = attrs;
++			if (Object.keys(marks).length) response.marks = Object.keys(marks).map((key) => {
++				const mark = { type: yattr2markname(key) };
++				if (Object.keys(marks[key]).length) mark.attrs = marks[key];
++				return mark;
++			});
+ 			const children = item.toArray();
+ 			if (children.length) response.content = children.map(serialize).flat();
+ 		} else error.unexpectedCase();

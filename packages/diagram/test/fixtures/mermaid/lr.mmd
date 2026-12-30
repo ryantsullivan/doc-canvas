@@ -1,0 +1,10 @@
+flowchart LR
+  subgraph client [Browser]
+    ui[Editor] --> ws[Socket]
+  end
+  subgraph server [Studio]
+    hub[Hub] --> doc[(Doc store)]
+  end
+  ws <-->|updates| hub
+  doc -.->|saves| disk[Markdown file]
+  hub --o log[Log]

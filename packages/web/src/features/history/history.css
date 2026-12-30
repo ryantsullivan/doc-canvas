@@ -1,0 +1,155 @@
+/* Version history: the panel, and an earlier version shown in place of the page. */
+.dc-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+}
+.dc-history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dc-history-item:hover {
+  background: var(--color-surface-sunken);
+}
+.dc-history-item[aria-current='true'] {
+  background: var(--color-accent-soft);
+}
+.dc-history-item:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.dc-history-when {
+  font-weight: 500;
+}
+.dc-history-what,
+.dc-history-who {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+.dc-history-empty {
+  margin: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+/* While an earlier version is shown, the live page steps aside (it stays open underneath). */
+.dc-main:has(.dc-history-preview) > .dc-page:not(.dc-history-page) {
+  display: none;
+}
+/* So do the comments and suggestions on it. */
+:root:has(.dc-history-preview) :is(.dc-review-bar, .dc-suggestion-dock, .dc-panel-toggle) {
+  display: none;
+}
+/* Their cards keep no room either: the page would be longer than the version, and open past its end. */
+:root:has(.dc-history-preview) .dc-rail-right {
+  visibility: hidden;
+  min-height: 0;
+}
+/* And the outline, which lists the headings of the page as it is now. */
+:root:has(.dc-history-preview) .dc-rail-left {
+  visibility: hidden;
+}
+.dc-history-banner {
+  position: sticky;
+  top: 56px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+}
+.dc-history-banner-text {
+  flex: 1 1 14rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* The list has the whole message. */
+.dc-history-banner-what {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-history-banner-actions {
+  display: inline-flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+/* No room for both: the version stands in for the panel until the person goes back. */
+@media (max-width: 899px) {
+  .dc-shell:has(.dc-history-preview) .dc-side-panel[data-mode='panel'] {
+    display: none;
+  }
+}
+/* The panel takes the right side while it is open; the page moves over rather than under it. */
+@media (min-width: 900px) {
+  /* The right column (comments and suggestions) gives way to the panel. */
+  .dc-shell:has(.dc-history) .dc-body {
+    grid-template-columns:
+      minmax(0, 1fr) minmax(0, var(--page-width, var(--measure-page)))
+      calc(360px - var(--space-5));
+  }
+  .dc-shell:has(.dc-history) .dc-rail-right {
+    visibility: hidden;
+  }
+}
+
+/* What a version changed since the one before it. */
+.dc-history-key {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+.dc-history-key ins,
+.dc-history-page ins {
+  border-radius: 2px;
+  background: var(--color-insert-soft);
+  color: var(--color-insert);
+  text-decoration: none;
+}
+.dc-history-key del,
+.dc-history-page del {
+  border-radius: 2px;
+  background: var(--color-delete-soft);
+  color: var(--color-delete);
+  text-decoration: line-through;
+}
+.dc-history-page .dc-version-added {
+  box-shadow:
+    -12px 0 0 var(--color-surface),
+    -15px 0 0 var(--color-insert);
+}
+/* An item's bullet, number or box is there, so its bar goes on the outer side of that. */
+.dc-history-page li.dc-version-added {
+  box-shadow:
+    -36px 0 0 var(--color-surface),
+    -39px 0 0 var(--color-insert);
+}
+.dc-history-page .dc-version-removed {
+  margin: 0.6em 0;
+  font-size: var(--size-sm);
+  white-space: pre-line;
+}

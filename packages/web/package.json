@@ -1,0 +1,48 @@
+{
+  "name": "@doc-canvas/web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev/server.mjs",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@canvas/design": "workspace:*",
+    "@doc-canvas/core": "workspace:*",
+    "@doc-canvas/diagram": "workspace:*",
+    "@doc-canvas/export": "workspace:*",
+    "@tiptap/core": "3.35.3",
+    "@tiptap/extension-bubble-menu": "3.35.3",
+    "@tiptap/extension-collaboration": "3.35.3",
+    "@tiptap/extension-collaboration-caret": "3.35.3",
+    "@tiptap/extensions": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/react": "3.35.3",
+    "@tiptap/suggestion": "3.35.3",
+    "@tiptap/y-tiptap": "^3.3.3",
+    "cmdk": "1.1.1",
+    "dompurify": "3.5.2",
+    "katex": "0.19.1",
+    "lowlight": "3.3.0",
+    "radix-ui": "1.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "y-protocols": "^1.0.7",
+    "y-websocket": "3.1.0",
+    "yjs": "^13.6.33"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "fflate": "^0.8.4",
+    "lib0": "0.2.121",
+    "vite": "8.4.4",
+    "ws": "8.23.4"
+  }
+}

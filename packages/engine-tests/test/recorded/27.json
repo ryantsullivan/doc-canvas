@@ -1,0 +1,449 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n{a=b} ::<!--1.\\&&[::\n",
+  "notes/b.md": "# The plan\n\n:::tabs[&nbsp; _<!-- comment --  \n:chart{type=line x=\"— http://site.example/(x)\" y=v}\n```csv\na,b\n1,2\n```\n:::\n::\n[ref]: https://site.*/x \"(y) &amp;\"\n\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n:::embed{src=page.html height=x}\n:::\n\n<details>\n<summary>50%</summary>\n\n1. :::chart{type=line x=\"snake_case_name\" y=v}\n   ```csv\n   a,b\n   1,2\n   ```\n   :::\n10. :::chart{type=line x=\"https://site.example/a_b?c=d&e=f\" y=v}\n    ```csv\n    a,b\n    1,2\n    ```\n    :::\n10. ### ![alt *text*](img.png \"Title\"):name[label]{key=value}\n\n:::embed{src=\"\" kind=deck view=\"a a|b!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n\n</details>\n\n<div>\n(y) to beta\n</div>\n\n"
+ },
+ "steps": [
+  {
+   "call": "get_selection",
+   "arguments": {},
+   "answer": [
+    "{\"selection\":null}",
+    "Nobody has the canvas open with a cursor in a doc right now."
+   ]
+  },
+  {
+   "call": "GET /home",
+   "arguments": {},
+   "answer": [
+    "200 application/json",
+    "{\"deleted\":[],\"docs\":[{\"path\":\"a.md\",\"reviewState\":\"draft\",\"start\":\"# The plan\\n\\n{a=b} ::<!--1.\\\\&&[::\\n\",\"title\":\"The plan\",\"updatedAt\":\"<time>\",\"words\":5},{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"start\":\"# The plan\\n\\n:::diagram{id=flow}\\n![A flow](a.canvas/diagrams/flow.svg)\\n:::\\n\\n:::embed{src=page.html height=x}\\n:::\\n\\n<details>\\n<summary>50%</summary>\\n\\n1. :::chart{type=line x=\\\"snake_case_name\\\" y=v}\\n   ```csv\\n   a,b\\n   1,2\\n   ```\\n   :::\\n10. :::chart{type=line x=\\\"https://site.example/a_b?c=d&e=f\\\" y=v}\\n    ```csv\\n    a,b\\n    1,2\\n    ```\\n    :::\\n10. ### ![alt *text*](img.png \\\"Title\\\"):name[label]{key=value}\\n\\n:::embed{src=\\\"\\\" kind=deck view=\\\"a a|b!A1:B2\\\" title=\\\"Costs\\\"}\\n```html\\n<p>x</p>\\n```\\n:::\\n\\n</details>\\n\\n<div>\\n(y) to beta\\n</div>\\n\\n\",\"title\":\"The plan\",\"updatedAt\":\"<time>\",\"words\":3},{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"start\":\"# The plan\\n\\n:::tabs[&nbsp; _<!-- comment --  \\n:chart{type=line x=\\\"— http://site.example/(x)\\\" y=v}\\n```csv\\na,b\\n1,2\\n```\\n:::\\n::\\n[ref]: https://site.*/x \\\"(y) &amp;\\\"\\n\\n\",\"title\":\"The plan\",\"updatedAt\":\"<time>\",\"words\":13},{\"ask\":\"Please convert `old.md` to UTF-8 text without changing its words, so that doc-canvas can open it.\",\"path\":\"old.md\",\"problem\":\"It is not saved as UTF-8 text, and opening it could damage it.\",\"reviewState\":\"draft\",\"title\":\"old\",\"updatedAt\":\"<time>\",\"words\":0}]}"
+   ]
+  },
+  {
+   "call": "GET /history/version",
+   "arguments": {
+    "query": {
+     "doc": "notes/b.md",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":14,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n::\\:tabs\\[  \\_\\<!-- comment --\\ :chart{type=line x=\"— http://site.example/(x)\" y=v}\n\n<!-- bid:<b2> -->\n```csv\na,b\n1,2\n```\n\n<!-- bid:<b3> -->\n::\\:\n:\\:\n\\[ref]: <https://site.*/x> \"(y) &\""
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "c.markdown",
+    "heading": "plan",
+    "markdown": ":::embed{src=page.html height=360}\n:::\n\n| <https://site.example> [^note] :name[label]{key=value} ~&#x41;&#0; $a_b$~ |\n| :-: |",
+    "after": "<b0>",
+    "level": 4,
+    "reason": " Clearer "
+   },
+   "answer": [
+    "error",
+    "No block with id <b0>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":3,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b14> -->\n# The plan\n\n<!-- bid:<b15> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b16> -->\n:::embed{src=page.html}\n:::\n\n<!-- bid:<b17> -->\n<details>\n<summary>50%</summary>\n\n1. :::chart{type=line x=snake_case_name y=v}\n   ```csv\n   a,b\n   1,2\n   ```\n   :::\n2. :::chart{type=line x=\"https://site.example/a_b?c=d&#x26;e=f\" y=v}\n   ```csv\n   a,b\n   1,2\n   ```\n   :::\n3. ### ![alt *text*](img.png \"Title\"):name[label]{key=value}\n\n:::embed{src=\"\" kind=deck view=\"a a|b!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n\n</details>\n\n<!-- bid:<b18> -->\n<div>\n(y) to beta\n</div>"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /docs",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "exclusive": true
+    }
+   },
+   "answer": [
+    "409 application/json",
+    "{\"error\":\"There is already a document at c.markdown.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":3,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b14> -->\n# The plan\n\n<!-- bid:<b15> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b16> -->\n:::embed{src=page.html}\n:::\n\n<!-- bid:<b17> -->\n<details>\n<summary>50%</summary>\n\n1. :::chart{type=line x=snake_case_name y=v}\n   ```csv\n   a,b\n   1,2\n   ```\n   :::\n2. :::chart{type=line x=\"https://site.example/a_b?c=d&#x26;e=f\" y=v}\n   ```csv\n   a,b\n   1,2\n   ```\n   :::\n3. ### ![alt *text*](img.png \"Title\"):name[label]{key=value}\n\n:::embed{src=\"\" kind=deck view=\"a a|b!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n\n</details>\n\n<!-- bid:<b18> -->\n<div>\n(y) to beta\n</div>"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "GET /history",
+   "arguments": {
+    "query": {
+     "doc": "notes/b.md"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"versions\":[{\"author\":\"doc-canvas\",\"date\":\"<time>\",\"id\":\"snap:<v19>-opened.md\",\"kind\":\"snapshot\",\"message\":\"When the document was opened\"},{\"author\":\"Dana\",\"date\":\"<time>\",\"id\":\"git:8b74faa8e76b0c1d27aba065f2dcb404179a17fe:notes/b.md\",\"kind\":\"git\",\"message\":\"Start | \\\"here\\\"\"}]}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":14,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n::\\:tabs\\[  \\_\\<!-- comment --\\ :chart{type=line x=\"— http://site.example/(x)\" y=v}\n\n<!-- bid:<b2> -->\n```csv\na,b\n1,2\n```\n\n<!-- bid:<b3> -->\n::\\:\n:\\:\n\\[ref]: <https://site.*/x> \"(y) &\""
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "c.markdown",
+    "id": "nothing",
+    "find": "label",
+    "replace": "",
+    "reason": "Shorter",
+    "mode": "direct"
+   },
+   "answer": [
+    "error",
+    "c.markdown has no diagram with id nothing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":3,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b14> -->\n# The plan\n\n<!-- bid:<b15> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b16> -->\n:::embed{src=page.html}\n:::\n\n<!-- bid:<b17> -->\n<details>\n<summary>50%</summary>\n\n1. :::chart{type=line x=snake_case_name y=v}\n   ```csv\n   a,b\n   1,2\n   ```\n   :::\n2. :::chart{type=line x=\"https://site.example/a_b?c=d&#x26;e=f\" y=v}\n   ```csv\n   a,b\n   1,2\n   ```\n   :::\n3. ### ![alt *text*](img.png \"Title\"):name[label]{key=value}\n\n:::embed{src=\"\" kind=deck view=\"a a|b!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n\n</details>\n\n<!-- bid:<b18> -->\n<div>\n(y) to beta\n</div>"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /conflict",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "choices": "ours",
+     "expected": "x"
+    }
+   },
+   "answer": [
+    "400 application/json",
+    "{\"error\":\"choices is a list of ours, theirs or both, one per conflict.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":4,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b20> -->\n# The plan\n\n<!-- bid:<b21> -->\n{a=b} ::\\<!--1.&&\\[::\n\nOpen comments:\n- <c4> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c4>.json": "{\n  \"id\": \"<c4>\",\n  \"threadId\": \"<c4>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n{a=b} ::<!--1.&&[::\"\n  },\n  \"status\": \"open\"\n}\n"
+   }
+  },
+  {
+   "call": "GET /kits",
+   "arguments": {},
+   "answer": [
+    "200 application/json",
+    "{\"active\":null,\"kits\":[],\"problems\":[]}"
+   ]
+  },
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "a.md",
+    "id": "flow",
+    "module": "import { Architecture } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst tiers = [\n  {\n    id: 'clients',\n    label: 'Other words',\n    items: [\n      { id: 'browser', label: 'Browser canvas' },\n      { id: 'cli', label: 'Claude Code', note: 'MCP over stdio' },\n    ],\n  },\n  {\n    id: 'studio',\n    label: 'Studio process',\n    items: [\n      { id: 'http', label: 'HTTP and WebSocket' },\n      { id: 'mcp', label: 'MCP tools' },\n      { id: 'ydoc', label: 'Live documents', tone: 'accent' },\n    ],\n  },\n  {\n    id: 'storage',\n    label: 'Repository',\n    items: [\n      { id: 'markdown', label: 'Markdown files', shape: 'cylinder' },\n      { id: 'sidecar', label: 'Sidecar files' },\n    ],\n  },\n];\n\nconst links = [\n  { from: 'browser', to: 'http', id: 'sync', label: 'sync' },\n  { from: 'cli', to: 'mcp' },\n  { from: 'http', to: 'ydoc' },\n  { from: 'ydoc', to: 'markdown', id: 'writes', label: 'writes' },\n  { from: 'ydoc', to: 'sidecar' },\n];\n\nexport default function System() {\n  return <Architecture tiers={tiers} links={links} title=\"Studio architecture\" />;\n}\n",
+    "after": "end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"id\":\"flow\",\"blockId\":\"<b22>\",\"width\":720,\"height\":288,\"labels\":13}",
+    "Drew flow (720×288). Call look with its block id to check labels and spacing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":4,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b20> -->\n# The plan\n\n<!-- bid:<b21> -->\n{a=b} ::\\<!--1.&&\\[::\n\n<!-- bid:<b22> -->\n:::diagram{id=flow}\n![Studio architecture](a.canvas/diagrams/flow.17dbbe02.svg)\n:::\n\nOpen comments:\n- <c4> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c4>.json": "{\n  \"id\": \"<c4>\",\n  \"threadId\": \"<c4>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n{a=b} ::<!--1.&&[::\\n￼\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.canvas/diagrams/flow.17dbbe02.jsx": "import { Architecture } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst tiers = [\n  {\n    id: 'clients',\n    label: 'Other words',\n    items: [\n      { id: 'browser', label: 'Browser canvas' },\n      { id: 'cli', label: 'Claude Code', note: 'MCP over stdio' },\n    ],\n  },\n  {\n    id: 'studio',\n    label: 'Studio process',\n    items: [\n      { id: 'http', label: 'HTTP and WebSocket' },\n      { id: 'mcp', label: 'MCP tools' },\n      { id: 'ydoc', label: 'Live documents', tone: 'accent' },\n    ],\n  },\n  {\n    id: 'storage',\n    label: 'Repository',\n    items: [\n      { id: 'markdown', label: 'Markdown files', shape: 'cylinder' },\n      { id: 'sidecar', label: 'Sidecar files' },\n    ],\n  },\n];\n\nconst links = [\n  { from: 'browser', to: 'http', id: 'sync', label: 'sync' },\n  { from: 'cli', to: 'mcp' },\n  { from: 'http', to: 'ydoc' },\n  { from: 'ydoc', to: 'markdown', id: 'writes', label: 'writes' },\n  { from: 'ydoc', to: 'sidecar' },\n];\n\nexport default function System() {\n  return <Architecture tiers={tiers} links={links} title=\"Studio architecture\" />;\n}\n",
+    "a.canvas/diagrams/flow.17dbbe02.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"720\" height=\"288\" viewBox=\"0 0 720 288\" role=\"img\" aria-label=\"Studio architecture\" font-family=\"Inter, ui-sans-serif, system-ui, sans-serif\" data-diagram=\"\"><title>Studio architecture</title><g data-layout=\"architecture\" transform=\"translate(16 16)\"><g data-anchor=\"clients\"><rect x=\"0.5\" y=\"0.5\" width=\"185\" height=\"255\" rx=\"10\" fill=\"none\" stroke=\"#c9c6bf\" stroke-width=\"1\"></rect><text data-label=\"clients\" x=\"14\" y=\"22.94\" font-size=\"11\" font-weight=\"600\" text-anchor=\"start\" fill=\"#5f5d58\">Other words</text></g><g data-anchor=\"studio\"><rect x=\"251.5\" y=\"0.5\" width=\"185\" height=\"255\" rx=\"10\" fill=\"none\" stroke=\"#c9c6bf\" stroke-width=\"1\"></rect><text data-label=\"studio\" x=\"265\" y=\"22.94\" font-size=\"11\" font-weight=\"600\" text-anchor=\"start\" fill=\"#5f5d58\">Studio process</text></g><g data-anchor=\"storage\"><rect x=\"502.5\" y=\"0.5\" width=\"185\" height=\"255\" rx=\"10\" fill=\"none\" stroke=\"#c9c6bf\" stroke-width=\"1\"></rect><text data-label=\"storage\" x=\"516\" y=\"22.94\" font-size=\"11\" font-weight=\"600\" text-anchor=\"start\" fill=\"#5f5d58\">Repository</text></g><g data-anchor=\"sync\"><path d=\"M174 74.5 L257 74.5\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"263,74.5 256.61,77.35 256.61,71.65\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"cli-mcp\"><path d=\"M174 152.5 L257 152.5\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"263,152.5 256.61,155.35 256.61,149.65\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"http-ydoc\"><path d=\"M263 75 L246 75 Q240 75 240 81 L240 215 Q240 221 246 221 L257 221\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"263,221 256.61,223.85 256.61,218.15\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"writes\"><path d=\"M425 221 L474 221 Q480 221 480 215 L480 81 Q480 75 486 75 L508 75\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"514,75 507.61,77.85 507.61,72.15\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"ydoc-sidecar\"><path d=\"M425 221 L482 221 Q488 221 488 215 L488 159 Q488 153 494 153 L508 153\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"514,153 507.61,155.85 507.61,150.15\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"browser\"><rect x=\"12.5\" y=\"43\" width=\"161\" height=\"63\" rx=\"8\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"browser\" x=\"93\" y=\"78.86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">Browser canvas</text></g><g data-anchor=\"cli\"><rect x=\"12.5\" y=\"123\" width=\"161\" height=\"59\" rx=\"8\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"cli\" x=\"93\" y=\"148.1\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">Claude Code</text><text data-label=\"cli.note\" x=\"93\" y=\"166.02\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\">MCP over stdio</text></g><g data-anchor=\"http\"><rect x=\"263.5\" y=\"43\" width=\"161\" height=\"63\" rx=\"8\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"http\" x=\"344\" y=\"70.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\"><tspan x=\"344\" dy=\"0\">HTTP and</tspan><tspan x=\"344\" dy=\"17\">WebSocket</tspan></text></g><g data-anchor=\"mcp\"><rect x=\"263.5\" y=\"123\" width=\"161\" height=\"59\" rx=\"8\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"mcp\" x=\"344\" y=\"156.85\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">MCP tools</text></g><g data-anchor=\"ydoc\"><rect x=\"263.5\" y=\"199\" width=\"161\" height=\"43\" rx=\"8\" fill=\"#c2dbf6\" stroke=\"#c2dbf6\" stroke-width=\"1\"></rect><text data-label=\"ydoc\" x=\"344\" y=\"224.86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">Live documents</text></g><g data-anchor=\"markdown\"><path d=\"M514.5 53 A80.5 10 0 0 1 675.5 53 V96 A80.5 10 0 0 1 514.5 96 Z\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></path><path d=\"M514.5 53 A80.5 10 0 0 0 675.5 53\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1\"></path><text data-label=\"markdown\" x=\"595\" y=\"78.86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">Markdown files</text></g><g data-anchor=\"sidecar\"><rect x=\"514.5\" y=\"123\" width=\"161\" height=\"59\" rx=\"8\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"sidecar\" x=\"595\" y=\"156.85\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">Sidecar files</text></g><g><rect x=\"202\" y=\"66\" width=\"33\" height=\"17\" rx=\"4\" fill=\"#ffffff\"></rect><text aria-hidden=\"true\" data-label=\"sync\" x=\"218.5\" y=\"78.19\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\">sync</text><text data-label=\"sync\" x=\"218.5\" y=\"78.19\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\">sync</text></g><g><rect x=\"460\" y=\"140\" width=\"40\" height=\"17\" rx=\"4\" fill=\"#ffffff\"></rect><text aria-hidden=\"true\" data-label=\"writes\" x=\"480\" y=\"151.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\">writes</text><text data-label=\"writes\" x=\"480\" y=\"151.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\">writes</text></g></g></svg>\n",
+    "a.md": "# The plan\n\n{a=b} ::<!--1.\\&&[::\n\n:::diagram{id=flow}\n![Studio architecture](a.canvas/diagrams/flow.17dbbe02.svg)\n:::\n"
+   }
+  },
+  {
+   "call": "GET /history",
+   "arguments": {
+    "query": {
+     "doc": "a.md"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"versions\":[{\"author\":\"doc-canvas\",\"date\":\"<time>\",\"id\":\"snap:<v23>-opened.md\",\"kind\":\"snapshot\",\"message\":\"When the document was opened\"},{\"author\":\"Dana\",\"date\":\"<time>\",\"id\":\"git:8b74faa8e76b0c1d27aba065f2dcb404179a17fe:a.md\",\"kind\":\"git\",\"message\":\"Start | \\\"here\\\"\"}]}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":4,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b20> -->\n# The plan\n\n<!-- bid:<b21> -->\n{a=b} ::\\<!--1.&&\\[::\n\n<!-- bid:<b22> -->\n:::diagram{id=flow}\n![Studio architecture](a.canvas/diagrams/flow.17dbbe02.svg)\n:::\n\nOpen comments:\n- <c4> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "GET /workspace",
+   "arguments": {},
+   "answer": [
+    "200 application/json",
+    "{\"docs\":[{\"openSuggestions\":0,\"openThreads\":1,\"path\":\"a.md\",\"reviewState\":\"draft\",\"title\":\"The plan\",\"updatedAt\":\"<time>\"},{\"openSuggestions\":0,\"openThreads\":0,\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"title\":\"The plan\",\"updatedAt\":\"<time>\"},{\"openSuggestions\":0,\"openThreads\":0,\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"title\":\"The plan\",\"updatedAt\":\"<time>\"},{\"openSuggestions\":0,\"openThreads\":0,\"path\":\"old.md\",\"reviewState\":\"draft\",\"title\":\"Caf�\",\"updatedAt\":\"<time>\"}],\"frame\":\"the frames\",\"person\":null,\"root\":\"the folder\"}"
+   ]
+  },
+  {
+   "call": "GET /diagram",
+   "arguments": {
+    "query": {
+     "doc": "c.markdown",
+     "file": "flow"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No diagram in that document uses that file.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":3,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b14> -->\n# The plan\n\n<!-- bid:<b15> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b16> -->\n:::embed{src=page.html}\n:::\n\n<!-- bid:<b17> -->\n<details>\n<summary>50%</summary>\n\n1. :::chart{type=line x=snake_case_name y=v}\n   ```csv\n   a,b\n   1,2\n   ```\n   :::\n2. :::chart{type=line x=\"https://site.example/a_b?c=d&#x26;e=f\" y=v}\n   ```csv\n   a,b\n   1,2\n   ```\n   :::\n3. ### ![alt *text*](img.png \"Title\"):name[label]{key=value}\n\n:::embed{src=\"\" kind=deck view=\"a a|b!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n\n</details>\n\n<!-- bid:<b18> -->\n<div>\n(y) to beta\n</div>"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /history/restore",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "id": "snap:<v23>-opened.md"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"restored\":true,\"snapshot\":\"snap:<v24>-restore.md\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":4,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b25> -->\n# The plan\n\n<!-- bid:<b26> -->\n{a=b} ::\\<!--1.&&\\[::\n\nOpen comments:\n- <c4> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c4>.json": "{\n  \"id\": \"<c4>\",\n  \"threadId\": \"<c4>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n{a=b} ::<!--1.&&[::\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.md": "# The plan\n\n{a=b} ::<!--1.\\&&[::\n"
+   }
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b27>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b28>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b29>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.canvas/comments/<c4>.json": "{\n  \"id\": \"<c4>\",\n  \"threadId\": \"<c4>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n{a=b} ::<!--1.&&[::\\nThe end\"\n  },\n  \"status\": \"open\"\n}\n",
+  "a.md": "# The plan\n\n{a=b} ::<!--1.\\&&[::\n\nThe end\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n:::embed{src=page.html height=x}\n:::\n\n<details>\n<summary>50%</summary>\n\n1. :::chart{type=line x=\"snake_case_name\" y=v}\n   ```csv\n   a,b\n   1,2\n   ```\n   :::\n10. :::chart{type=line x=\"https://site.example/a_b?c=d&e=f\" y=v}\n    ```csv\n    a,b\n    1,2\n    ```\n    :::\n10. ### ![alt *text*](img.png \"Title\"):name[label]{key=value}\n\n:::embed{src=\"\" kind=deck view=\"a a|b!A1:B2\" title=\"Costs\"}\n```html\n<p>x</p>\n```\n:::\n\n</details>\n\n<div>\n(y) to beta\n</div>\n\nThe end\n",
+  "notes/b.md": "# The plan\n\n:::tabs[&nbsp; _<!-- comment --  \n:chart{type=line x=\"— http://site.example/(x)\" y=v}\n```csv\na,b\n1,2\n```\n:::\n::\n[ref]: https://site.*/x \"(y) &amp;\"\n\nThe end\n"
+ }
+}

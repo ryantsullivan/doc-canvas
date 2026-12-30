@@ -1,0 +1,383 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n,#__;\n\n",
+  "notes/b.md": "# The plan\n\n    a gamma\n    alpha … 😀 plan a*b 😀\n\n[_<kbd>Ctrl</kbd>[+ delta](<a b> \"a\")<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">C++ https://site.example/a_b?c=d&e=f - a*b gamma ! (y)_](https://site.example/é)**#tag**`~:name[label]{key=value} :smile:~[^note]\n-\n\n",
+  "c.markdown": ""
+ },
+ "steps": [
+  {
+   "call": "POST /diagram/label",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "file": "new-flow",
+     "label": "none",
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   },
+   "answer": [
+    "400 application/json",
+    "{\"error\":\"A label is at most 500 characters.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "GET /kits",
+   "arguments": {},
+   "answer": [
+    "200 application/json",
+    "{\"active\":null,\"kits\":[],\"problems\":[]}"
+   ]
+  },
+  {
+   "call": "GET /history/version",
+   "arguments": {
+    "query": {
+     "doc": "notes/b.md",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":22,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b11> -->\n# The plan\n\n<!-- bid:<b12> -->\n```\na gamma\nalpha … 😀 plan a*b 😀\n```\n\n<!-- bid:<b13> -->\n## \\[*<kbd>Ctrl</kbd>[+ delta](<a b> \"a\")<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">C++ <https://site.example/a_b?c=d&e=f> - a\\*b gamma ! (y)*]\\(<https://site.example/é)**#tag**`~:name[label]{key=value}> :smile:\\~\\[^note]"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /copy",
+   "arguments": {
+    "body": {
+     "path": "gone.md"
+    }
+   },
+   "answer": [
+    "409 application/json",
+    "{\"error\":\"This document is not there any more.\"}"
+   ]
+  },
+  {
+   "call": "settle",
+   "arguments": {
+    "path": "a.md",
+    "action": "accept",
+    "ids": [
+     "s_nothere"
+    ],
+    "author": "Dana"
+   },
+   "answer": [
+    "error",
+    "No open suggestion s_nothere."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":3,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b14> -->\n# The plan\n\n<!-- bid:<b15> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b16> -->\n,#\\_\\_;\n\nOpen comments:\n- <c1> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c1>.json": "{\n  \"id\": \"<c1>\",\n  \"threadId\": \"<c1>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n￼\\n,#__;\"\n  },\n  \"status\": \"open\"\n}\n"
+   }
+  },
+  {
+   "call": "check",
+   "arguments": {
+    "path": "a.md"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"ok\":false,\"blocking\":1,\"warnings\":0,\"notes\":1,\"findings\":[{\"rule\":\"broken-link\",\"blockId\":\"<b15>\",\"target\":\"a.canvas/diagrams/flow.svg\"},{\"rule\":\"open-comment\",\"ref\":\"<c1>\"}]}",
+    "Checks for a.md: 1 problem and 1 note.\n\n- Blocker in <b15>: The image points at a.canvas/diagrams/flow.svg, which does not exist. (\"A flow\")\n- Note: An open comment thread from Dana has not been resolved. (\"The plan\")\n\nAsk the person before exporting past these: they are theirs to decide."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":3,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b14> -->\n# The plan\n\n<!-- bid:<b15> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b16> -->\n,#\\_\\_;\n\nOpen comments:\n- <c1> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "get_feedback",
+   "arguments": {},
+   "answer": [
+    "{\"count\":1}",
+    "a.md · thread <c1> on \"The plan\"\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "c.markdown",
+    "heading": "plan",
+    "markdown": "- <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">:smile:<br/><https://site.example>\n+ :::embed{src=\"../costs.sheet\" kind=deck view=\"… to!A1:B2\"}\n  ```html\n  <p>x</p>\n  ```\n  :::\n*     ~ snake_case_name \\* 😀\n      e.g. mailto:me@site.example &amp;\n-       e.g. -\n        &copy; ! &amp; a",
+    "after": "<b16>",
+    "level": 5
+   },
+   "answer": [
+    "error",
+    "No block with id <b16>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.txt",
+    "kind": "embed",
+    "reason": "Shorter",
+    "mode": "suggest",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "title": "&copy;",
+    "x": "Month",
+    "y": [
+     "Sales",
+     "x"
+    ]
+   },
+   "answer": [
+    "error",
+    "Not a Markdown file: a.txt"
+   ]
+  },
+  {
+   "call": "import_review",
+   "arguments": {
+    "path": "c.markdown",
+    "file": "reviews/bad.json"
+   },
+   "answer": [
+    "error",
+    "Comment 1 is empty."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /diagram/label",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "file": "../flow",
+     "label": "none",
+     "text": ""
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No diagram in that document uses that file.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /nothing",
+   "arguments": {},
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"Not found.\"}"
+   ]
+  },
+  {
+   "call": "settle",
+   "arguments": {
+    "path": "no.md",
+    "action": "reject",
+    "ids": [
+     "s_nothere"
+    ]
+   },
+   "answer": [
+    "error",
+    "There is no doc at no.md. Use open_doc to create it."
+   ]
+  },
+  {
+   "call": "GET /search",
+   "arguments": {
+    "query": {
+     "q": "```"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"results\":[]}"
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b17>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b18>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b19>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.canvas/comments/<c1>.json": "{\n  \"id\": \"<c1>\",\n  \"threadId\": \"<c1>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n￼\\n,#__;\\nThe end\"\n  },\n  \"status\": \"open\"\n}\n",
+  "a.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n,#__;\n\nThe end\n",
+  "c.markdown": "The end\n",
+  "notes/b.md": "# The plan\n\n    a gamma\n    alpha … 😀 plan a*b 😀\n\n[_<kbd>Ctrl</kbd>[+ delta](<a b> \"a\")<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">C++ https://site.example/a_b?c=d&e=f - a*b gamma ! (y)_](https://site.example/é)**#tag**`~:name[label]{key=value} :smile:~[^note]\n-\n\nThe end\n"
+ }
+}

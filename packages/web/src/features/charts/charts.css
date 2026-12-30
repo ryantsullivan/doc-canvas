@@ -1,0 +1,168 @@
+/* Charts share the diagram tokens and stage; the tip shows one mark's value. */
+.dc-chart-stage {
+  position: relative;
+}
+.dc-chart-stage [data-tip] {
+  outline: none;
+}
+.dc-chart-stage [data-tip]:hover > :first-child,
+.dc-chart-stage [data-tip]:focus-visible > :first-child {
+  stroke: var(--color-focus);
+  stroke-width: 2;
+}
+.dc-chart-tip {
+  position: absolute;
+  z-index: 3;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 6px));
+  box-shadow: var(--shadow-md);
+}
+
+/* The editor. The chart stays in sight while its numbers scroll. */
+.dc-chart-editor {
+  top: 6vh;
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+}
+.dc-chart-editor-title {
+  margin: 0;
+  padding: var(--space-4) var(--space-5) var(--space-2);
+  font-size: var(--size-md);
+  font-weight: 600;
+}
+.dc-chart-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: 0 var(--space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.dc-chart-form > * {
+  flex: none;
+}
+.dc-chart-form p {
+  margin: 0;
+}
+/* As tall as the tallest chart in it, so that the form under it stays in place whatever the chart. */
+.dc-chart-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(34vh + 2 * var(--space-3));
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.dc-chart-preview .dc-diagram-svg {
+  display: block;
+  max-width: 100%;
+  max-height: 34vh;
+  margin: 0 auto;
+}
+.dc-chart-preview p:empty {
+  display: none;
+}
+.dc-chart-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.dc-chart-kinds legend {
+  float: left;
+  margin-right: var(--space-2);
+  padding: 0;
+}
+.dc-chart-kinds label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 24px;
+  font-size: var(--size-sm);
+}
+.dc-chart-said summary {
+  width: fit-content;
+  padding: var(--space-1) 0;
+  cursor: pointer;
+}
+.dc-chart-said label {
+  display: block;
+  margin-top: var(--space-2);
+}
+.dc-chart-file {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.dc-chart-cells {
+  overflow-x: auto;
+}
+.dc-chart-cells table {
+  border-collapse: collapse;
+}
+.dc-chart-cells td {
+  padding: 0;
+  border: 1px solid var(--color-border);
+}
+.dc-chart-cells td.dc-chart-remove,
+.dc-chart-cells tr:last-child td:empty {
+  border: 0;
+  text-align: center;
+}
+.dc-chart-cells input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 96px;
+  height: 30px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: var(--size-sm) var(--font-sans);
+}
+.dc-chart-cells input[data-head] {
+  background: var(--color-surface-sunken, var(--color-canvas));
+  font-weight: 600;
+}
+.dc-chart-cells input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.dc-chart-add {
+  display: flex;
+  gap: var(--space-2);
+}
+.dc-chart-ask {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+}
+.dc-chart-ask p {
+  flex: 1;
+  margin: 0;
+}
+.dc-chart-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3) 0 var(--space-4);
+  background: var(--color-surface-raised);
+}

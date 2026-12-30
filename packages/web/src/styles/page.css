@@ -1,0 +1,524 @@
+/* The status bar stays at the bottom of the window: what is scrolled to stops above it. */
+:root {
+  scroll-padding-bottom: calc(32px + var(--space-3));
+}
+.dc-composer {
+  scroll-margin-top: calc(var(--dc-topbar-height, 48px) + var(--space-3));
+}
+.dc-rail-right {
+  min-height: calc(var(--rail-end, 0px) + var(--space-5));
+}
+
+/* The page: a well-set document at reading width. */
+
+.dc-page {
+  margin: var(--space-6) 0 var(--space-8);
+}
+
+.dc-prose {
+  /* To the bottom of the window, so a new page looks like a page and all of it takes a click. */
+  /* The bars and the margins come off, to the pixel: a short page must not scroll. */
+  min-height: calc(
+    100vh - var(--dc-topbar-height, 48px) - var(--space-6) - var(--space-8) - 32px -
+      var(--page-foot, 0px)
+  );
+  padding: var(--space-7) var(--space-7) var(--space-8);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-serif);
+  font-size: var(--size-body);
+  line-height: var(--leading-body);
+  font-optical-sizing: auto;
+  color: var(--color-text);
+  outline: none;
+  caret-color: var(--color-text);
+  overflow-wrap: break-word;
+  hanging-punctuation: first;
+}
+
+@media (max-width: 720px) {
+  .dc-prose {
+    padding: var(--space-5) var(--space-4) var(--space-7);
+    border-radius: 0;
+  }
+}
+
+.dc-prose > * + * {
+  margin-top: 0.85em;
+}
+.dc-prose p {
+  margin: 0;
+}
+/* Words in a script that runs from right to left start at the right. */
+.dc-prose :is(p, h1, h2, h3, h4, h5, h6) {
+  unicode-bidi: plaintext;
+}
+.dc-prose > p + p {
+  margin-top: 0.75em;
+}
+
+.dc-prose h1,
+.dc-prose h2,
+.dc-prose h3,
+.dc-prose h4,
+.dc-prose h5,
+.dc-prose h6 {
+  margin: 1.6em 0 0.4em;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.dc-prose h1 {
+  font-family: var(--font-serif);
+  font-size: var(--size-h1);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.dc-prose h2 {
+  font-size: var(--size-h2);
+  letter-spacing: -0.018em;
+}
+.dc-prose h3 {
+  font-size: var(--size-h3);
+}
+.dc-prose h4 {
+  font-size: var(--size-h4);
+}
+.dc-prose h5 {
+  font-size: var(--size-h5);
+}
+.dc-prose h6 {
+  font-size: var(--size-h6);
+  color: var(--color-text-muted);
+}
+.dc-prose > :first-child {
+  margin-top: 0;
+}
+
+.dc-prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.dc-prose strong {
+  font-weight: 650;
+}
+
+.dc-prose code {
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+}
+
+.dc-prose mark {
+  padding: 0 0.1em;
+  border-radius: 2px;
+  /* No higher than a line, or it lies over the letters of the line above in a large heading. */
+  background: linear-gradient(var(--color-highlight) 0 0) center / 100% min(100%, 1.15em) no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: inherit;
+}
+/* The accent is too faint on the highlight in the dark. */
+.dc-prose mark a,
+.dc-prose a mark {
+  color: var(--color-text);
+}
+
+.dc-prose pre {
+  margin: 1.2em 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  line-height: 1.6;
+  overflow-x: auto;
+  tab-size: 2;
+}
+.dc-prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.dc-prose blockquote {
+  margin: 1.2em 0;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 3px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.dc-prose hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.dc-prose ul,
+.dc-prose ol {
+  padding-inline-start: 1.4em;
+}
+.dc-prose li + li,
+.dc-prose li > * + * {
+  margin-top: 0.25em;
+}
+.dc-prose li::marker {
+  color: var(--color-text-muted);
+}
+
+.dc-prose ul[data-type='taskList'] {
+  list-style: none;
+  padding-inline-start: 0;
+}
+.dc-prose ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+}
+.dc-prose ul[data-type='taskList'] li > label:not([hidden]) {
+  display: flex;
+  flex: none;
+  align-items: center;
+  /* The words line up with those of a bulleted list. */
+  width: 1.4em;
+  height: 1lh;
+  user-select: none;
+}
+.dc-prose ul[data-type='taskList'] li > div {
+  flex: 1;
+  /* Beside its box and not after it, so there is no space above. */
+  margin-top: 0;
+}
+.dc-prose ul[data-type='taskList'] input[type='checkbox'] {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  border: 1.5px solid var(--color-text-faint);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.dc-prose ul[data-type='taskList'] input[type='checkbox']:hover {
+  border-color: var(--color-accent);
+}
+.dc-prose ul[data-type='taskList'] input[type='checkbox']:checked {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+/* The tick is two borders, so it stays in forced colours. */
+.dc-prose ul[data-type='taskList'] input[type='checkbox']:checked::before {
+  content: '';
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  border: solid var(--color-accent-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+/* Only the item's own words: a point under a finished task may still be open. */
+.dc-prose ul[data-type='taskList'] li[data-checked='true'] > div > p {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-border-strong);
+}
+
+.dc-prose table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.86em;
+  line-height: 1.5;
+}
+/* Columns take the width of their words, and no word is broken: a table that is too wide scrolls. */
+.dc-prose .tableWrapper {
+  margin: 1.2em 0;
+  overflow-x: auto;
+}
+.dc-prose :is(th, td) :is(a, code) {
+  overflow-wrap: anywhere;
+}
+.dc-prose th,
+.dc-prose td {
+  position: relative;
+  min-width: 4.5rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  vertical-align: top;
+  overflow-wrap: break-word;
+  text-align: start;
+}
+.dc-prose th {
+  background: var(--color-surface-sunken);
+  font-weight: 600;
+}
+.dc-prose .selectedCell {
+  background: var(--color-selection);
+}
+
+.dc-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.2em auto;
+  border-radius: var(--radius-md);
+}
+
+.dc-prose aside[data-callout] {
+  --callout: var(--color-callout-note);
+  margin: 1.2em 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--callout);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: color-mix(in srgb, var(--callout) 7%, var(--color-surface));
+}
+.dc-prose aside[data-kind='tip'] {
+  --callout: var(--color-callout-tip);
+}
+.dc-prose aside[data-kind='important'] {
+  --callout: var(--color-callout-important);
+}
+.dc-prose aside[data-kind='warning'] {
+  --callout: var(--color-callout-warning);
+}
+.dc-prose aside[data-kind='caution'] {
+  --callout: var(--color-callout-caution);
+}
+
+.dc-prose sup[data-footnote-ref] {
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+.dc-prose section[data-footnote-def] {
+  font-size: 0.88em;
+  color: var(--color-text-muted);
+}
+
+.dc-prose ins[data-suggestion] {
+  background: var(--color-insert-soft);
+  color: var(--color-insert);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-insert) 60%, transparent);
+}
+.dc-prose del[data-suggestion] {
+  background: var(--color-delete-soft);
+  color: var(--color-delete);
+  text-decoration: line-through;
+}
+.dc-prose span[data-comment] {
+  background: var(--color-comment);
+  border-bottom: 2px solid var(--color-comment-active);
+}
+
+/* What stands on the page until the document has come. An ordinary wait is over before it shows. */
+.dc-page-waiting {
+  position: relative;
+  top: calc(var(--space-6) + var(--space-7));
+  z-index: 1;
+  height: 1lh;
+  margin: 0 0 -1lh;
+  padding-inline: var(--space-7);
+  color: var(--color-text-muted);
+}
+.dc-page-waiting[data-status='connecting'],
+.dc-page-waiting[data-status='connected'] {
+  animation: dc-page-waiting 0s 800ms both;
+}
+@keyframes dc-page-waiting {
+  from {
+    visibility: hidden;
+  }
+}
+.dc-page[inert] .is-empty::before {
+  visibility: hidden;
+}
+
+/* Empty-block placeholder. */
+.dc-prose .is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--color-text-faint);
+  pointer-events: none;
+}
+
+.ProseMirror-gapcursor::after {
+  border-top-color: var(--color-text);
+}
+
+/* The file, beside the counts. The folders give way first, as the name says the most. */
+.dc-status-path {
+  display: inline-flex;
+  max-width: min(24rem, 30vw);
+  white-space: nowrap;
+}
+.dc-status-folder,
+.dc-status-file {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dc-status-folder {
+  flex: 0 1000 auto;
+}
+.dc-status-file {
+  flex: 0 1 auto;
+}
+@media (max-width: 560px) {
+  .dc-status-path {
+    display: none;
+  }
+}
+
+/* A phone-width window: the page takes the width, with a narrow column for the outline button. */
+@media (max-width: 720px) {
+  .dc-body {
+    grid-template-columns: 2rem minmax(0, 1fr) 0;
+    gap: 0;
+    padding: 0 var(--space-2) 0 0;
+  }
+}
+/* What sticks below the top bar follows its height, which grows when narrow windows wrap it. */
+.dc-shell .dc-find-anchor {
+  top: calc(var(--dc-topbar-height, 48px) + 8px);
+}
+.dc-shell .dc-outline-compact {
+  top: calc(var(--dc-topbar-height, 48px) + 12px);
+}
+.dc-shell .dc-prose :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: calc(var(--dc-topbar-height, 48px) + 32px);
+}
+.dc-shell .dc-side-panel[data-mode='panel'] {
+  top: var(--dc-topbar-height, 48px);
+}
+.dc-shell .dc-connection-banner-slot,
+.dc-shell .dc-history-banner {
+  top: calc(var(--dc-topbar-height, 48px) + 8px);
+}
+
+/* The words that a link is being given to, while its field has the keys. */
+::highlight(dc-picked) {
+  background-color: var(--color-accent-soft);
+}
+
+/* On paper: the document as its file has it, without what is only suggested and without what is there to
+   work on it. The bars and the rails are left out by @canvas/design. */
+@media print {
+  @page {
+    margin: 18mm;
+  }
+  html,
+  body {
+    background: none;
+  }
+  .dc-page {
+    margin: 0;
+  }
+  .dc-prose {
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 11pt;
+    caret-color: transparent;
+  }
+  .dc-prose :is(ins[data-suggestion], [data-suggestion-kind='insert']),
+  .dc-prose .is-empty::before,
+  .dc-prose [data-suggestion-kind]::before,
+  .ProseMirror-gapcursor,
+  .collaboration-carets__caret,
+  .dc-history-banner,
+  .dc-suggestion-dock,
+  :is(
+    .dc-backlinks,
+    .dc-start,
+    .dc-find-anchor,
+    .dc-block-handle,
+    .dc-block-bar,
+    .dc-table-toolbar,
+    .dc-bubble,
+    .dc-popover,
+    .dc-code-language svg,
+    .dc-diagram-toolbar,
+    .dc-mermaid-bar,
+    .dc-chart-actions
+  ),
+  .dc-callout-chevron,
+  .dc-prose button:not(.dc-code-language, .dc-callout-kind) {
+    display: none !important;
+  }
+  .dc-prose del[data-suggestion] {
+    background: none;
+    color: inherit;
+    text-decoration: none;
+  }
+  .dc-prose [data-suggestion-kind='delete'] {
+    opacity: 1;
+    outline: none;
+  }
+  /* Whatever the order of the stylesheets is in the build. */
+  .dc-prose
+    :is(
+      .dc-comment,
+      .dc-comment-active,
+      .dc-find-match,
+      .dc-block-commented,
+      .dc-suggestion-active,
+      .dc-suggestion-active del
+    ) {
+    border-color: transparent !important;
+    background: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  /* What is selected is only for the screen. */
+  .dc-prose :is([data-selected], [data-selected] *, .ProseMirror-selectednode) {
+    outline: none !important;
+  }
+  .dc-prose .dc-image-edge {
+    display: none !important;
+  }
+  .dc-prose .selectedCell {
+    background: none;
+  }
+  .dc-prose th.selectedCell {
+    background: var(--color-surface-sunken);
+  }
+  /* The header row stands at the top of each page that a table goes on to. */
+  .dc-prose tbody {
+    display: contents;
+  }
+  .dc-prose tr:first-child:has(> th) {
+    display: table-header-group;
+  }
+  /* A toggle cannot be opened on paper. */
+  .dc-prose [data-type='detailsContent'][hidden] {
+    display: block !important;
+  }
+  .dc-prose :is(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid;
+  }
+  .dc-prose :is(tr, img, .dc-callout, .dc-chart, .dc-diagram, .dc-mermaid, .dc-card) {
+    break-inside: avoid;
+  }
+  .dc-prose pre {
+    white-space: pre-wrap;
+  }
+  .dc-prose li[data-plain]::before,
+  .dc-prose :is(.dc-callout, .dc-code, code, th, mark, input) {
+    print-color-adjust: exact;
+  }
+}

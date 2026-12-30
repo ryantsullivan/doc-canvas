@@ -1,0 +1,23 @@
+[package]
+name = "doc-live"
+version = "0.1.0"
+description = "What doc-canvas does with an open document: suggestions, comments, edits and changes on disk."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+canvas-engine = { path = "../../../vendor/canvas-design/engine/crates/canvas-engine" }
+doc-markdown = { path = "../doc-markdown" }
+doc-model = { path = "../doc-model" }
+rand = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+unicode-normalization = "0.1"
+yrs = { path = "../../../vendor/canvas-design/engine/patches/yrs", features = ["sync"] }
+
+[dev-dependencies]
+anyhow = "1"
+canvas-engine = { path = "../../../vendor/canvas-design/engine/crates/canvas-engine", features = ["testing"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

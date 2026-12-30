@@ -1,0 +1,184 @@
+/* Menus: the slash menu, the bubble toolbar, the command menu and the shortcuts dialog. */
+
+/* Slash menu */
+.dc-slash-query {
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  padding: 0 1px;
+}
+.dc-slash-layer {
+  z-index: 40;
+}
+.dc-slash {
+  width: 300px;
+  max-height: min(360px, 50vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--size-md);
+  animation: dc-pop-in var(--duration-fast) var(--easing-standard);
+  scroll-padding: var(--space-6) 0 var(--space-1);
+}
+.dc-slash-heading {
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.dc-slash > div:first-child > .dc-slash-heading {
+  padding-top: var(--space-1);
+}
+.dc-slash-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 34px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  cursor: default;
+  user-select: none;
+}
+.dc-slash-item[aria-selected='true'] {
+  background: var(--color-surface-hover);
+}
+.dc-slash-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+.dc-slash-item[aria-selected='true'] .dc-slash-icon {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+.dc-slash-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-slash-hint {
+  color: var(--color-text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--size-xs);
+  white-space: nowrap;
+}
+.dc-slash .dc-kbd {
+  font-size: var(--size-xs);
+}
+.dc-slash-empty {
+  padding: var(--space-3) var(--space-2);
+  color: var(--color-text-muted);
+}
+/* Bubble toolbar */
+.dc-bubble {
+  /* At its full width before it is placed, or the first place is worked out for a narrower one. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  z-index: 30;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+.dc-bubble-turn {
+  color: var(--color-text);
+  min-width: 108px;
+  justify-content: space-between;
+}
+.dc-bubble-menu {
+  min-width: 220px;
+  font-family: var(--font-sans);
+}
+.dc-bubble-menu .dc-menu-check {
+  color: var(--color-accent);
+}
+/* Link card */
+.dc-link-target {
+  display: inline-flex;
+  align-items: center;
+  max-width: 280px;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--size-sm);
+}
+button.dc-link-target {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+button.dc-link-target:hover {
+  background: var(--color-surface-hover);
+}
+.dc-link-target > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Link field */
+.dc-link-editor {
+  padding-left: var(--space-2);
+}
+.dc-link-icon {
+  flex: none;
+  color: var(--color-text-muted);
+}
+.dc-link-input {
+  width: 260px;
+  height: 30px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--size-sm);
+  outline: none;
+}
+.dc-link-input::placeholder {
+  color: var(--color-text-faint);
+}
+.dc-link-input[aria-invalid='true'] {
+  box-shadow: inset 0 -2px 0 var(--color-danger);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-slash,
+  .dc-bubble,
+  .dc-bubble-bar,
+  .dc-command,
+  .dc-dialog,
+  .dc-dialog-overlay {
+    animation: none;
+    transition: none;
+  }
+}
+/* A window narrower than the toolbar, as at a high zoom, gives it a second row. */
+.dc-bubble > [role='toolbar'] {
+  flex-wrap: wrap;
+  max-width: calc(100vw - 16px);
+}
+/* The open comments panel takes its part of a narrow window. */
+@media (min-width: 640px) {
+  .dc-shell:has(.dc-side-panel[data-mode='panel']:not([hidden])) .dc-bubble > [role='toolbar'] {
+    max-width: calc(100vw - 360px - 32px);
+  }
+}

@@ -1,0 +1,104 @@
+/* A git conflict in the file, shown in place of the page until it is resolved. */
+.dc-main:has(.dc-conflict) > .dc-page {
+  display: none;
+}
+.dc-conflict {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+}
+.dc-conflict-head {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--color-text);
+}
+.dc-conflict-head svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--color-warning);
+}
+.dc-conflict-head h2 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--size-lg);
+}
+.dc-conflict-head p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.dc-conflict pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--size-xs);
+  line-height: var(--leading-normal);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dc-conflict-text {
+  color: var(--color-text-muted);
+}
+.dc-conflict-hunk {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-md);
+}
+.dc-conflict-hunk[data-choice] {
+  border-color: var(--color-border);
+}
+.dc-conflict-hunk legend {
+  padding: 0 var(--space-1);
+  font-weight: 500;
+}
+.dc-conflict-sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-3);
+}
+.dc-conflict-side {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+}
+.dc-conflict-side[data-kept] {
+  box-shadow: inset 3px 0 0 var(--color-insert);
+}
+.dc-conflict-hunk[data-choice] .dc-conflict-side:not([data-kept]) pre {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+.dc-conflict-side-name {
+  margin-bottom: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+.dc-conflict-base {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+.dc-conflict-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+.dc-conflict-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+.dc-conflict-count {
+  margin-right: auto;
+  color: var(--color-text-muted);
+}
+.dc-conflict-error {
+  color: var(--color-danger);
+}

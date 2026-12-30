@@ -1,0 +1,487 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n<br>$_{#i .c}[^1]: ,- ~[[}www.a.b<a>)_; é \n\n",
+  "notes/b.md": "# The plan\n\n<details open>\n<summary>!</summary>\n\n[^note]\n-\n\n:::embed{src=page.html height=x}\n:::\n\n</details>\n\n\n+ <!-- a comment -->\n* :::embed{src=page.html height=x}\n  :::\n\n\n[ref]`to me@site.example a|b`***:smile:  \nnext***[^note]\n\n\n:::diagram{id=\"a b\"}\n![me@site.example note:this a](a.svg)\n:::\n\n\n10. :::chart{type=line x=\"@name\" y=v}\n    ```csv\n    a,b\n    1,2\n    ```\n    :::\n10. -   ~~~js title=\"x y\"\n        e.g. 😀 @name https://site.example/a_b?c=d&e=f\n\n          #tag   x < y\n        ~~~\n\n\n        ![alt *text*](img.png \"Title\")***![alt][ref]`` ! = ` ``***[<https://site.example>~<br>**foo_bar**C++~<me@site.example>](<a b> \"plan (y)\")<https://site.example>\n    + [^1]: &nbsp;\n    + `review + 2.`~~[ref][] :name[label]{key=value}~~__ next\\ next:smile:__<br>\n      ===\n    * - [ref]:name[label]{key=value}`` ! foo_bar ` ``\n        next",
+  "c.markdown": ""
+ },
+ "steps": [
+  {
+   "call": "import_review",
+   "arguments": {
+    "path": "a.md",
+    "file": "reviews/one.json"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewer\":\"Sam\",\"exportId\":\"the copy with original\",\"newThreads\":2,\"replies\":2,\"statusChanged\":1,\"skipped\":0}",
+    "Imported Sam's review of a.md: 2 new comments, 2 replies, 1 status change.\n1 new comment could not be placed, because the text is no longer in the doc; they are in the comments list."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":8,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":2,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n\\\n\\$*{#i .c}\\[^1]: ,- \\~\\[\\[}[www.a.b](http://www.a.b)<a>)*; é\n\nOpen comments:\n- <c2> on \"plan\" [waiting on you]\n  - Sam: Which plan?\n  - Sam: @claude look\n- <c3> on \"xyzzy\" (that text has changed or is gone)\n  - Sam: Gone"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c2>.json": "{\n  \"id\": \"<c2>\",\n  \"threadId\": \"<c2>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"Which plan?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"plan\",\n    \"prefix\": \"The \",\n    \"suffix\": \"\\n￼${#i .c}[^1]: ,- ~[[}www.a.b￼)\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.canvas/comments/<c3>.json": "{\n  \"id\": \"<c3>\",\n  \"threadId\": \"<c3>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"Gone\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"xyzzy\",\n    \"prefix\": \"\",\n    \"suffix\": \"\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.canvas/comments/<c4>.json": "{\n  \"id\": \"<c4>\",\n  \"threadId\": \"<c4>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\"\n  },\n  \"status\": \"resolved\"\n}\n",
+    "a.canvas/comments/<c5>.json": "{\n  \"id\": \"<c5>\",\n  \"threadId\": \"<c4>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"I agree\",\n  \"createdAt\": \"<time>\"\n}\n",
+    "a.canvas/comments/<c6>.json": "{\n  \"id\": \"<c6>\",\n  \"threadId\": \"<c2>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"@claude look\",\n  \"createdAt\": \"<time>\",\n  \"toClaude\": true\n}\n",
+    "a.canvas/review-imports.json": "{\n  \"applied\": [\n    \"the copy with original\\u0000c_000000000000001\\u0000resolved\\u0000<time>\"\n  ]\n}\n"
+   }
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "image",
+    "after": "<b1>",
+    "reason": "Shorter",
+    "markdown": "![alt](img.png)",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "title": "R&D",
+    "x": "Sales"
+   },
+   "answer": [
+    "error",
+    "No block with id <b1>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b12> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "import_review",
+   "arguments": {
+    "path": "a.md",
+    "file": "no.json"
+   },
+   "answer": [
+    "error",
+    "There is no review file at no.json."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":8,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":2,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n\\\n\\$*{#i .c}\\[^1]: ,- \\~\\[\\[}[www.a.b](http://www.a.b)<a>)*; é\n\nOpen comments:\n- <c2> on \"plan\" [waiting on you]\n  - Sam: Which plan?\n  - Sam: @claude look\n- <c3> on \"xyzzy\" (that text has changed or is gone)\n  - Sam: Gone"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /history/restore",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":31,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n<details open>\n<summary>!</summary>\n\n## \\[^note]\n\n:::embed{src=page.html}\n:::\n\n</details>\n\n<!-- bid:<b15> -->\n- <!-- a comment -->\n\n<!-- bid:<b16> -->\n- :::embed{src=page.html}\n  :::\n\n<!-- bid:<b17> -->\n\\[ref]`to me@site.example a|b`**_:smile:\\\nnext_**\\[^note]\n\n<!-- bid:<b18> -->\n:::diagram{id=\"a b\"}\n![me@site.example note a](a.svg)\n:::\n\n<!-- bid:<b19> -->\n10. :::chart{type=line x=@name y=v}\n    ```csv\n    a,b\n    1,2\n    ```\n    :::\n11. - ```js title=\"x y\"\n      e.g. 😀 @name https://site.example/a_b?c=d&e=f\n\n        #tag   x < y\n      ```\n\n      ![alt *text*](img.png \"Title\")**_!\\[alt]\\[ref]`` ! = ` ``_**<https://site.example>[~~\\\n      **foo_bar**C++~~](<a b> \"plan (y)\")<me@site.example><https://site.example>\n    * [^1]:  \n    * # `review + 2.`~~\\[ref]\\[] :name[label]{key=value}~~\\_\\_ next\\ next:smile:\\_\\_\n    - - \\[ref]:name[label]{key=value}`` ! foo_bar ` ``\n        next"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.md": "# The plan\n\n<details open>\n<summary>!</summary>\n\n[^note]\n-\n\n:::embed{src=page.html height=x}\n:::\n\n</details>\n\n\n+ <!-- a comment -->\n* :::embed{src=page.html height=x}\n  :::\n\n\n[ref]`to me@site.example a|b`***:smile:  \nnext***[^note]\n\n\n:::diagram{id=\"a b\"}\n![me@site.example note:this a](a.svg)\n:::\n\n10. :::chart{type=line x=@name y=v}\n    ```csv\n    a,b\n    1,2\n    ```\n    :::\n11. - ```js title=\"x y\"\n      e.g. 😀 @name https://site.example/a_b?c=d&e=f\n\n        #tag   x < y\n      ```\n\n      ![alt *text*](img.png \"Title\")**_!\\[alt]\\[ref]`` ! = ` ``_**<https://site.example>[~~\\\n      **foo_bar**C++~~](<a b> \"plan (y)\")<me@site.example><https://site.example>\n    * [^1]:  \n    * # `review + 2.`~~\\[ref]\\[] :name[label]{key=value}~~\\_\\_ next\\ next:smile:\\_\\_\n    - - \\[ref]:name[label]{key=value}`` ! foo_bar ` ``\n        next\n"
+   }
+  },
+  {
+   "call": "POST /claude/undo",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"remaining\":0,\"undone\":false}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":31,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n<details open>\n<summary>!</summary>\n\n## \\[^note]\n\n:::embed{src=page.html}\n:::\n\n</details>\n\n<!-- bid:<b15> -->\n- <!-- a comment -->\n\n<!-- bid:<b16> -->\n- :::embed{src=page.html}\n  :::\n\n<!-- bid:<b17> -->\n\\[ref]`to me@site.example a|b`**_:smile:\\\nnext_**\\[^note]\n\n<!-- bid:<b18> -->\n:::diagram{id=\"a b\"}\n![me@site.example note a](a.svg)\n:::\n\n<!-- bid:<b19> -->\n10. :::chart{type=line x=@name y=v}\n    ```csv\n    a,b\n    1,2\n    ```\n    :::\n11. - ```js title=\"x y\"\n      e.g. 😀 @name https://site.example/a_b?c=d&e=f\n\n        #tag   x < y\n      ```\n\n      ![alt *text*](img.png \"Title\")**_!\\[alt]\\[ref]`` ! = ` ``_**<https://site.example>[~~\\\n      **foo_bar**C++~~](<a b> \"plan (y)\")<me@site.example><https://site.example>\n    * [^1]:  \n    * # `review + 2.`~~\\[ref]\\[] :name[label]{key=value}~~\\_\\_ next\\ next:smile:\\_\\_\n    - - \\[ref]:name[label]{key=value}`` ! foo_bar ` ``\n        next"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "look",
+   "arguments": {
+    "path": "a.md",
+    "blockId": "<b1>"
+   },
+   "answer": [
+    "error",
+    "look draws diagram and chart blocks, or the whole page without a blockId; this one is a paragraph."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":8,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":2,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n\\\n\\$*{#i .c}\\[^1]: ,- \\~\\[\\[}[www.a.b](http://www.a.b)<a>)*; é\n\nOpen comments:\n- <c2> on \"plan\" [waiting on you]\n  - Sam: Which plan?\n  - Sam: @claude look\n- <c3> on \"xyzzy\" (that text has changed or is gone)\n  - Sam: Gone"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "resolve",
+   "arguments": {
+    "path": "a.md",
+    "threadId": "<c9>"
+   },
+   "answer": [
+    "error",
+    "No comment thread <c9> in a.md."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":8,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":2,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n\\\n\\$*{#i .c}\\[^1]: ,- \\~\\[\\[}[www.a.b](http://www.a.b)<a>)*; é\n\nOpen comments:\n- <c2> on \"plan\" [waiting on you]\n  - Sam: Which plan?\n  - Sam: @claude look\n- <c3> on \"xyzzy\" (that text has changed or is gone)\n  - Sam: Gone"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /copy",
+   "arguments": {
+    "body": {
+     "path": "gone.md"
+    }
+   },
+   "answer": [
+    "409 application/json",
+    "{\"error\":\"This document is not there any more.\"}"
+   ]
+  },
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "notes/b.md",
+    "id": "new-flow",
+    "module": "import { Funnel } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst stages = [\n  { id: 'visits', label: 'Visited the site', value: 48200 },\n  { id: 'installs', label: 'Installed the plugin', value: 9640 },\n  { id: 'first-doc', label: 'Opened a document', note: 'Within a day', value: 6120 },\n  { id: 'diagram', label: 'Drew a diagram', value: 2210 },\n  { id: 'weekly', label: 'Weekly users', value: 1480 },\n];\n\nexport default function Activation() {\n  return <Funnel stages={stages} title=\"Activation funnel\" />;\n}\n",
+    "alt": "What it shows",
+    "after": "<b19>"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"id\":\"new-flow\",\"blockId\":\"<b20>\",\"width\":720,\"height\":328,\"labels\":15}",
+    "Drew new-flow (720×328). Call look with its block id to check labels and spacing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":31,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n<details open>\n<summary>!</summary>\n\n## \\[^note]\n\n:::embed{src=page.html}\n:::\n\n</details>\n\n<!-- bid:<b15> -->\n- <!-- a comment -->\n\n<!-- bid:<b16> -->\n- :::embed{src=page.html}\n  :::\n\n<!-- bid:<b17> -->\n\\[ref]`to me@site.example a|b`**_:smile:\\\nnext_**\\[^note]\n\n<!-- bid:<b18> -->\n:::diagram{id=\"a b\"}\n![me@site.example note a](a.svg)\n:::\n\n<!-- bid:<b19> -->\n10. :::chart{type=line x=@name y=v}\n    ```csv\n    a,b\n    1,2\n    ```\n    :::\n11. - ```js title=\"x y\"\n      e.g. 😀 @name https://site.example/a_b?c=d&e=f\n\n        #tag   x < y\n      ```\n\n      ![alt *text*](img.png \"Title\")**_!\\[alt]\\[ref]`` ! = ` ``_**<https://site.example>[~~\\\n      **foo_bar**C++~~](<a b> \"plan (y)\")<me@site.example><https://site.example>\n    * [^1]:  \n    * # `review + 2.`~~\\[ref]\\[] :name[label]{key=value}~~\\_\\_ next\\ next:smile:\\_\\_\n    - - \\[ref]:name[label]{key=value}`` ! foo_bar ` ``\n        next\n\n<!-- bid:<b20> -->\n:::diagram{id=new-flow}\n![What it shows](b.canvas/diagrams/new-flow.svg)\n:::"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.canvas/diagrams/new-flow.jsx": "import { Funnel } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst stages = [\n  { id: 'visits', label: 'Visited the site', value: 48200 },\n  { id: 'installs', label: 'Installed the plugin', value: 9640 },\n  { id: 'first-doc', label: 'Opened a document', note: 'Within a day', value: 6120 },\n  { id: 'diagram', label: 'Drew a diagram', value: 2210 },\n  { id: 'weekly', label: 'Weekly users', value: 1480 },\n];\n\nexport default function Activation() {\n  return <Funnel stages={stages} title=\"Activation funnel\" />;\n}\n",
+    "notes/b.canvas/diagrams/new-flow.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"720\" height=\"328\" viewBox=\"0 0 720 328\" role=\"img\" aria-label=\"Activation funnel\" font-family=\"Inter, ui-sans-serif, system-ui, sans-serif\" data-diagram=\"\"><title>Activation funnel</title><g data-layout=\"funnel\" transform=\"translate(16 16)\"><polygon data-anchor=\"visits.join\" points=\"144,36 624,36 432,68 336,68\" fill=\"#e8e6e1\"></polygon><polygon data-anchor=\"installs.join\" points=\"336,100 432,100 414.48,132 353.53,132\" fill=\"#e8e6e1\"></polygon><polygon data-anchor=\"first-doc.join\" points=\"353.53,164 414.48,164 395.01,196 373,196\" fill=\"#e8e6e1\"></polygon><polygon data-anchor=\"diagram.join\" points=\"373,228 395.01,228 391.37,260 376.63,260\" fill=\"#e8e6e1\"></polygon><g data-anchor=\"visits\"><rect x=\"144\" y=\"4\" width=\"480\" height=\"32\" rx=\"2\" fill=\"#257de0\"></rect><text data-label=\"visits\" x=\"0\" y=\"24.35\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Visited the site</text><text data-label=\"visits.value\" x=\"688\" y=\"24.35\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1f1e1c\">48,200</text><text data-label=\"visits.conversion\" x=\"688\" y=\"55.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" fill=\"#5f5d58\">↓ 20%</text></g><g data-anchor=\"installs\"><rect x=\"336\" y=\"68\" width=\"96\" height=\"32\" rx=\"2\" fill=\"#257de0\"></rect><text data-label=\"installs\" x=\"0\" y=\"88.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Installed the plugin</text><text data-label=\"installs.value\" x=\"688\" y=\"88.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1f1e1c\">9,640</text><text data-label=\"installs.conversion\" x=\"688\" y=\"119.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" fill=\"#5f5d58\">↓ 63%</text></g><g data-anchor=\"first-doc\"><rect x=\"353.53\" y=\"132\" width=\"60.95\" height=\"32\" rx=\"2\" fill=\"#257de0\"></rect><text data-label=\"first-doc\" x=\"0\" y=\"143.6\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Opened a document</text><text data-label=\"first-doc.note\" x=\"0\" y=\"161.52\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" fill=\"#5f5d58\">Within a day</text><text data-label=\"first-doc.value\" x=\"688\" y=\"152.35\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1f1e1c\">6,120</text><text data-label=\"first-doc.conversion\" x=\"688\" y=\"183.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" fill=\"#5f5d58\">↓ 36%</text></g><g data-anchor=\"diagram\"><rect x=\"373\" y=\"196\" width=\"22.01\" height=\"32\" rx=\"2\" fill=\"#257de0\"></rect><text data-label=\"diagram\" x=\"0\" y=\"216.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Drew a diagram</text><text data-label=\"diagram.value\" x=\"688\" y=\"216.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1f1e1c\">2,210</text><text data-label=\"diagram.conversion\" x=\"688\" y=\"247.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" fill=\"#5f5d58\">↓ 67%</text></g><g data-anchor=\"weekly\"><rect x=\"376.63\" y=\"260\" width=\"14.74\" height=\"32\" rx=\"2\" fill=\"#257de0\"></rect><text data-label=\"weekly\" x=\"0\" y=\"280.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Weekly users</text><text data-label=\"weekly.value\" x=\"688\" y=\"280.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1f1e1c\">1,480</text></g></g></svg>\n",
+    "notes/b.md": "# The plan\n\n<details open>\n<summary>!</summary>\n\n[^note]\n-\n\n:::embed{src=page.html height=x}\n:::\n\n</details>\n\n\n+ <!-- a comment -->\n* :::embed{src=page.html height=x}\n  :::\n\n\n[ref]`to me@site.example a|b`***:smile:  \nnext***[^note]\n\n\n:::diagram{id=\"a b\"}\n![me@site.example note:this a](a.svg)\n:::\n\n10. :::chart{type=line x=@name y=v}\n    ```csv\n    a,b\n    1,2\n    ```\n    :::\n11. - ```js title=\"x y\"\n      e.g. 😀 @name https://site.example/a_b?c=d&e=f\n\n        #tag   x < y\n      ```\n\n      ![alt *text*](img.png \"Title\")**_!\\[alt]\\[ref]`` ! = ` ``_**<https://site.example>[~~\\\n      **foo_bar**C++~~](<a b> \"plan (y)\")<me@site.example><https://site.example>\n    * [^1]:  \n    * # `review + 2.`~~\\[ref]\\[] :name[label]{key=value}~~\\_\\_ next\\ next:smile:\\_\\_\n    - - \\[ref]:name[label]{key=value}`` ! foo_bar ` ``\n        next\n\n:::diagram{id=new-flow}\n![What it shows](b.canvas/diagrams/new-flow.svg)\n:::\n"
+   }
+  },
+  {
+   "call": "POST /mermaid/convert",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "bid": "<b18>"
+    }
+   },
+   "answer": [
+    "409 application/json",
+    "{\"error\":\"That block is gone or is no longer a Mermaid chart.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b12> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /review",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "state": "approved"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"decisions\":[],\"state\":\"approved\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":8,\"reviewState\":\"approved\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":2,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n\\\n\\$*{#i .c}\\[^1]: ,- \\~\\[\\[}[www.a.b](http://www.a.b)<a>)*; é\n\nOpen comments:\n- <c2> on \"plan\" [waiting on you]\n  - Sam: Which plan?\n  - Sam: @claude look\n- <c3> on \"xyzzy\" (that text has changed or is gone)\n  - Sam: Gone"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "approved"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"approved\",\"decisions\":0}",
+    "a.md is now approved."
+   ],
+   "files": {
+    "a.canvas/review.json": "{\n  \"state\": \"approved\",\n  \"reviewers\": [],\n  \"decisions\": []\n}\n"
+   }
+  },
+  {
+   "call": "GET /workspace",
+   "arguments": {},
+   "answer": [
+    "200 application/json",
+    "{\"docs\":[{\"openSuggestions\":0,\"openThreads\":2,\"path\":\"a.md\",\"reviewState\":\"approved\",\"title\":\"The plan\",\"updatedAt\":\"<time>\"},{\"openSuggestions\":0,\"openThreads\":0,\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"title\":\"c\",\"updatedAt\":\"<time>\"},{\"openSuggestions\":0,\"openThreads\":0,\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"title\":\"The plan\",\"updatedAt\":\"<time>\"},{\"openSuggestions\":0,\"openThreads\":0,\"path\":\"old.md\",\"reviewState\":\"draft\",\"title\":\"Caf�\",\"updatedAt\":\"<time>\"}],\"frame\":\"the frames\",\"person\":null,\"root\":\"the folder\"}"
+   ]
+  },
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "notes/b.md",
+    "id": "flow",
+    "module": "import { Quadrant } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst xAxis = { id: 'effort', label: 'Effort' };\nconst yAxis = { id: 'impact', label: 'Impact' };\n\nconst quadrants = [\n  { id: 'big-bets', label: 'Big bets', note: 'Plan with care' },\n  { id: 'quick-wins', label: 'Quick wins', note: 'Do these first' },\n  { id: 'money-pits', label: 'Money pits' },\n  { id: 'fill-ins', label: 'Fill-ins' },\n];\n\nconst items = [\n  { id: 'search', label: 'Search across documents', x: 0.72, y: 0.82 },\n  { id: 'export', label: 'Export to PDF', x: 0.3, y: 0.7 },\n  { id: 'themes', label: 'Dark theme', x: 0.2, y: 0.3 },\n  { id: 'mermaid', label: 'Mermaid import', x: 0.58, y: 0.62 },\n  { id: 'comments', label: 'Threaded comments', x: 0.62, y: 0.66 },\n  { id: 'offline', label: 'Offline mode', x: 0.85, y: 0.25 },\n];\n\nexport default function Priorities() {\n  return (\n    <Quadrant\n      xAxis={xAxis}\n      yAxis={yAxis}\n      quadrants={quadrants}\n      items={items}\n      title=\"Impact against effort\"\n    />\n  );\n}\n",
+    "after": "<b15>"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"id\":\"flow\",\"blockId\":\"<b21>\",\"width\":720,\"height\":494,\"labels\":14}",
+    "Drew flow (720×494). Call look with its block id to check labels and spacing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":31,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n<details open>\n<summary>!</summary>\n\n## \\[^note]\n\n:::embed{src=page.html}\n:::\n\n</details>\n\n<!-- bid:<b15> -->\n- <!-- a comment -->\n\n<!-- bid:<b21> -->\n:::diagram{id=flow}\n![Impact against effort](b.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b16> -->\n- :::embed{src=page.html}\n  :::\n\n<!-- bid:<b17> -->\n\\[ref]`to me@site.example a|b`**_:smile:\\\nnext_**\\[^note]\n\n<!-- bid:<b18> -->\n:::diagram{id=\"a b\"}\n![me@site.example note a](a.svg)\n:::\n\n<!-- bid:<b19> -->\n10. :::chart{type=line x=@name y=v}\n    ```csv\n    a,b\n    1,2\n    ```\n    :::\n11. - ```js title=\"x y\"\n      e.g. 😀 @name https://site.example/a_b?c=d&e=f\n\n        #tag   x < y\n      ```\n\n      ![alt *text*](img.png \"Title\")**_!\\[alt]\\[ref]`` ! = ` ``_**<https://site.example>[~~\\\n      **foo_bar**C++~~](<a b> \"plan (y)\")<me@site.example><https://site.example>\n    * [^1]:  \n    * # `review + 2.`~~\\[ref]\\[] :name[label]{key=value}~~\\_\\_ next\\ next:smile:\\_\\_\n    - - \\[ref]:name[label]{key=value}`` ! foo_bar ` ``\n        next\n\n<!-- bid:<b20> -->\n:::diagram{id=new-flow}\n![What it shows](b.canvas/diagrams/new-flow.svg)\n:::"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.canvas/diagrams/flow.jsx": "import { Quadrant } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst xAxis = { id: 'effort', label: 'Effort' };\nconst yAxis = { id: 'impact', label: 'Impact' };\n\nconst quadrants = [\n  { id: 'big-bets', label: 'Big bets', note: 'Plan with care' },\n  { id: 'quick-wins', label: 'Quick wins', note: 'Do these first' },\n  { id: 'money-pits', label: 'Money pits' },\n  { id: 'fill-ins', label: 'Fill-ins' },\n];\n\nconst items = [\n  { id: 'search', label: 'Search across documents', x: 0.72, y: 0.82 },\n  { id: 'export', label: 'Export to PDF', x: 0.3, y: 0.7 },\n  { id: 'themes', label: 'Dark theme', x: 0.2, y: 0.3 },\n  { id: 'mermaid', label: 'Mermaid import', x: 0.58, y: 0.62 },\n  { id: 'comments', label: 'Threaded comments', x: 0.62, y: 0.66 },\n  { id: 'offline', label: 'Offline mode', x: 0.85, y: 0.25 },\n];\n\nexport default function Priorities() {\n  return (\n    <Quadrant\n      xAxis={xAxis}\n      yAxis={yAxis}\n      quadrants={quadrants}\n      items={items}\n      title=\"Impact against effort\"\n    />\n  );\n}\n",
+    "notes/b.canvas/diagrams/flow.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"720\" height=\"494\" viewBox=\"0 0 720 494\" role=\"img\" aria-label=\"Impact against effort\" font-family=\"Inter, ui-sans-serif, system-ui, sans-serif\" data-diagram=\"\"><title>Impact against effort</title><g data-layout=\"quadrant\" transform=\"translate(16 16)\"><rect data-anchor=\"big-bets\" x=\"16.5\" y=\"23.5\" width=\"331\" height=\"197\" rx=\"8\" fill=\"#f6f5f2\" stroke=\"#e8e6e1\" stroke-width=\"1\"></rect><rect data-anchor=\"quick-wins\" x=\"356.5\" y=\"23.5\" width=\"331\" height=\"197\" rx=\"8\" fill=\"#f6f5f2\" stroke=\"#e8e6e1\" stroke-width=\"1\"></rect><rect data-anchor=\"money-pits\" x=\"16.5\" y=\"229.5\" width=\"331\" height=\"197\" rx=\"8\" fill=\"#f6f5f2\" stroke=\"#e8e6e1\" stroke-width=\"1\"></rect><rect data-anchor=\"fill-ins\" x=\"356.5\" y=\"229.5\" width=\"331\" height=\"197\" rx=\"8\" fill=\"#f6f5f2\" stroke=\"#e8e6e1\" stroke-width=\"1\"></rect><g data-anchor=\"effort\"><g><path d=\"M16 439 L682 439\" fill=\"none\" stroke=\"#8b8983\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"688,439 681.61,441.85 681.61,436.15\" fill=\"#8b8983\"></polygon></g></g><g data-anchor=\"impact\"><g><path d=\"M4 427 L4 29\" fill=\"none\" stroke=\"#8b8983\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"4,23 6.85,29.39 1.15,29.39\" fill=\"#8b8983\"></polygon></g></g><circle data-anchor=\"search\" cx=\"495\" cy=\"103\" r=\"5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"></circle><circle data-anchor=\"export\" cx=\"222\" cy=\"149\" r=\"5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"></circle><circle data-anchor=\"themes\" cx=\"158\" cy=\"301\" r=\"5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"></circle><circle data-anchor=\"mermaid\" cx=\"404\" cy=\"179\" r=\"5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"></circle><circle data-anchor=\"comments\" cx=\"430\" cy=\"164\" r=\"5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"></circle><circle data-anchor=\"offline\" cx=\"579\" cy=\"320\" r=\"5\" fill=\"#257de0\" stroke=\"#ffffff\" stroke-width=\"2\"></circle><text data-label=\"impact\" x=\"0\" y=\"10.94\" font-size=\"11\" font-weight=\"600\" text-anchor=\"start\" fill=\"#5f5d58\">Impact</text><text data-label=\"big-bets\" x=\"28\" y=\"47.86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Big bets</text><text data-label=\"big-bets.note\" x=\"28\" y=\"65.77\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" fill=\"#5f5d58\">Plan with care</text><text data-label=\"quick-wins\" x=\"676\" y=\"47.86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1f1e1c\">Quick wins</text><text data-label=\"quick-wins.note\" x=\"676\" y=\"65.77\" font-size=\"12\" font-weight=\"400\" text-anchor=\"end\" fill=\"#5f5d58\">Do these first</text><text data-label=\"money-pits\" x=\"28\" y=\"410.86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Money pits</text><text data-label=\"fill-ins\" x=\"676\" y=\"410.86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1f1e1c\">Fill-ins</text><text data-label=\"effort\" x=\"688\" y=\"457.94\" font-size=\"11\" font-weight=\"600\" text-anchor=\"end\" fill=\"#5f5d58\">Effort</text><text data-label=\"search\" x=\"505\" y=\"99.27\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" fill=\"#1f1e1c\"><tspan x=\"505\" dy=\"0\">Search across</tspan><tspan x=\"505\" dy=\"15.5\">documents</tspan></text><text data-label=\"export\" x=\"232\" y=\"153.02\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" fill=\"#1f1e1c\">Export to PDF</text><text data-label=\"themes\" x=\"168\" y=\"305.02\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" fill=\"#1f1e1c\">Dark theme</text><text data-label=\"mermaid\" x=\"404\" y=\"198.77\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#1f1e1c\">Mermaid import</text><text data-label=\"comments\" x=\"440\" y=\"168.02\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" fill=\"#1f1e1c\">Threaded comments</text><text data-label=\"offline\" x=\"589\" y=\"324.02\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" fill=\"#1f1e1c\">Offline mode</text></g></svg>\n",
+    "notes/b.md": "# The plan\n\n<details open>\n<summary>!</summary>\n\n[^note]\n-\n\n:::embed{src=page.html height=x}\n:::\n\n</details>\n\n\n+ <!-- a comment -->\n\n:::diagram{id=flow}\n![Impact against effort](b.canvas/diagrams/flow.svg)\n:::\n\n* :::embed{src=page.html height=x}\n  :::\n\n\n[ref]`to me@site.example a|b`***:smile:  \nnext***[^note]\n\n\n:::diagram{id=\"a b\"}\n![me@site.example note:this a](a.svg)\n:::\n\n10. :::chart{type=line x=@name y=v}\n    ```csv\n    a,b\n    1,2\n    ```\n    :::\n11. - ```js title=\"x y\"\n      e.g. 😀 @name https://site.example/a_b?c=d&e=f\n\n        #tag   x < y\n      ```\n\n      ![alt *text*](img.png \"Title\")**_!\\[alt]\\[ref]`` ! = ` ``_**<https://site.example>[~~\\\n      **foo_bar**C++~~](<a b> \"plan (y)\")<me@site.example><https://site.example>\n    * [^1]:  \n    * # `review + 2.`~~\\[ref]\\[] :name[label]{key=value}~~\\_\\_ next\\ next:smile:\\_\\_\n    - - \\[ref]:name[label]{key=value}`` ! foo_bar ` ``\n        next\n\n:::diagram{id=new-flow}\n![What it shows](b.canvas/diagrams/new-flow.svg)\n:::\n"
+   }
+  },
+  {
+   "call": "GET /search",
+   "arguments": {
+    "query": {
+     "q": "10:30"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"results\":[]}"
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"suggest\",\"blockIds\":[\"<b22>\"],\"suggestionId\":\"<s23>\"}",
+    "Suggested a new markdown (<s23>)."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b24>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b25>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.canvas/suggestions/<s23>.json": "{\n  \"id\": \"<s23>\",\n  \"author\": {\n    \"kind\": \"claude\",\n    \"name\": \"AI\"\n  },\n  \"reason\": \"Added a markdown\",\n  \"createdAt\": \"<time>\",\n  \"parts\": [\n    {\n      \"anchor\": {\n        \"quote\": \"\",\n        \"prefix\": \"{#i .c}[^1]: ,- ~[[}www.a.b￼); é\",\n        \"suffix\": \"\"\n      },\n      \"insert\": \"The end\",\n      \"blocks\": true\n    }\n  ]\n}\n",
+  "c.markdown": "The end\n",
+  "notes/b.md": "# The plan\n\n<details open>\n<summary>!</summary>\n\n[^note]\n-\n\n:::embed{src=page.html height=x}\n:::\n\n</details>\n\n\n+ <!-- a comment -->\n\n:::diagram{id=flow}\n![Impact against effort](b.canvas/diagrams/flow.svg)\n:::\n\n* :::embed{src=page.html height=x}\n  :::\n\n\n[ref]`to me@site.example a|b`***:smile:  \nnext***[^note]\n\n\n:::diagram{id=\"a b\"}\n![me@site.example note:this a](a.svg)\n:::\n\n10. :::chart{type=line x=@name y=v}\n    ```csv\n    a,b\n    1,2\n    ```\n    :::\n11. - ```js title=\"x y\"\n      e.g. 😀 @name https://site.example/a_b?c=d&e=f\n\n        #tag   x < y\n      ```\n\n      ![alt *text*](img.png \"Title\")**_!\\[alt]\\[ref]`` ! = ` ``_**<https://site.example>[~~\\\n      **foo_bar**C++~~](<a b> \"plan (y)\")<me@site.example><https://site.example>\n    * [^1]:  \n    * # `review + 2.`~~\\[ref]\\[] :name[label]{key=value}~~\\_\\_ next\\ next:smile:\\_\\_\n    - - \\[ref]:name[label]{key=value}`` ! foo_bar ` ``\n        next\n\n:::diagram{id=new-flow}\n![What it shows](b.canvas/diagrams/new-flow.svg)\n:::\n\nThe end\n"
+ }
+}

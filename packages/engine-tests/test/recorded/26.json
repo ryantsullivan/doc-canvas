@@ -1,0 +1,556 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\ngraph TD\n  A[\n```\n\n- <div>\n  2.\n  </div>\n\n\n  <details><summary>me@site.example</summary>\n  note:this (y) me@site.example me@site.example to\n  </details>\n\n- > :::embed{src=page.html height=200}\n  :::\n\n  [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">~<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">~**<!-- comment --> &#x41;&#0;**](<a b> \"😀 mailto:me@site.example\")\n\n\n:::other[<br/>x < y naïve नमस्ते beta 1)__$ x $ <br> R&D “quoted” R&D $x^2$__]\n<img src=\"\" src=\"c.png\"  width=\"80\"/>\n\n\n<https://site.example> $$x$$\n\n\n````\nAT&T - ~ - e.g. [x]\n\n  (y) www.site.example\n````\n:::\n\n\n<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> [^note] [&nbsp; [^note] \nnext **😀**R&D http://site.example/(x)][ref]\n\n\n> [!tip]\n> $$\n> a\n> b\n> $$\n\n\n> [!OTHER]\n> <details><summary>a \\*</summary>\n> mailto:me@site.example — mailto:me@site.example http://site.example/(x) &copy; [x] $5\n> </details>\n\n",
+  "notes/b.md": "",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n**::`    +:\n"
+ },
+ "steps": [
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "c.markdown",
+    "id": "flow",
+    "module": "import { Flow } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst nodes = [\n  { id: 'request', label: 'Request arrives', shape: 'pill' },\n  { id: 'auth', label: 'Check the session', note: 'Cookie or token' },\n  { id: 'valid', label: 'Valid?', shape: 'diamond' },\n  { id: 'render', label: 'Render the page', tone: 'accent' },\n  { id: 'login', label: 'Send to sign in' },\n  { id: 'cache', label: 'Page cache', shape: 'cylinder' },\n  { id: 'done', label: 'Response sent', shape: 'pill', tone: 'strong' },\n];\n\nconst edges = [\n  { from: 'request', to: 'auth' },\n  { from: 'auth', to: 'valid' },\n  { from: 'valid', to: 'render', id: 'yes', label: 'yes' },\n  { from: 'valid', to: 'login', id: 'no', label: 'no' },\n  { from: 'render', to: 'cache', dashed: true },\n  { from: 'render', to: 'done' },\n  { from: 'login', to: 'done' },\n];\n\nexport default function RequestFlow() {\n  return <Flow nodes={nodes} edges={edges} direction=\"right\" title=\"How a request is served\" />;\n}\n",
+    "alt": "What it shows",
+    "reason": "Shorter"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"suggest\",\"id\":\"flow\",\"blockId\":\"<b0>\",\"width\":720,\"height\":185,\"labels\":10,\"suggestionId\":\"<s1>\"}",
+    "Suggested a drawing of flow (<s1>). Call look with its block id to check labels and spacing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":7,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b2> -->\n# The plan\n\n<!-- bid:<b3> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b0> -->\n\n\n<!-- bid:<b4> -->\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n<!-- bid:<b5> -->\n\\*\\*::\\`    +:\n\nOpen suggestions (the text above is the file without them):\n- <s1> by Claude in <b3>: delete \"[diagram]\", insert \"[diagram]\" (Shorter)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ],
+   "files": {
+    "c.markdown.canvas/diagrams/flow.c3f0a202.jsx": "import { Flow } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst nodes = [\n  { id: 'request', label: 'Request arrives', shape: 'pill' },\n  { id: 'auth', label: 'Check the session', note: 'Cookie or token' },\n  { id: 'valid', label: 'Valid?', shape: 'diamond' },\n  { id: 'render', label: 'Render the page', tone: 'accent' },\n  { id: 'login', label: 'Send to sign in' },\n  { id: 'cache', label: 'Page cache', shape: 'cylinder' },\n  { id: 'done', label: 'Response sent', shape: 'pill', tone: 'strong' },\n];\n\nconst edges = [\n  { from: 'request', to: 'auth' },\n  { from: 'auth', to: 'valid' },\n  { from: 'valid', to: 'render', id: 'yes', label: 'yes' },\n  { from: 'valid', to: 'login', id: 'no', label: 'no' },\n  { from: 'render', to: 'cache', dashed: true },\n  { from: 'render', to: 'done' },\n  { from: 'login', to: 'done' },\n];\n\nexport default function RequestFlow() {\n  return <Flow nodes={nodes} edges={edges} direction=\"right\" title=\"How a request is served\" />;\n}\n",
+    "c.markdown.canvas/diagrams/flow.c3f0a202.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"720\" height=\"185\" viewBox=\"0 0 720 185\" role=\"img\" aria-label=\"How a request is served\" font-family=\"Inter, ui-sans-serif, system-ui, sans-serif\" data-diagram=\"\"><title>How a request is served</title><g data-layout=\"flow\" transform=\"translate(28 16)\"><g data-anchor=\"request-auth\"><path d=\"M96 75 L122 75\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"128,75 121.61,77.85 121.61,72.15\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"auth-valid\"><path d=\"M224 75 L250 75\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"256,75 249.61,77.85 249.61,72.15\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"yes\"><path d=\"M360 75 L364 75 Q368 75 368 79 L368 107 Q368 113 374 113 L421 113\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"427,113 420.61,115.85 420.61,110.15\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"no\"><path d=\"M360 75 L364 75 Q368 75 368 71 L368 36 Q368 30 374 30 L417 30\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"423,30 416.61,32.85 416.61,27.15\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"render-cache\"><path d=\"M523 113 L535 113 Q539 113 539 117 L539 117 Q539 121 543 121 L555 121\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"></path><polygon points=\"561,121 554.61,123.85 554.61,118.15\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"render-done\"><path d=\"M523 113 L541 113 Q547 113 547 107 L547 41 Q547 38 550 38 L553 38\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"559,38 552.61,40.85 552.61,35.15\" fill=\"#7d7a73\"></polygon></g><g data-anchor=\"login-done\"><path d=\"M527 30 L539 30 Q543 30 543 34 L543 34 Q543 38 547 38 L553 38\" fill=\"none\" stroke=\"#7d7a73\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><polygon points=\"559,38 552.61,40.85 552.61,35.15\" fill=\"#7d7a73\"></polygon></g><g><rect x=\"378.3\" y=\"104.75\" width=\"26.4\" height=\"16.5\" rx=\"4\" fill=\"#ffffff\"></rect><text aria-hidden=\"true\" data-label=\"yes\" x=\"391.5\" y=\"116.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\">yes</text><text data-label=\"yes\" x=\"391.5\" y=\"116.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\">yes</text></g><g><rect x=\"380.95\" y=\"21.75\" width=\"21.09\" height=\"16.5\" rx=\"4\" fill=\"#ffffff\"></rect><text aria-hidden=\"true\" data-label=\"no\" x=\"391.5\" y=\"33.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\">no</text><text data-label=\"no\" x=\"391.5\" y=\"33.69\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\">no</text></g><g data-anchor=\"request\"><rect x=\"0.5\" y=\"49.5\" width=\"95\" height=\"51\" rx=\"25.5\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"request\" x=\"48\" y=\"70.86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\"><tspan x=\"48\" dy=\"0\">Request</tspan><tspan x=\"48\" dy=\"17\">arrives</tspan></text></g><g data-anchor=\"auth\"><rect x=\"128.5\" y=\"29.5\" width=\"95\" height=\"91\" rx=\"8\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"auth\" x=\"176\" y=\"54.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\"><tspan x=\"176\" dy=\"0\">Check the</tspan><tspan x=\"176\" dy=\"17\">session</tspan></text><text data-label=\"auth.note\" x=\"176\" y=\"89.27\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#5f5d58\"><tspan x=\"176\" dy=\"0\">Cookie or</tspan><tspan x=\"176\" dy=\"15.5\">token</tspan></text></g><g data-anchor=\"valid\"><polygon points=\"308,47.5 359.5,75 308,102.5 256.5,75\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></polygon><text data-label=\"valid\" x=\"308\" y=\"79.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">Valid?</text></g><g data-anchor=\"render\"><rect x=\"427.5\" y=\"83.5\" width=\"95\" height=\"59\" rx=\"8\" fill=\"#c2dbf6\" stroke=\"#c2dbf6\" stroke-width=\"1\"></rect><text data-label=\"render\" x=\"475\" y=\"108.86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\"><tspan x=\"475\" dy=\"0\">Render the</tspan><tspan x=\"475\" dy=\"17\">page</tspan></text></g><g data-anchor=\"login\"><rect x=\"423.5\" y=\"0.5\" width=\"103\" height=\"59\" rx=\"8\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></rect><text data-label=\"login\" x=\"475\" y=\"25.85\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\"><tspan x=\"475\" dy=\"0\">Send to sign</tspan><tspan x=\"475\" dy=\"17\">in</tspan></text></g><g data-anchor=\"cache\"><path d=\"M561.5 99.5 A49.5 10 0 0 1 660.5 99.5 V142.5 A49.5 10 0 0 1 561.5 142.5 Z\" fill=\"#e5e4e1\" stroke=\"#e5e4e1\" stroke-width=\"1\"></path><path d=\"M561.5 99.5 A49.5 10 0 0 0 660.5 99.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1\"></path><text data-label=\"cache\" x=\"611\" y=\"125.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1f1e1c\">Page cache</text></g><g data-anchor=\"done\"><rect x=\"559.5\" y=\"12.5\" width=\"103\" height=\"51\" rx=\"25.5\" fill=\"#1f1e1c\" stroke=\"#1f1e1c\" stroke-width=\"1\"></rect><text data-label=\"done\" x=\"611\" y=\"33.85\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#ffffff\"><tspan x=\"611\" dy=\"0\">Response</tspan><tspan x=\"611\" dy=\"17\">sent</tspan></text></g></g></svg>\n",
+    "c.markdown.canvas/suggestions/<s1>.json": "{\n  \"id\": \"<s1>\",\n  \"author\": {\n    \"kind\": \"claude\",\n    \"name\": \"AI\"\n  },\n  \"reason\": \"Shorter\",\n  \"createdAt\": \"<time>\",\n  \"parts\": [\n    {\n      \"anchor\": {\n        \"quote\": \"\",\n        \"prefix\": \"The plan\\n￼\",\n        \"suffix\": \"\\nsequenceDiagram\\n  A->>B: Hi\\n**:\"\n      },\n      \"insert\": \":::diagram{id=flow}\\n![What it shows](c.markdown.canvas/diagrams/flow.c3f0a202.svg)\\n:::\",\n      \"blocks\": true\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼\",\n        \"prefix\": \"The plan\\n\",\n        \"suffix\": \"\\nsequenceDiagram\\n  A->>B: Hi\\n**:\"\n      },\n      \"insert\": \"\"\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "call": "comment",
+   "arguments": {
+    "path": "a.md",
+    "body": " ",
+    "find": "sequenceDiagram"
+   },
+   "answer": [
+    "error",
+    "A comment needs a body."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":29,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b16> -->\n# The plan\n\n<!-- bid:<b17> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b18> -->\n```mermaid\ngraph TD\n  A[\n```\n\n<!-- bid:<b19> -->\n- <div>\n  2.\n  </div>\n\n  <details>\n  <summary>me@site.example</summary>\n\n  note:this (y) <me@site.example> <me@site.example> to\n\n  </details>\n\n- > :::embed{src=page.html height=200}\n  > :::\n\n  ::\\:\n\n  [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">~~<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">~~**<!-- comment --> A�**](<a b> \"😀 mailto:me@site.example\")\n\n<!-- bid:<b20> -->\n:::other[<br/>x < y naïve नमस्ते beta 1)__$ x $ <br> R&D “quoted” R&D $x^2$__]\n<img src=\"\" src=\"c.png\"  width=\"80\"/>\n\n\n<https://site.example> $$x$$\n\n\n````\nAT&T - ~ - e.g. [x]\n\n  (y) www.site.example\n````\n:::\n\n<!-- bid:<b21> -->\n<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> \\[^note] \\[  \\[^note]\nnext **😀**R\\&D <http://site.example/(x)][ref>]\n\n<!-- bid:<b22> -->\n> [!TIP]\n> $$\n> a\n> b\n> $$\n\n<!-- bid:<b23> -->\n> \\[!OTHER]\n>\n> <details>\n> <summary>a \\*</summary>\n>\n> mailto:me\\@site.example — mailto:me\\@site.example <http://site.example/(x)> © \\[x] \\$5\n>\n> </details>\n\nOpen comments:\n- <c6> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c6>.json": "{\n  \"id\": \"<c6>\",\n  \"threadId\": \"<c6>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n￼\\ngraph TD\\n  A[\\n\\n￼\\nme@site.exam\"\n  },\n  \"status\": \"open\"\n}\n"
+   }
+  },
+  {
+   "call": "check",
+   "arguments": {
+    "path": "c.markdown"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"ok\":false,\"blocking\":1,\"warnings\":1,\"notes\":0,\"findings\":[{\"rule\":\"broken-link\",\"blockId\":\"<b3>\",\"target\":\"a.canvas/diagrams/flow.svg\"},{\"rule\":\"open-suggestion\",\"blockId\":\"<b3>\",\"ref\":\"<s1>\"}]}",
+    "Checks for c.markdown: 1 problem and 1 warning.\n\n- Blocker in <b3>: The image points at a.canvas/diagrams/flow.svg, which does not exist. (\"A flow\")\n- Warning in <b3>: An open suggestion is still waiting to be accepted or rejected.\n\nAsk the person before exporting past these: they are theirs to decide."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":7,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b2> -->\n# The plan\n\n<!-- bid:<b3> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b0> -->\n\n\n<!-- bid:<b4> -->\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n<!-- bid:<b5> -->\n\\*\\*::\\`    +:\n\nOpen suggestions (the text above is the file without them):\n- <s1> by Claude in <b3>: delete \"[diagram]\", insert \"[diagram]\" (Shorter)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /history/restore",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b24> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "code",
+    "after": "<b18>",
+    "reason": "Shorter",
+    "markdown": "```js\nlet a = 1;\n```",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "src": "http://site.example",
+    "canvas": "deck",
+    "title": "me@site.example",
+    "x": "Nothing",
+    "y": [
+     "Cost"
+    ]
+   },
+   "answer": [
+    "error",
+    "No block with id <b18>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b24> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "callout",
+    "reason": " Clearer ",
+    "markdown": "| a | b |\n|---|---|\n| ~ | 68 |\n| a | 31 |",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "src": "http://site.example",
+    "height": 1089,
+    "title": "&copy;",
+    "y": "Sales",
+    "chartType": "pie"
+   },
+   "answer": [
+    "error",
+    "That markdown does not read as a callout; it gives table. A callout is > [!NOTE] (or TIP, IMPORTANT, WARNING, CAUTION) with > lines under it. Use kind \"markdown\" for other blocks."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b24> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "notes/b.md",
+    "find": "x $ <br>",
+    "replace": "***:name{.class #id}$$x$$*** <!-- comment --> __[review —](<a b> \"of\")__",
+    "reason": ""
+   },
+   "answer": [
+    "error",
+    "\"x $ <br>\" is not in the doc. Read the doc again and quote its text exactly."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b24> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "code",
+    "after": "<b5>",
+    "markdown": "```js\nlet a = 1;\n```",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "html": "<p>Hello</p>",
+    "canvas": "motion",
+    "x": "Sales",
+    "y": [
+     "Sales",
+     "x"
+    ]
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b25>\"]}",
+    "Added a code."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":11,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b2> -->\n# The plan\n\n<!-- bid:<b3> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b0> -->\n\n\n<!-- bid:<b4> -->\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n<!-- bid:<b5> -->\n\\*\\*::\\`    +:\n\n<!-- bid:<b25> -->\n```js\nlet a = 1;\n```\n\nOpen suggestions (the text above is the file without them):\n- <s1> by Claude in <b3>: delete \"[diagram]\", insert \"[diagram]\" (Shorter)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ],
+   "files": {
+    "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n**::`    +:\n\n```js\nlet a = 1;\n```\n"
+   }
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "chart",
+    "reason": " Clearer ",
+    "view": "Costs!A1:B2",
+    "title": "\\*"
+   },
+   "answer": [
+    "error",
+    "A chart needs rows (CSV text) or src (a CSV file in the repo)."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":29,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b16> -->\n# The plan\n\n<!-- bid:<b17> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b18> -->\n```mermaid\ngraph TD\n  A[\n```\n\n<!-- bid:<b19> -->\n- <div>\n  2.\n  </div>\n\n  <details>\n  <summary>me@site.example</summary>\n\n  note:this (y) <me@site.example> <me@site.example> to\n\n  </details>\n\n- > :::embed{src=page.html height=200}\n  > :::\n\n  ::\\:\n\n  [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">~~<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">~~**<!-- comment --> A�**](<a b> \"😀 mailto:me@site.example\")\n\n<!-- bid:<b20> -->\n:::other[<br/>x < y naïve नमस्ते beta 1)__$ x $ <br> R&D “quoted” R&D $x^2$__]\n<img src=\"\" src=\"c.png\"  width=\"80\"/>\n\n\n<https://site.example> $$x$$\n\n\n````\nAT&T - ~ - e.g. [x]\n\n  (y) www.site.example\n````\n:::\n\n<!-- bid:<b21> -->\n<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> \\[^note] \\[  \\[^note]\nnext **😀**R\\&D <http://site.example/(x)][ref>]\n\n<!-- bid:<b22> -->\n> [!TIP]\n> $$\n> a\n> b\n> $$\n\n<!-- bid:<b23> -->\n> \\[!OTHER]\n>\n> <details>\n> <summary>a \\*</summary>\n>\n> mailto:me\\@site.example — mailto:me\\@site.example <http://site.example/(x)> © \\[x] \\$5\n>\n> </details>\n\nOpen comments:\n- <c6> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /review",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "state": "open",
+     "decision": 4,
+     "by": " claude"
+    }
+   },
+   "answer": [
+    "400 application/json",
+    "{\"error\":\"state must be draft, in-review or approved.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":29,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b16> -->\n# The plan\n\n<!-- bid:<b17> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b18> -->\n```mermaid\ngraph TD\n  A[\n```\n\n<!-- bid:<b19> -->\n- <div>\n  2.\n  </div>\n\n  <details>\n  <summary>me@site.example</summary>\n\n  note:this (y) <me@site.example> <me@site.example> to\n\n  </details>\n\n- > :::embed{src=page.html height=200}\n  > :::\n\n  ::\\:\n\n  [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">~~<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">~~**<!-- comment --> A�**](<a b> \"😀 mailto:me@site.example\")\n\n<!-- bid:<b20> -->\n:::other[<br/>x < y naïve नमस्ते beta 1)__$ x $ <br> R&D “quoted” R&D $x^2$__]\n<img src=\"\" src=\"c.png\"  width=\"80\"/>\n\n\n<https://site.example> $$x$$\n\n\n````\nAT&T - ~ - e.g. [x]\n\n  (y) www.site.example\n````\n:::\n\n<!-- bid:<b21> -->\n<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> \\[^note] \\[  \\[^note]\nnext **😀**R\\&D <http://site.example/(x)][ref>]\n\n<!-- bid:<b22> -->\n> [!TIP]\n> $$\n> a\n> b\n> $$\n\n<!-- bid:<b23> -->\n> \\[!OTHER]\n>\n> <details>\n> <summary>a \\*</summary>\n>\n> mailto:me\\@site.example — mailto:me\\@site.example <http://site.example/(x)> © \\[x] \\$5\n>\n> </details>\n\nOpen comments:\n- <c6> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /review",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md",
+     "decision": "Go ahead",
+     "by": " claude"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"decisions\":[{\"by\":\"Someone\",\"date\":\"<time>\",\"decision\":\"Go ahead\"}],\"state\":\"draft\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b24> -->\n"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":1}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.canvas/review.json": "{\n  \"state\": \"draft\",\n  \"reviewers\": [],\n  \"decisions\": [\n    {\n      \"date\": \"<time>\",\n      \"decision\": \"Go ahead\",\n      \"by\": \"Someone\"\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "a.md",
+    "id": "A flow",
+    "module": "import { Quadrant } from 'fs';\n\nexport const width = 720;\n\nconst xAxis = { id: 'effort', label: 'Effort' };\nconst yAxis = { id: 'impact', label: 'Impact' };\n\nconst quadrants = [\n  { id: 'big-bets', label: 'Big bets', note: 'Plan with care' },\n  { id: 'quick-wins', label: 'Quick wins', note: 'Do these first' },\n  { id: 'money-pits', label: 'Money pits' },\n  { id: 'fill-ins', label: 'Fill-ins' },\n];\n\nconst items = [\n  { id: 'search', label: 'Search across documents', x: 0.72, y: 0.82 },\n  { id: 'export', label: 'Export to PDF', x: 0.3, y: 0.7 },\n  { id: 'themes', label: 'Dark theme', x: 0.2, y: 0.3 },\n  { id: 'mermaid', label: 'Mermaid import', x: 0.58, y: 0.62 },\n  { id: 'comments', label: 'Threaded comments', x: 0.62, y: 0.66 },\n  { id: 'offline', label: 'Offline mode', x: 0.85, y: 0.25 },\n];\n\nexport default function Priorities() {\n  return (\n    <Quadrant\n      xAxis={xAxis}\n      yAxis={yAxis}\n      quadrants={quadrants}\n      items={items}\n      title=\"Impact against effort\"\n    />\n  );\n}\n",
+    "alt": " ",
+    "reason": ""
+   },
+   "answer": [
+    "error",
+    "A diagram id is lower-case letters, digits and dashes, up to 48 characters (like \"signup-flow\")."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":29,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b16> -->\n# The plan\n\n<!-- bid:<b17> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b18> -->\n```mermaid\ngraph TD\n  A[\n```\n\n<!-- bid:<b19> -->\n- <div>\n  2.\n  </div>\n\n  <details>\n  <summary>me@site.example</summary>\n\n  note:this (y) <me@site.example> <me@site.example> to\n\n  </details>\n\n- > :::embed{src=page.html height=200}\n  > :::\n\n  ::\\:\n\n  [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">~~<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">~~**<!-- comment --> A�**](<a b> \"😀 mailto:me@site.example\")\n\n<!-- bid:<b20> -->\n:::other[<br/>x < y naïve नमस्ते beta 1)__$ x $ <br> R&D “quoted” R&D $x^2$__]\n<img src=\"\" src=\"c.png\"  width=\"80\"/>\n\n\n<https://site.example> $$x$$\n\n\n````\nAT&T - ~ - e.g. [x]\n\n  (y) www.site.example\n````\n:::\n\n<!-- bid:<b21> -->\n<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> \\[^note] \\[  \\[^note]\nnext **😀**R\\&D <http://site.example/(x)][ref>]\n\n<!-- bid:<b22> -->\n> [!TIP]\n> $$\n> a\n> b\n> $$\n\n<!-- bid:<b23> -->\n> \\[!OTHER]\n>\n> <details>\n> <summary>a \\*</summary>\n>\n> mailto:me\\@site.example — mailto:me\\@site.example <http://site.example/(x)> © \\[x] \\$5\n>\n> </details>\n\nOpen comments:\n- <c6> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /mermaid/convert",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "bid": "<b17>"
+    }
+   },
+   "answer": [
+    "409 application/json",
+    "{\"error\":\"That block is gone or is no longer a Mermaid chart.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":11,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b2> -->\n# The plan\n\n<!-- bid:<b3> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b0> -->\n\n\n<!-- bid:<b4> -->\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n<!-- bid:<b5> -->\n\\*\\*::\\`    +:\n\n<!-- bid:<b25> -->\n```js\nlet a = 1;\n```\n\nOpen suggestions (the text above is the file without them):\n- <s1> by Claude in <b3>: delete \"[diagram]\", insert \"[diagram]\" (Shorter)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "POST /copy",
+   "arguments": {
+    "body": {
+     "path": "old.md"
+    }
+   },
+   "answer": [
+    "500 application/json",
+    "{\"error\":\"Something went wrong in the canvas. Try again.\"}"
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b26>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b27>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b28>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\ngraph TD\n  A[\n```\n\n- <div>\n  2.\n  </div>\n\n\n  <details><summary>me@site.example</summary>\n  note:this (y) me@site.example me@site.example to\n  </details>\n\n- > :::embed{src=page.html height=200}\n  :::\n\n  [<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">~<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">~**<!-- comment --> &#x41;&#0;**](<a b> \"😀 mailto:me@site.example\")\n\n\n:::other[<br/>x < y naïve नमस्ते beta 1)__$ x $ <br> R&D “quoted” R&D $x^2$__]\n<img src=\"\" src=\"c.png\"  width=\"80\"/>\n\n\n<https://site.example> $$x$$\n\n\n````\nAT&T - ~ - e.g. [x]\n\n  (y) www.site.example\n````\n:::\n\n\n<img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> [^note] [&nbsp; [^note] \nnext **😀**R&D http://site.example/(x)][ref]\n\n\n> [!tip]\n> $$\n> a\n> b\n> $$\n\n\n> [!OTHER]\n> <details><summary>a \\*</summary>\n> mailto:me@site.example — mailto:me@site.example http://site.example/(x) &copy; [x] $5\n> </details>\n\nThe end\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n**::`    +:\n\n```js\nlet a = 1;\n```\n\nThe end\n",
+  "notes/b.md": "The end\n"
+ }
+}

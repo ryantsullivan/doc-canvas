@@ -1,0 +1,11 @@
+[package]
+name = "doc-markdown"
+version = "0.1.0"
+description = "Markdown to the document the editor uses and back, the same bytes as packages/core writes."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }

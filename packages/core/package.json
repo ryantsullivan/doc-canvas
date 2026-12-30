@@ -1,0 +1,49 @@
+{
+  "name": "@doc-canvas/core",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@tiptap/core": "3.35.3",
+    "@tiptap/extension-blockquote": "3.35.3",
+    "@tiptap/extension-bold": "3.35.3",
+    "@tiptap/extension-code": "3.35.3",
+    "@tiptap/extension-code-block": "3.35.3",
+    "@tiptap/extension-details": "3.35.3",
+    "@tiptap/extension-document": "3.35.3",
+    "@tiptap/extension-hard-break": "3.35.3",
+    "@tiptap/extension-heading": "3.35.3",
+    "@tiptap/extension-highlight": "3.35.3",
+    "@tiptap/extension-horizontal-rule": "3.35.3",
+    "@tiptap/extension-image": "3.35.3",
+    "@tiptap/extension-italic": "3.35.3",
+    "@tiptap/extension-link": "3.35.3",
+    "@tiptap/extension-list": "3.35.3",
+    "@tiptap/extension-paragraph": "3.35.3",
+    "@tiptap/extension-strike": "3.35.3",
+    "@tiptap/extension-table": "3.35.3",
+    "@tiptap/extension-text": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@types/mdast": "^4.0.4",
+    "mdast-util-directive": "^3.2.1",
+    "mdast-util-frontmatter": "^2.0.1",
+    "mdast-util-gfm": "^3.1.0",
+    "mdast-util-math": "^3.0.0",
+    "mdast-util-to-markdown": "^2.2.6",
+    "remark-directive": "^4.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "micromark-core-commonmark": "^2.0.4",
+    "micromark-util-types": "^2.0.3",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5"
+  }
+}

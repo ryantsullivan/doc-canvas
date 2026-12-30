@@ -1,0 +1,430 @@
+/* Navigation: outline, find bar, block handle, doc links and backlinks. */
+
+/* Outline */
+.dc-outline {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  margin-top: var(--space-6);
+  margin-left: auto;
+  width: min(100%, 240px);
+  padding: var(--space-2) var(--space-2) var(--space-4) 0;
+  scrollbar-width: thin;
+}
+.dc-outline-heading {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.dc-outline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dc-outline-list li {
+  --outline-indent: 0;
+}
+.dc-outline-item {
+  display: block;
+  width: 100%;
+  padding: 3px var(--space-2) 3px calc(var(--space-3) + var(--outline-indent) * var(--space-3));
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--size-sm);
+  line-height: var(--leading-snug);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--easing-standard),
+    background var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+.dc-outline-item:hover {
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+}
+.dc-outline-item[aria-current] {
+  color: var(--color-text);
+  border-left-color: var(--color-accent);
+  font-weight: 500;
+}
+.dc-outline-item:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+/* The system draws every border in one color, so there only the current heading has one. */
+@media (forced-colors: active) {
+  .dc-outline-item:not([aria-current]) {
+    border-left-color: Canvas;
+  }
+}
+.dc-outline-compact {
+  display: none;
+}
+.dc-outline-popover {
+  width: 280px;
+  max-height: min(60vh, 480px);
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-1) var(--space-2) 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-lg);
+  z-index: 50;
+  animation: dc-pop-in var(--duration-fast) var(--easing-standard);
+}
+@media (max-width: 1180px) {
+  .dc-outline {
+    display: none;
+  }
+  .dc-outline-compact {
+    display: flex;
+    justify-content: flex-end;
+    position: sticky;
+    top: 60px;
+    margin-top: var(--space-6);
+  }
+}
+.dc-prose :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 80px;
+}
+
+/* Find bar */
+.dc-find-anchor {
+  position: sticky;
+  top: 56px;
+  z-index: 25;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  height: 0;
+}
+.dc-find {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-sans);
+  animation: dc-pop-in var(--duration-fast) var(--easing-standard);
+}
+.dc-find-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.dc-find-replace {
+  gap: var(--space-1);
+  padding-left: 30px;
+}
+.dc-find-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 260px;
+  height: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.dc-find-field:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-soft);
+}
+.dc-find-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--size-sm);
+  outline: none;
+}
+.dc-find-input::placeholder {
+  color: var(--color-text-faint);
+}
+.dc-find-count {
+  flex: none;
+  padding-right: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dc-find-count[data-empty] {
+  color: var(--color-danger);
+}
+.dc-find-divider {
+  width: 1px;
+  height: 18px;
+  margin: 0 2px;
+  background: var(--color-border);
+}
+.dc-find .dc-icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.dc-find .dc-icon-button:focus-visible,
+.dc-block-grip:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.dc-prose span.dc-find-match {
+  background: var(--color-highlight);
+  color: var(--color-text);
+  border-radius: 2px;
+}
+.dc-prose span.dc-find-current {
+  background: var(--color-accent-soft);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+@media (max-width: 720px) {
+  .dc-find-anchor {
+    justify-content: stretch;
+  }
+  .dc-find {
+    width: 100%;
+  }
+  .dc-find-field {
+    width: auto;
+    flex: 1;
+  }
+}
+
+/* Block handle */
+.dc-drop-line {
+  position: absolute;
+  z-index: 5;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+/* The editor's own line says where it would put the block, which is not where the handle does. */
+body:has(.dc-block-handle[data-dragging]) .prosemirror-dropcursor-block,
+body:has(.dc-block-handle[data-dragging]) .prosemirror-dropcursor-inline {
+  display: none;
+}
+.dc-block-handle {
+  position: absolute;
+  z-index: 15;
+  animation: dc-fade-in var(--duration-fast) var(--easing-standard);
+}
+.dc-block-grip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: grab;
+}
+.dc-block-grip:hover,
+.dc-block-grip[data-state='open'] {
+  background: var(--color-surface-hover);
+  color: var(--color-text-muted);
+}
+.dc-block-handle[data-dragging] .dc-block-grip {
+  cursor: grabbing;
+}
+@media (hover: none) {
+  .dc-block-handle {
+    display: none;
+  }
+}
+
+/* Doc picker */
+.dc-doc-query {
+  border-radius: 2px;
+  background: var(--color-accent-soft);
+}
+.dc-doc-picker {
+  position: fixed;
+  width: 360px;
+  max-height: 280px;
+  overflow-y: auto;
+  font-family: var(--font-sans);
+}
+.dc-doc-picker .dc-menu-heading {
+  margin: 0;
+}
+.dc-doc-picker ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dc-doc-option {
+  gap: var(--space-2);
+}
+.dc-doc-option-icon {
+  flex: none;
+  color: var(--color-text-muted);
+}
+.dc-doc-option-words {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dc-doc-option-path {
+  color: var(--color-text-faint);
+  font-size: var(--size-xs);
+}
+.dc-doc-picker-empty {
+  margin: 0;
+  padding: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+/* Backlinks */
+.dc-backlinks {
+  margin: calc(var(--space-6) * -1) 0 var(--space-8);
+  padding: 0 var(--space-7);
+  font-family: var(--font-sans);
+}
+.dc-backlinks-heading {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-weight: 500;
+}
+.dc-backlinks ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+}
+.dc-backlinks li {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.dc-backlinks a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.dc-backlinks a:hover .dc-backlink-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dc-backlinks a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+.dc-backlink-title {
+  font-weight: 500;
+}
+.dc-backlink-path {
+  color: var(--color-text-faint);
+  font-size: var(--size-xs);
+}
+.dc-backlink-text {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  line-height: var(--leading-snug);
+}
+.dc-backlink-text svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--color-text-faint);
+}
+.dc-backlink-text span {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+@media (max-width: 720px) {
+  .dc-backlinks {
+    padding: 0 var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-find,
+  .dc-block-handle,
+  .dc-outline-popover {
+    animation: none;
+  }
+  .dc-outline-item {
+    transition: none;
+  }
+}
+.dc-block-menu-anchor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- Export checks ---------- */
+
+.dc-export-checks {
+  padding: var(--space-5);
+  overflow-y: auto;
+}
+.dc-export-checks-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--size-h4);
+  font-weight: 600;
+}
+.dc-export-checks-lead {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+}
+.dc-export-checks-list {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-5);
+  max-height: 16rem;
+  overflow-y: auto;
+}
+.dc-export-checks-list li + li {
+  margin-top: var(--space-2);
+}
+.dc-export-checks-quote {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  overflow-wrap: anywhere;
+}
+.dc-export-checks-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* The shadow that sets these apart from the page is not drawn there. */
+@media (forced-colors: active) {
+  .dc-outline-popover,
+  .dc-table-toolbar,
+  .dc-chart-tip {
+    border: 1px solid CanvasText;
+  }
+}

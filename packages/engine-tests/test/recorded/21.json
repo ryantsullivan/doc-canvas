@@ -1,0 +1,463 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n---\ntitle: A plan\n---\n\nx@y.zz[)=1.“x@y.zz#\t !\n\n[ ] #|-|<a>{*) &\n\n",
+  "notes/b.md": "# The plan\n\n* ::leaf[https://site.example/a_b?c=d&e=f]{a=b}\n  - \\\n    next <kbd>Ctrl</kbd>\n\n  - **&nbsp; ![alt](img.png) [ref] :name[label]{key=value}** <mark><kbd>Ctrl</kbd></mark> [ref][]\n\n  - _[ref][] __$$x$$   \n    next 10:30 नमस्ते #tag mailto:me@site.example `` x < y ` ``__ ![alt](img.png) <br/>_ **#tag `**&amp; [[![alt][ref]][ref]](https://site.example/a b)   \n    next\n* :::chart{type=line x=\"` !\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n[ref]: https://site.example/x \"R&D\"\n:::other[alpha* *_ next `review C++ to` <https://site.example>_&#x41;&#0;]\n<div>\nwww.site.example alpha “quoted”\n</div>\n::::outer\n&nbsp; **<!-- comment -->![alt *text*](img.png \"Title\")$$x$$<kbd>Ctrl</kbd>**\n:::inner\nhttp://site.example/(x) note:this*` 1)* &#x41;&#0;\n:::\n::::\n<img src=\"a&b.png\" src=\"c.png\"  width=\"1200\" />\n:::\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n,**[a]#:::b1.##-->,::: __<- \n<    {1. -->"
+ },
+ "steps": [
+  {
+   "call": "POST /delete",
+   "arguments": {
+    "body": {
+     "path": "gone.md"
+    }
+   },
+   "answer": [
+    "409 application/json",
+    "{\"error\":\"This document is not there any more.\"}"
+   ]
+  },
+  {
+   "call": "comment",
+   "arguments": {
+    "path": "notes/b.md",
+    "body": " ",
+    "blockId": "bnothere1"
+   },
+   "answer": [
+    "error",
+    "A comment needs a body."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":22,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n- ::leaf[https://site.example/a_b?c=d&e=f]{a=b}\n\n  - \\\n    next <kbd>Ctrl</kbd>\n\n  - **&#xA0; ![alt](img.png) [ref] :name[label]{key=value}** <mark><kbd>Ctrl</kbd></mark> [ref][]\n\n  - *[ref][] **$x$\\\n    next 10:30 नमस्ते #tag mailto:me\\@site.example `` x < y ` ``** ![alt](img.png)&#x20;*\\\n     **#tag \\`**& \\[[![alt][ref]][ref]]\\(<https://site.example/a> b)\\\n    next\n- :::chart{type=line x=\"` !\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n<!-- bid:<b2> -->\n[ref]: https://site.example/x \"R&D\"\n\n<!-- bid:<b3> -->\n:::other[alpha* *_ next `review C++ to` <https://site.example>_&#x41;&#0;]\n<div>\nwww.site.example alpha “quoted”\n</div>\n::::outer\n&nbsp; **<!-- comment -->![alt *text*](img.png \"Title\")$$x$$<kbd>Ctrl</kbd>**\n:::inner\nhttp://site.example/(x) note:this*` 1)* &#x41;&#0;\n:::\n\n<!-- bid:<b4> -->\n:::\\:\n<img src=\"a&b.png\" src=\"c.png\"  width=\"1200\" />\n::\\:"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /claude/undo",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"remaining\":0,\"undone\":false}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":22,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n- ::leaf[https://site.example/a_b?c=d&e=f]{a=b}\n\n  - \\\n    next <kbd>Ctrl</kbd>\n\n  - **&#xA0; ![alt](img.png) [ref] :name[label]{key=value}** <mark><kbd>Ctrl</kbd></mark> [ref][]\n\n  - *[ref][] **$x$\\\n    next 10:30 नमस्ते #tag mailto:me\\@site.example `` x < y ` ``** ![alt](img.png)&#x20;*\\\n     **#tag \\`**& \\[[![alt][ref]][ref]]\\(<https://site.example/a> b)\\\n    next\n- :::chart{type=line x=\"` !\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n<!-- bid:<b2> -->\n[ref]: https://site.example/x \"R&D\"\n\n<!-- bid:<b3> -->\n:::other[alpha* *_ next `review C++ to` <https://site.example>_&#x41;&#0;]\n<div>\nwww.site.example alpha “quoted”\n</div>\n::::outer\n&nbsp; **<!-- comment -->![alt *text*](img.png \"Title\")$$x$$<kbd>Ctrl</kbd>**\n:::inner\nhttp://site.example/(x) note:this*` 1)* &#x41;&#0;\n:::\n\n<!-- bid:<b4> -->\n:::\\:\n<img src=\"a&b.png\" src=\"c.png\"  width=\"1200\" />\n::\\:"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "a.md",
+    "id": "A flow",
+    "module": "import { Tree } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst root = {\n  id: 'product',\n  label: 'Product team',\n  children: [\n    {\n      id: 'design',\n      label: 'Design',\n      children: [\n        { id: 'research', label: 'Research' },\n        { id: 'system', label: 'Design system' },\n      ],\n    },\n    {\n      id: 'engineering',\n      label: 'Engineering',\n      note: 'Twelve people',\n      children: [\n        { id: 'web', label: 'Web' },\n        { id: 'platform', label: 'Platform' },\n        { id: 'mobile', label: 'Mobile' },\n      ],\n    },\n    { id: 'data', label: 'Data', children: [{ id: 'analytics', label: 'Analytics' }] },\n  ],\n};\n\nexport default function Team() {\n  return <Tree root={root} title=\"How the product team is organised\" />;\n}\n",
+    "alt": " ",
+    "mode": "direct"
+   },
+   "answer": [
+    "error",
+    "A diagram id is lower-case letters, digits and dashes, up to 48 characters (like \"signup-flow\")."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":12,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b15> -->\n# The plan\n\n<!-- bid:<b16> -->\n---\n\n<!-- bid:<b17> -->\n## title: A plan\n\n<!-- bid:<b18> -->\n<x@y.zz>\\[)=1.“<x@y.zz>#\t !\n\n<!-- bid:<b19> -->\n\\[ ] #|-|<a>{\\*) &\n\nOpen comments:\n- <c5> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c5>.json": "{\n  \"id\": \"<c5>\",\n  \"threadId\": \"<c5>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n￼\\ntitle: A plan\\nx@y.zz[)=1.“x@y\"\n  },\n  \"status\": \"open\"\n}\n"
+   }
+  },
+  {
+   "call": "import_review",
+   "arguments": {
+    "path": "a.md",
+    "file": "reviews/one.json"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewer\":\"Sam\",\"exportId\":\"the copy with original\",\"newThreads\":2,\"replies\":2,\"statusChanged\":1,\"skipped\":0}",
+    "Imported Sam's review of a.md: 2 new comments, 2 replies, 1 status change.\n1 new comment could not be placed, because the text is no longer in the doc; they are in the comments list."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":12,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":2,\"waitingOnClaude\":1}",
+    "<!-- bid:<b15> -->\n# The plan\n\n<!-- bid:<b16> -->\n---\n\n<!-- bid:<b17> -->\n## title: A plan\n\n<!-- bid:<b18> -->\n<x@y.zz>\\[)=1.“<x@y.zz>#\t !\n\n<!-- bid:<b19> -->\n\\[ ] #|-|<a>{\\*) &\n\nOpen comments:\n- <c8> on \"plan\" [waiting on you]\n  - Sam: Which plan?\n  - Sam: @claude look\n- <c10> on \"xyzzy\" (that text has changed or is gone)\n  - Sam: Gone"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c10>.json": "{\n  \"id\": \"<c10>\",\n  \"threadId\": \"<c10>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"Gone\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"xyzzy\",\n    \"prefix\": \"\",\n    \"suffix\": \"\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.canvas/comments/<c5>.json": "{\n  \"id\": \"<c5>\",\n  \"threadId\": \"<c5>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\"\n  },\n  \"status\": \"resolved\"\n}\n",
+    "a.canvas/comments/<c7>.json": "{\n  \"id\": \"<c7>\",\n  \"threadId\": \"<c5>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"I agree\",\n  \"createdAt\": \"<time>\"\n}\n",
+    "a.canvas/comments/<c8>.json": "{\n  \"id\": \"<c8>\",\n  \"threadId\": \"<c8>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"Which plan?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"plan\",\n    \"prefix\": \"The \",\n    \"suffix\": \"\\n￼\\ntitle: A plan\\nx@y.zz[)=1.“x@y\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.canvas/comments/<c9>.json": "{\n  \"id\": \"<c9>\",\n  \"threadId\": \"<c8>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"@claude look\",\n  \"createdAt\": \"<time>\",\n  \"toClaude\": true\n}\n",
+    "a.canvas/review-imports.json": "{\n  \"applied\": [\n    \"the copy with original\\u0000c_000000000000001\\u0000resolved\\u0000<time>\"\n  ]\n}\n"
+   }
+  },
+  {
+   "call": "POST /history/restore",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":12,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":2,\"waitingOnClaude\":1}",
+    "<!-- bid:<b15> -->\n# The plan\n\n<!-- bid:<b16> -->\n---\n\n<!-- bid:<b17> -->\n## title: A plan\n\n<!-- bid:<b18> -->\n<x@y.zz>\\[)=1.“<x@y.zz>#\t !\n\n<!-- bid:<b19> -->\n\\[ ] #|-|<a>{\\*) &\n\nOpen comments:\n- <c8> on \"plan\" [waiting on you]\n  - Sam: Which plan?\n  - Sam: @claude look\n- <c10> on \"xyzzy\" (that text has changed or is gone)\n  - Sam: Gone"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "a.md",
+    "find": "\"R&D\"",
+    "replace": ":name[label]{key=value}",
+    "reason": "Shorter",
+    "mode": "suggest"
+   },
+   "answer": [
+    "error",
+    "\"\"R&D\"\" is not in the doc. Read the doc again and quote its text exactly."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":12,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":2,\"waitingOnClaude\":1}",
+    "<!-- bid:<b15> -->\n# The plan\n\n<!-- bid:<b16> -->\n---\n\n<!-- bid:<b17> -->\n## title: A plan\n\n<!-- bid:<b18> -->\n<x@y.zz>\\[)=1.“<x@y.zz>#\t !\n\n<!-- bid:<b19> -->\n\\[ ] #|-|<a>{\\*) &\n\nOpen comments:\n- <c8> on \"plan\" [waiting on you]\n  - Sam: Which plan?\n  - Sam: @claude look\n- <c10> on \"xyzzy\" (that text has changed or is gone)\n  - Sam: Gone"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "GET /files/.env",
+   "arguments": {},
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such file.\"}"
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "table",
+    "markdown": "| a | b |\n|---|---|\n| mailto:me@site.example | 11 |\n| &amp; | 27 |",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "height": 1899,
+    "x": "Sales",
+    "chartType": "pie"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b20>\"]}",
+    "Added a table."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":28,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n- ::leaf[https://site.example/a_b?c=d&e=f]{a=b}\n\n  - \\\n    next <kbd>Ctrl</kbd>\n\n  - **&#xA0; ![alt](img.png) [ref] :name[label]{key=value}** <mark><kbd>Ctrl</kbd></mark> [ref][]\n\n  - *[ref][] **$x$\\\n    next 10:30 नमस्ते #tag mailto:me\\@site.example `` x < y ` ``** ![alt](img.png)&#x20;*\\\n     **#tag \\`**& \\[[![alt][ref]][ref]]\\(<https://site.example/a> b)\\\n    next\n- :::chart{type=line x=\"` !\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n<!-- bid:<b2> -->\n[ref]: https://site.example/x \"R&D\"\n\n<!-- bid:<b3> -->\n:::other[alpha* *_ next `review C++ to` <https://site.example>_&#x41;&#0;]\n<div>\nwww.site.example alpha “quoted”\n</div>\n::::outer\n&nbsp; **<!-- comment -->![alt *text*](img.png \"Title\")$$x$$<kbd>Ctrl</kbd>**\n:::inner\nhttp://site.example/(x) note:this*` 1)* &#x41;&#0;\n:::\n\n<!-- bid:<b4> -->\n:::\\:\n<img src=\"a&b.png\" src=\"c.png\"  width=\"1200\" />\n::\\:\n\n<!-- bid:<b20> -->\n| a                       | b  |\n| ----------------------- | -- |\n| mailto:me\\@site.example | 11 |\n| &                       | 27 |"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.md": "# The plan\n\n* ::leaf[https://site.example/a_b?c=d&e=f]{a=b}\n  - \\\n    next <kbd>Ctrl</kbd>\n\n  - **&nbsp; ![alt](img.png) [ref] :name[label]{key=value}** <mark><kbd>Ctrl</kbd></mark> [ref][]\n\n  - _[ref][] __$$x$$   \n    next 10:30 नमस्ते #tag mailto:me@site.example `` x < y ` ``__ ![alt](img.png) <br/>_ **#tag `**&amp; [[![alt][ref]][ref]](https://site.example/a b)   \n    next\n* :::chart{type=line x=\"` !\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n[ref]: https://site.example/x \"R&D\"\n:::other[alpha* *_ next `review C++ to` <https://site.example>_&#x41;&#0;]\n<div>\nwww.site.example alpha “quoted”\n</div>\n::::outer\n&nbsp; **<!-- comment -->![alt *text*](img.png \"Title\")$$x$$<kbd>Ctrl</kbd>**\n:::inner\nhttp://site.example/(x) note:this*` 1)* &#x41;&#0;\n:::\n::::\n<img src=\"a&b.png\" src=\"c.png\"  width=\"1200\" />\n:::\n\n| a                       | b  |\n| ----------------------- | -- |\n| mailto:me\\@site.example | 11 |\n| &                       | 27 |\n"
+   }
+  },
+  {
+   "call": "GET /search",
+   "arguments": {
+    "query": {
+     "q": "The plan"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"results\":[{\"line\":1,\"path\":\"a.md\",\"text\":\"# The plan\",\"title\":\"The plan\"},{\"line\":1,\"path\":\"c.markdown\",\"text\":\"# The plan\",\"title\":\"The plan\"},{\"line\":1,\"path\":\"notes/b.md\",\"text\":\"# The plan\",\"title\":\"The plan\"}]}"
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "c.markdown",
+    "blockId": "<b17>",
+    "replace": "<!-- a comment -->",
+    "reason": "Because",
+    "mode": "suggest"
+   },
+   "answer": [
+    "error",
+    "No block with id <b17>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":7,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b21> -->\n# The plan\n\n<!-- bid:<b22> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b23> -->\n,\\*\\*\\[a]#:::b1.##-->,::: \\_\\_<-\n<    {1. -->"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "list_docs",
+   "arguments": {},
+   "answer": [
+    "{\"count\":4,\"open\":[\"a.md\",\"c.markdown\",\"notes/b.md\"]}",
+    "- a.md · \"The plan\" · draft · 2 open comments · open\n- c.markdown · \"The plan\" · draft · open\n- notes/b.md · \"The plan\" · draft · open\n- old.md · \"Caf�\" · draft"
+   ]
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "notes/b.md",
+    "heading": "The plan",
+    "markdown": "- <img src=\"\" title=\"T\"  width=\"80\"/>\n- :::embed{src=\"../costs.sheet\" kind=deck view=\"of R&D!A1:B2\"}\n  ```html\n  <p>x</p>\n  ```\n  :::\n\n  > [!NOTE]\n  > 2.<mark>[^note] __<br/> **review**mailto:me@site.example [=][ref] <https://site.example>__ [^note]</mark>[^1]",
+    "after": "<b0>",
+    "reason": " Clearer "
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"heading\":\"The plan\",\"blockId\":\"<b0>\",\"mode\":\"suggest\",\"changes\":1,\"suggestionId\":\"<s24>\"}",
+    "Suggested a revision of \"The plan\" (<s24>)."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":28,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n- ::leaf[https://site.example/a_b?c=d&e=f]{a=b}\n\n  - \\\n    next <kbd>Ctrl</kbd>\n\n  - **&#xA0; ![alt](img.png) [ref] :name[label]{key=value}** <mark><kbd>Ctrl</kbd></mark> [ref][]\n\n  - *[ref][] **$x$\\\n    next 10:30 नमस्ते #tag mailto:me\\@site.example `` x < y ` ``** ![alt](img.png)&#x20;*\\\n     **#tag \\`**& \\[[![alt][ref]][ref]]\\(<https://site.example/a> b)\\\n    next\n- :::chart{type=line x=\"` !\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n<!-- bid:<b2> -->\n[ref]: https://site.example/x \"R&D\"\n\n<!-- bid:<b3> -->\n:::other[alpha* *_ next `review C++ to` <https://site.example>_&#x41;&#0;]\n<div>\nwww.site.example alpha “quoted”\n</div>\n::::outer\n&nbsp; **<!-- comment -->![alt *text*](img.png \"Title\")$$x$$<kbd>Ctrl</kbd>**\n:::inner\nhttp://site.example/(x) note:this*` 1)* &#x41;&#0;\n:::\n\n<!-- bid:<b4> -->\n:::\\:\n<img src=\"a&b.png\" src=\"c.png\"  width=\"1200\" />\n::\\:\n\n<!-- bid:<b20> -->\n| a                       | b  |\n| ----------------------- | -- |\n| mailto:me\\@site.example | 11 |\n| &                       | 27 |\n\n<!-- bid:<b25> -->\n\n\nOpen suggestions (the text above is the file without them):\n- <s24> by Claude in <b1>: delete \"[rawBlock] next Ctrl Ctrl next 10:30 नमस्ते #tag mailto:me@site.example x < y `…\", insert \"[rawBlock] [rawBlock] 2.[^note] reviewmailto:me@site.example [=][ref] https://s…\" (Clearer)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.canvas/suggestions/<s24>.json": "{\n  \"id\": \"<s24>\",\n  \"author\": {\n    \"kind\": \"claude\",\n    \"name\": \"AI\"\n  },\n  \"reason\": \"Clearer\",\n  \"createdAt\": \"<time>\",\n  \"parts\": [\n    {\n      \"anchor\": {\n        \"quote\": \"\",\n        \"prefix\": \"b\\nmailto:me@site.example\\n11\\n&\\n27\",\n        \"suffix\": \"\"\n      },\n      \"insert\": \"- <img src=\\\"\\\" title=\\\"T\\\"  width=\\\"80\\\"/>\\n\\n- :::embed{src=\\\"../costs.sheet\\\" kind=deck view=\\\"of R&D!A1:B2\\\"}\\n    ```html\\n    <p>x</p>\\n    ```\\n    :::\\n\\n  > [!NOTE]\\n  > 2.<mark>\\\\[^note] **\\\\\\n  > &#x20;reviewmailto:me\\\\@site.example \\\\[=]\\\\[ref] <https://site.example>** \\\\[^note]</mark>\\\\[^1]\",\n      \"blocks\": true\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼\",\n        \"prefix\": \"The plan\\n\\n\",\n        \"suffix\": \"\\n￼next ￼Ctrl￼\\n  ￼ ￼ ￼ ￼Ctrl￼ ￼\\n￼\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼next ￼Ctrl￼\",\n        \"prefix\": \"The plan\\n\\n￼\\n\",\n        \"suffix\": \"\\n  ￼ ￼ ￼ ￼Ctrl￼ ￼\\n￼ ￼￼next 10:30\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"  ￼ ￼ ￼ ￼Ctrl￼ ￼\",\n        \"prefix\": \"The plan\\n\\n￼\\n￼next ￼Ctrl￼\\n\",\n        \"suffix\": \"\\n￼ ￼￼next 10:30 नमस्ते #tag mail\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼ ￼￼next 10:30 नमस्ते #tag mailto:me@site.example x < y ` ￼ ￼ #tag `& [￼](https://site.example/a b)￼next\",\n        \"prefix\": \"￼\\n￼next ￼Ctrl￼\\n  ￼ ￼ ￼ ￼Ctrl￼ ￼\\n\",\n        \"suffix\": \"\\n\\n￼\\n￼\\n￼\\n::::\\n￼\\n:::\\na\\nb\\nmailto:me\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼\",\n        \"prefix\": \"https://site.example/a b)￼next\\n\\n\",\n        \"suffix\": \"\\n￼\\n￼\\n::::\\n￼\\n:::\\na\\nb\\nmailto:me@si\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼\",\n        \"prefix\": \"tps://site.example/a b)￼next\\n\\n￼\\n\",\n        \"suffix\": \"\\n￼\\n::::\\n￼\\n:::\\na\\nb\\nmailto:me@site\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"\\n￼\",\n        \"prefix\": \"ps://site.example/a b)￼next\\n\\n￼\\n￼\",\n        \"suffix\": \"\\n::::\\n￼\\n:::\\na\\nb\\nmailto:me@site.e\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"::::\\n￼\\n:::\",\n        \"prefix\": \"//site.example/a b)￼next\\n\\n￼\\n￼\\n￼\\n\",\n        \"suffix\": \"\\na\\nb\\nmailto:me@site.example\\n11\\n&\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"a\",\n        \"prefix\": \"ple/a b)￼next\\n\\n￼\\n￼\\n￼\\n::::\\n￼\\n:::\\n\",\n        \"suffix\": \"\\nb\\nmailto:me@site.example\\n11\\n&\\n2\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"b\",\n        \"prefix\": \"e/a b)￼next\\n\\n￼\\n￼\\n￼\\n::::\\n￼\\n:::\\na\\n\",\n        \"suffix\": \"\\nmailto:me@site.example\\n11\\n&\\n27\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"mailto:me@site.example\",\n        \"prefix\": \"a b)￼next\\n\\n￼\\n￼\\n￼\\n::::\\n￼\\n:::\\na\\nb\\n\",\n        \"suffix\": \"\\n11\\n&\\n27\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"11\",\n        \"prefix\": \"\\n:::\\na\\nb\\nmailto:me@site.example\\n\",\n        \"suffix\": \"\\n&\\n27\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"&\",\n        \"prefix\": \":\\na\\nb\\nmailto:me@site.example\\n11\\n\",\n        \"suffix\": \"\\n27\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"27\",\n        \"prefix\": \"a\\nb\\nmailto:me@site.example\\n11\\n&\\n\",\n        \"suffix\": \"\"\n      },\n      \"insert\": \"\"\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "call": "POST /diagram/label",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "file": "flow",
+     "label": "none",
+     "text": "New words"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No diagram in that document uses that file.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":7,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b21> -->\n# The plan\n\n<!-- bid:<b22> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b23> -->\n,\\*\\*\\[a]#:::b1.##-->,::: \\_\\_<-\n<    {1. -->"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b26>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b27>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b28>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.md": "# The plan\n\n---\ntitle: A plan\n---\n\nx@y.zz[)=1.“x@y.zz#\t !\n\n[ ] #|-|<a>{*) &\n\nThe end\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n,**[a]#:::b1.##-->,::: __<- \n<    {1. -->\n\nThe end\n",
+  "notes/b.canvas/suggestions/<s24>.json": "{\n  \"id\": \"<s24>\",\n  \"author\": {\n    \"kind\": \"claude\",\n    \"name\": \"AI\"\n  },\n  \"reason\": \"Clearer\",\n  \"createdAt\": \"<time>\",\n  \"parts\": [\n    {\n      \"anchor\": {\n        \"quote\": \"\",\n        \"prefix\": \"b\\nmailto:me@site.example\\n11\\n&\\n27\",\n        \"suffix\": \"\\nThe end\"\n      },\n      \"insert\": \"- <img src=\\\"\\\" title=\\\"T\\\"  width=\\\"80\\\"/>\\n\\n- :::embed{src=\\\"../costs.sheet\\\" kind=deck view=\\\"of R&D!A1:B2\\\"}\\n    ```html\\n    <p>x</p>\\n    ```\\n    :::\\n\\n  > [!NOTE]\\n  > 2.<mark>\\\\[^note] **\\\\\\n  > &#x20;reviewmailto:me\\\\@site.example \\\\[=]\\\\[ref] <https://site.example>** \\\\[^note]</mark>\\\\[^1]\",\n      \"blocks\": true\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼\",\n        \"prefix\": \"The plan\\n\\n\",\n        \"suffix\": \"\\n￼next ￼Ctrl￼\\n  ￼ ￼ ￼ ￼Ctrl￼ ￼\\n￼\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼next ￼Ctrl￼\",\n        \"prefix\": \"The plan\\n\\n￼\\n\",\n        \"suffix\": \"\\n  ￼ ￼ ￼ ￼Ctrl￼ ￼\\n￼ ￼￼next 10:30\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"  ￼ ￼ ￼ ￼Ctrl￼ ￼\",\n        \"prefix\": \"The plan\\n\\n￼\\n￼next ￼Ctrl￼\\n\",\n        \"suffix\": \"\\n￼ ￼￼next 10:30 नमस्ते #tag mail\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼ ￼￼next 10:30 नमस्ते #tag mailto:me@site.example x < y ` ￼ ￼ #tag `& [￼](https://site.example/a b)￼next\",\n        \"prefix\": \"￼\\n￼next ￼Ctrl￼\\n  ￼ ￼ ￼ ￼Ctrl￼ ￼\\n\",\n        \"suffix\": \"\\n\\n￼\\n￼\\n￼\\n::::\\n￼\\n:::\\na\\nb\\nmailto:me\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼\",\n        \"prefix\": \"https://site.example/a b)￼next\\n\\n\",\n        \"suffix\": \"\\n￼\\n￼\\n::::\\n￼\\n:::\\na\\nb\\nmailto:me@si\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"￼\",\n        \"prefix\": \"tps://site.example/a b)￼next\\n\\n￼\\n\",\n        \"suffix\": \"\\n￼\\n::::\\n￼\\n:::\\na\\nb\\nmailto:me@site\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"\\n￼\",\n        \"prefix\": \"ps://site.example/a b)￼next\\n\\n￼\\n￼\",\n        \"suffix\": \"\\n::::\\n￼\\n:::\\na\\nb\\nmailto:me@site.e\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"::::\\n￼\\n:::\",\n        \"prefix\": \"//site.example/a b)￼next\\n\\n￼\\n￼\\n￼\\n\",\n        \"suffix\": \"\\na\\nb\\nmailto:me@site.example\\n11\\n&\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"a\",\n        \"prefix\": \"ple/a b)￼next\\n\\n￼\\n￼\\n￼\\n::::\\n￼\\n:::\\n\",\n        \"suffix\": \"\\nb\\nmailto:me@site.example\\n11\\n&\\n2\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"b\",\n        \"prefix\": \"e/a b)￼next\\n\\n￼\\n￼\\n￼\\n::::\\n￼\\n:::\\na\\n\",\n        \"suffix\": \"\\nmailto:me@site.example\\n11\\n&\\n27\\n\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"mailto:me@site.example\",\n        \"prefix\": \"a b)￼next\\n\\n￼\\n￼\\n￼\\n::::\\n￼\\n:::\\na\\nb\\n\",\n        \"suffix\": \"\\n11\\n&\\n27\\nThe end\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"11\",\n        \"prefix\": \"\\n:::\\na\\nb\\nmailto:me@site.example\\n\",\n        \"suffix\": \"\\n&\\n27\\nThe end\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"&\",\n        \"prefix\": \":\\na\\nb\\nmailto:me@site.example\\n11\\n\",\n        \"suffix\": \"\\n27\\nThe end\"\n      },\n      \"insert\": \"\"\n    },\n    {\n      \"anchor\": {\n        \"quote\": \"27\",\n        \"prefix\": \"a\\nb\\nmailto:me@site.example\\n11\\n&\\n\",\n        \"suffix\": \"\\nThe end\"\n      },\n      \"insert\": \"\"\n    }\n  ]\n}\n",
+  "notes/b.md": "# The plan\n\n* ::leaf[https://site.example/a_b?c=d&e=f]{a=b}\n  - \\\n    next <kbd>Ctrl</kbd>\n\n  - **&nbsp; ![alt](img.png) [ref] :name[label]{key=value}** <mark><kbd>Ctrl</kbd></mark> [ref][]\n\n  - _[ref][] __$$x$$   \n    next 10:30 नमस्ते #tag mailto:me@site.example `` x < y ` ``__ ![alt](img.png) <br/>_ **#tag `**&amp; [[![alt][ref]][ref]](https://site.example/a b)   \n    next\n* :::chart{type=line x=\"` !\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n[ref]: https://site.example/x \"R&D\"\n:::other[alpha* *_ next `review C++ to` <https://site.example>_&#x41;&#0;]\n<div>\nwww.site.example alpha “quoted”\n</div>\n::::outer\n&nbsp; **<!-- comment -->![alt *text*](img.png \"Title\")$$x$$<kbd>Ctrl</kbd>**\n:::inner\nhttp://site.example/(x) note:this*` 1)* &#x41;&#0;\n:::\n::::\n<img src=\"a&b.png\" src=\"c.png\"  width=\"1200\" />\n:::\n\n| a                       | b  |\n| ----------------------- | -- |\n| mailto:me\\@site.example | 11 |\n| &                       | 27 |\n\nThe end\n"
+ }
+}

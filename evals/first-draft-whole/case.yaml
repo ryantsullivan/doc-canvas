@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: first-draft-whole
+context:
+  scaffold_script: fixture.sh

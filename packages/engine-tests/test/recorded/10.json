@@ -1,0 +1,400 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n~- [!n[l][^1]|\n/[a]\n\n",
+  "notes/b.md": "# The plan\n\n[ref]: https://site.example/- x \"\\* x < y\"\n\n    café note:this - naïve नमस्ते m[ ] ple\n    😀 café mailto:me@site.example note:this\n\n_ _ _\n\n> [!WARNING]\n> ::leaf[to]{a=b}\n\n$$\n\\sum_i $ x\n$$\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\n\n```\n\n::leaf[gamma mailto:me@site.example]{a=b}\n\n[^note]: [^note]: ::leaf[delta snake_case_name]{a=b}\n\n\n        > <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> $ x … review`   \n        > next\n\n+ > [!OTHER]\n  > > [!WARNING]\n  > > [\\\n  > > next](<a b> \"नमस्ते www.site.example\") <kbd>Ctrl</kbd> <img src=\"img.png\" alt=\"A &amp; b0\"> `` $5 of ` ``\n\n"
+ },
+ "steps": [
+  {
+   "call": "GET /exists",
+   "arguments": {
+    "query": {
+     "doc": "mailto:me@site.example"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"exists\":false}"
+   ]
+  },
+  {
+   "call": "GET /history",
+   "arguments": {
+    "query": {
+     "doc": "a.md"
+    }
+   },
+   "answer": [
+    "200 application/json",
+    "{\"versions\":[{\"author\":\"Dana\",\"date\":\"<time>\",\"id\":\"git:4fcf863e6ede2c44dad6606b6f78442c87dd90ce:a.md\",\"kind\":\"git\",\"message\":\"Start | \\\"here\\\"\"}]}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":19,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n<!-- bid:<b2> -->\n\\~- \\[!n\\[l]\\[^1]|\n/\\[a]\n\nOpen comments:\n- <c3> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c3>.json": "{\n  \"id\": \"<c3>\",\n  \"threadId\": \"<c3>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\nflowchart LR\\n  subgraph one\\n   \"\n  },\n  \"status\": \"open\"\n}\n"
+   }
+  },
+  {
+   "call": "import_review",
+   "arguments": {
+    "path": "a.md",
+    "file": "no.json"
+   },
+   "answer": [
+    "error",
+    "There is no review file at no.json."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":19,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n<!-- bid:<b2> -->\n\\~- \\[!n\\[l]\\[^1]|\n/\\[a]\n\nOpen comments:\n- <c3> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /kits",
+   "arguments": {
+    "body": {
+     "active": "none"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No kit named none is installed.\"}"
+   ]
+  },
+  {
+   "call": "GET /diagram",
+   "arguments": {
+    "query": {
+     "doc": "a.md",
+     "file": "flow.00000000"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No diagram in that document uses that file.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":19,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n<!-- bid:<b2> -->\n\\~- \\[!n\\[l]\\[^1]|\n/\\[a]\n\nOpen comments:\n- <c3> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "GET /workspace",
+   "arguments": {},
+   "answer": [
+    "200 application/json",
+    "{\"docs\":[{\"openSuggestions\":0,\"openThreads\":1,\"path\":\"a.md\",\"reviewState\":\"draft\",\"title\":\"The plan\",\"updatedAt\":\"<time>\"},{\"openSuggestions\":0,\"openThreads\":0,\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"title\":\"The plan\",\"updatedAt\":\"<time>\"},{\"openSuggestions\":0,\"openThreads\":0,\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"title\":\"The plan\",\"updatedAt\":\"<time>\"},{\"openSuggestions\":0,\"openThreads\":0,\"path\":\"old.md\",\"reviewState\":\"draft\",\"title\":\"Caf�\",\"updatedAt\":\"<time>\"}],\"frame\":\"the frames\",\"person\":null,\"root\":\"the folder\"}"
+   ]
+  },
+  {
+   "call": "POST /mermaid/convert",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "bid": "<b0>"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"That document is not open.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":13,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b15> -->\n```mermaid\n```\n\n<!-- bid:<b16> -->\n::leaf[gamma mailto:me@site.example]{a=b}\n\n<!-- bid:<b17> -->\n[^note]: [^note]: ::leaf[delta snake_case_name]{a=b}\n\n        > <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> \\$ x … review\\`\\\n        > next\n\n<!-- bid:<b18> -->\n- > \\[!OTHER]\n  >\n  > > [!WARNING]\n  > > [\\\n  > > next](<a b> \"नमस्ते www.site.example\") <kbd>Ctrl</kbd> <img src=\"img.png\" alt=\"A &amp; b0\"> `` $5 of ` ``"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "search_docs",
+   "arguments": {
+    "query": "\\$ x"
+   },
+   "answer": [
+    "{\"count\":0}",
+    "Nothing matches \"\\$ x\"."
+   ]
+  },
+  {
+   "call": "POST /diagram/label",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "file": "new-flow",
+     "label": "none",
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   },
+   "answer": [
+    "400 application/json",
+    "{\"error\":\"A label is at most 500 characters.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":13,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b15> -->\n```mermaid\n```\n\n<!-- bid:<b16> -->\n::leaf[gamma mailto:me@site.example]{a=b}\n\n<!-- bid:<b17> -->\n[^note]: [^note]: ::leaf[delta snake_case_name]{a=b}\n\n        > <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> \\$ x … review\\`\\\n        > next\n\n<!-- bid:<b18> -->\n- > \\[!OTHER]\n  >\n  > > [!WARNING]\n  > > [\\\n  > > next](<a b> \"नमस्ते www.site.example\") <kbd>Ctrl</kbd> <img src=\"img.png\" alt=\"A &amp; b0\"> `` $5 of ` ``"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "quote",
+    "after": "<b16>",
+    "reason": "Shorter",
+    "mode": "suggest",
+    "markdown": "| a | b |\n|---|---|\n| ` | 34 |\n| the | 95 |",
+    "src": "http://site.example",
+    "html": "<p>Hello</p>",
+    "height": 2586
+   },
+   "answer": [
+    "error",
+    "That markdown does not read as a quote; it gives table. A quote is lines starting with >. Use kind \"markdown\" for other blocks."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":21,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b19> -->\n# The plan\n\n<!-- bid:<b20> -->\n\\[ref]: <https://site.example/-> x \"\\* x < y\"\n\n<!-- bid:<b21> -->\n```\ncafé note:this - naïve नमस्ते m[ ] ple\n😀 café mailto:me@site.example note:this\n```\n\n<!-- bid:<b22> -->\n---\n\n<!-- bid:<b23> -->\n> [!WARNING]\n> ::leaf[to]{a=b}\n\n<!-- bid:<b24> -->\n$$\n\\sum_i $ x\n$$"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "a.md",
+    "id": "nothing",
+    "find": "title=\"",
+    "replace": "tone: 'strong'",
+    "mode": "suggest"
+   },
+   "answer": [
+    "error",
+    "a.md has no diagram with id nothing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":19,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n<!-- bid:<b2> -->\n\\~- \\[!n\\[l]\\[^1]|\n/\\[a]\n\nOpen comments:\n- <c3> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /copy",
+   "arguments": {
+    "body": {
+     "path": "old.md"
+    }
+   },
+   "answer": [
+    "500 application/json",
+    "{\"error\":\"Something went wrong in the canvas. Try again.\"}"
+   ]
+  },
+  {
+   "call": "GET /files/no.png",
+   "arguments": {},
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such file.\"}"
+   ]
+  },
+  {
+   "call": "POST /history/restore",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md",
+     "id": "git:4fcf863e6ede2c44dad6606b6f78442c87dd90ce:a.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":21,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b19> -->\n# The plan\n\n<!-- bid:<b20> -->\n\\[ref]: <https://site.example/-> x \"\\* x < y\"\n\n<!-- bid:<b21> -->\n```\ncafé note:this - naïve नमस्ते m[ ] ple\n😀 café mailto:me@site.example note:this\n```\n\n<!-- bid:<b22> -->\n---\n\n<!-- bid:<b23> -->\n> [!WARNING]\n> ::leaf[to]{a=b}\n\n<!-- bid:<b24> -->\n$$\n\\sum_i $ x\n$$"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b25>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b26>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b27>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.md": "# The plan\n\n```mermaid\nflowchart LR\n  subgraph one\n    a --> b\n  end\n  b --> c([Round])\n  click a \"x\"\n```\n\n~- [!n[l][^1]|\n/[a]\n\nThe end\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\n\n```\n\n::leaf[gamma mailto:me@site.example]{a=b}\n\n[^note]: [^note]: ::leaf[delta snake_case_name]{a=b}\n\n\n        > <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> $ x … review`   \n        > next\n\n+ > [!OTHER]\n  > > [!WARNING]\n  > > [\\\n  > > next](<a b> \"नमस्ते www.site.example\") <kbd>Ctrl</kbd> <img src=\"img.png\" alt=\"A &amp; b0\"> `` $5 of ` ``\n\nThe end\n",
+  "notes/b.md": "# The plan\n\n[ref]: https://site.example/- x \"\\* x < y\"\n\n    café note:this - naïve नमस्ते m[ ] ple\n    😀 café mailto:me@site.example note:this\n\n_ _ _\n\n> [!WARNING]\n> ::leaf[to]{a=b}\n\n$$\n\\sum_i $ x\n$$\n\nThe end\n"
+ }
+}

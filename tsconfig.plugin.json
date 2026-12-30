@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "allowJs": true, "checkJs": true, "types": ["node"] },
+  "include": [
+    "hooks",
+    "scripts",
+    "packages/engine-tests/wake",
+    "packages/engine-tests/readme/*.mjs"
+  ]
+}

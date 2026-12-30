@@ -1,0 +1,12 @@
+[package]
+name = "doc-model"
+version = "0.1.0"
+description = "The document of doc-canvas as the editor sees it: its schema, positions and changes."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+doc-markdown = { path = "../doc-markdown" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }

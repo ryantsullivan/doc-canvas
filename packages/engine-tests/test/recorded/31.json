@@ -1,0 +1,496 @@
+{
+ "documents": {
+  "a.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n$$x$$ __[`नमस्ते café ``***review***][ref] *****#tag 50% the*** <mark>—</mark> [a*b gamma $5][ref]** ![alt][ref]__ <!-- comment -->\n\n:::chart{type=line x=\"—\" y=v}\n```csv\na,b\n1,2\n```\n:::\n\n+     &amp;\n      =\n- > [!WARNING]\n  > ~:name{.class #id}**:smile:**to नमस्ते note:this +~ **… R&D**a to*of*\n\n  :::chart{type=line x=\"日本語 note:this\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n-   [ref]: https://site.example/x \"me@site.example\"\n\n::leaf[review]{a=b}",
+  "notes/b.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\ngraph TD\n  A[\n```\n\n    foo_bar plan\n    R&D x < y\n\n<me@site.example> alpha a|b beta ~ <mark>`` mailto:me@site.example of `  ``</mark> ![alt](img.png)\n\n::leaf[note:this &copy;]{a=b}\n\n3) 1. > $$x$$\n   10. ````csv\n       a*b = AT&T 50% snake_case_name [x]\n\n         review … note:this note:this 日本語 10:30 x < y\n       ~~~\n   1. :::embed{src=\"a b.deck\" kind=\"\" view=\"(y)!A1:B2\" other=1}\n      ```html\n      <p>x</p>\n      ```\n      :::\n   3) $$\n      x^2\n      $$\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n> [!OTHER]\n> $$\n> x^2\n> $$\n\n\n> [^1]: ~~~js title=\"x y\"\n>     —\n\n>       https://site.example/a_b?c=d&e=f a*b … delta e.g.\n>     ~~~\n\n\n>     3) ~**#tag +**—~ [^1]   \n>        next\n>     3) <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">&nbsp;\n\n\n> <details><summary>- www.site.example</summary>\n> $5 日本語 “quoted” 😀 http://site.example/(x) 2.\n> </details>\n\n~[<kbd>Ctrl</kbd> <mark>mailto:me@site.example 50%</mark> ![alt][ref]][ref]![alt][ref][ref]~ $$x$$ &#x41;&#0; *`` = ` `` ~<mark>AT&T 日本語 a|b</mark> *नमस्ते*~ :name[lab*el]{key=value}*\n\n::leaf[…]{a=b}\n\n"
+ },
+ "steps": [
+  {
+   "call": "POST /conflict",
+   "arguments": {
+    "body": {
+     "path": "notes/b.md",
+     "choices": "ours",
+     "expected": "x"
+    }
+   },
+   "answer": [
+    "400 application/json",
+    "{\"error\":\"choices is a list of ours, theirs or both, one per conflict.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":35,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n```mermaid\ngraph TD\n  A[\n```\n\n<!-- bid:<b3> -->\n```\nfoo_bar plan\nR&D x < y\n```\n\n<!-- bid:<b4> -->\n<me@site.example> alpha a|b beta \\~ <mark>``mailto:me@site.example of ` ``</mark> ![alt](img.png)\n\n<!-- bid:<b5> -->\n::leaf[note:this &copy;]{a=b}\n\n<!-- bid:<b6> -->\n3. 1. > $x$\n   2. ```csv\n      a*b = AT&T 50% snake_case_name [x]\n\n        review … note:this note:this 日本語 10:30 x < y\n      ~~~\n      ```\n   3. :::embed{src=\"a b.deck\" kind=\"\" view=\"(y)!A1:B2\" other=1}\n            ```html\n            <p>x</p>\n            ```\n            :::\n   3) $$\n      x^2\n      $$"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "POST /history/restore",
+   "arguments": {
+    "body": {
+     "path": "c.markdown",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":42,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b17> -->\n# The plan\n\n<!-- bid:<b18> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b19> -->\n> \\[!OTHER]\n>\n> $$\n> x^2\n> $$\n\n<!-- bid:<b20> -->\n> [^1]: ```js title=\"x y\"\n>     —\n>     ```\n\n<!-- bid:<b21> -->\n> ```\n>   https://site.example/a_b?c=d&e=f a*b … delta e.g.\n> ~~~\n> ```\n\n<!-- bid:<b22> -->\n> ```\n> 3) ~**#tag +**—~ [^1]   \n>    next\n> 3) <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">&nbsp;\n> ```\n\n<!-- bid:<b23> -->\n> <details>\n> <summary>- www.site.example</summary>\n>\n> \\$5 日本語 “quoted” 😀 <http://site.example/(x)> 2.\n>\n> </details>\n\n<!-- bid:<b24> -->\n~~\\[<kbd>Ctrl</kbd> <mark>mailto:me\\@site.example 50%</mark> !\\[alt]\\[ref]]\\[ref]!\\[alt]\\[ref]\\[ref]~~ $x$ A� *`` = ` `` ~~<mark>AT\\&T 日本語 a|b</mark> नमस्ते~~ :name[lab*el]{key=value}*\n\n<!-- bid:<b25> -->\n::leaf[…]{a=b}"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "notes/b.md",
+    "find": "plan",
+    "replace": "![alt](img.png) :smile: ******x < y beta******",
+    "reason": "Shorter",
+    "mode": "suggest"
+   },
+   "answer": [
+    "error",
+    "\"plan\" appears 2 times. Quote a few more words so it is unique, or use blockId."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":35,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n```mermaid\ngraph TD\n  A[\n```\n\n<!-- bid:<b3> -->\n```\nfoo_bar plan\nR&D x < y\n```\n\n<!-- bid:<b4> -->\n<me@site.example> alpha a|b beta \\~ <mark>``mailto:me@site.example of ` ``</mark> ![alt](img.png)\n\n<!-- bid:<b5> -->\n::leaf[note:this &copy;]{a=b}\n\n<!-- bid:<b6> -->\n3. 1. > $x$\n   2. ```csv\n      a*b = AT&T 50% snake_case_name [x]\n\n        review … note:this note:this 日本語 10:30 x < y\n      ~~~\n      ```\n   3. :::embed{src=\"a b.deck\" kind=\"\" view=\"(y)!A1:B2\" other=1}\n            ```html\n            <p>x</p>\n            ```\n            :::\n   3) $$\n      x^2\n      $$"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "notes/b.md",
+    "id": "flow",
+    "find": "title=\"",
+    "replace": "export const width = 640;",
+    "mode": "direct"
+   },
+   "answer": [
+    "error",
+    "The module for diagram flow is missing. Draw it again with draw and the same id."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":35,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n```mermaid\ngraph TD\n  A[\n```\n\n<!-- bid:<b3> -->\n```\nfoo_bar plan\nR&D x < y\n```\n\n<!-- bid:<b4> -->\n<me@site.example> alpha a|b beta \\~ <mark>``mailto:me@site.example of ` ``</mark> ![alt](img.png)\n\n<!-- bid:<b5> -->\n::leaf[note:this &copy;]{a=b}\n\n<!-- bid:<b6> -->\n3. 1. > $x$\n   2. ```csv\n      a*b = AT&T 50% snake_case_name [x]\n\n        review … note:this note:this 日本語 10:30 x < y\n      ~~~\n      ```\n   3. :::embed{src=\"a b.deck\" kind=\"\" view=\"(y)!A1:B2\" other=1}\n            ```html\n            <p>x</p>\n            ```\n            :::\n   3) $$\n      x^2\n      $$"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "GET /history/version",
+   "arguments": {
+    "query": {
+     "doc": "a.md",
+     "id": "snap:none.md"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"No such version.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":29,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b26> -->\n# The plan\n\n<!-- bid:<b27> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b28> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b29> -->\n$x$ **[`नमस्ते café ``***review***][ref] *#tag 50% the* <mark>—</mark> [a*b gamma $5][ref] ![alt][ref]** <!-- comment -->\n\n<!-- bid:<b30> -->\n:::chart{type=line x=— y=v}\n```csv\na,b\n1,2\n```\n:::\n\n<!-- bid:<b31> -->\n- ```\n  &amp;\n  =\n  ```\n\n<!-- bid:<b32> -->\n- > [!WARNING]\n  > ~~:name{.class #id}\\*\\*:smile:\\*\\*to नमस्ते note:this +~~ **… R\\&D**a to*of*\n\n  :::chart{type=line x=\"日本語 note:this\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n- [ref]: https://site.example/x \"me@site.example\"\n\n<!-- bid:<b33> -->\n::leaf[review]{a=b}\n\nOpen comments:\n- <c7> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c7>.json": "{\n  \"id\": \"<c7>\",\n  \"threadId\": \"<c7>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\\n￼\\ngraph TD\\n  A[Start here] --> \"\n  },\n  \"status\": \"open\"\n}\n"
+   }
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "list",
+    "reason": " Clearer ",
+    "markdown": "| a | b |\n|---|---|\n| review | 0 |\n| review | 17 |",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "view": "Costs!A1:B2",
+    "height": 1595,
+    "title": "e.g."
+   },
+   "answer": [
+    "error",
+    "That markdown does not read as a list; it gives table. A list is lines starting with -, 1. or - [ ]. Use kind \"markdown\" for other blocks."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":29,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b26> -->\n# The plan\n\n<!-- bid:<b27> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b28> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b29> -->\n$x$ **[`नमस्ते café ``***review***][ref] *#tag 50% the* <mark>—</mark> [a*b gamma $5][ref] ![alt][ref]** <!-- comment -->\n\n<!-- bid:<b30> -->\n:::chart{type=line x=— y=v}\n```csv\na,b\n1,2\n```\n:::\n\n<!-- bid:<b31> -->\n- ```\n  &amp;\n  =\n  ```\n\n<!-- bid:<b32> -->\n- > [!WARNING]\n  > ~~:name{.class #id}\\*\\*:smile:\\*\\*to नमस्ते note:this +~~ **… R\\&D**a to*of*\n\n  :::chart{type=line x=\"日本語 note:this\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n- [ref]: https://site.example/x \"me@site.example\"\n\n<!-- bid:<b33> -->\n::leaf[review]{a=b}\n\nOpen comments:\n- <c7> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "../x.md",
+    "kind": "callout",
+    "reason": "Shorter",
+    "markdown": "> [!TIP]\n>   e.g. $$x$$",
+    "canvas": "motion",
+    "view": "s1",
+    "title": "(y)",
+    "x": "Nothing",
+    "y": "Sales",
+    "chartType": "pie"
+   },
+   "answer": [
+    "error",
+    "Path is outside the repo: ../x.md"
+   ]
+  },
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "../x.md",
+    "id": "flow",
+    "module": "import { Funnel } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst stages = [\n  { id: 'visits', label: 'Visited the site', value: 48200 },\n  { id: 'installs', label: 'Installed the plugin', value: 9640 },\n  { id: 'first-doc', label: 'Opened a document', note: 'Within a day', value: 6120 },\n  { id: 'diagram', label: 'Drew a diagram', value: 2210 },\n  { id: 'weekly', label: 'Weekly users', value: 1480 },\n];\n\nexport default function Activation() {\n  return null; return <Funnel stages={stages} title=\"Activation funnel\" />;\n}\n"
+   },
+   "answer": [
+    "error",
+    "Path is outside the repo: ../x.md"
+   ]
+  },
+  {
+   "call": "POST /copy",
+   "arguments": {
+    "body": {
+     "path": "old.md"
+    }
+   },
+   "answer": [
+    "500 application/json",
+    "{\"error\":\"Something went wrong in the canvas. Try again.\"}"
+   ]
+  },
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "c.markdown",
+    "id": "flow",
+    "module": "import { Roadmap } from '@doc-canvas/diagram/kit';\n\nconst width = 720;\n\nconst lanes = [\n  { id: 'editor', label: 'Editor' },\n  { id: 'diagrams', label: 'Diagrams' },\n  { id: 'platform', label: 'Platform' },\n];\n\nconst periods = [\n  { id: 'q1', label: 'Q1' },\n  { id: 'q2', label: 'Q2' },\n  { id: 'q3', label: 'Q3' },\n  { id: 'q4', label: 'Q4' },\n];\n\nconst items = [\n  { id: 'tables', label: 'Tables', lane: 'editor', start: 'q1', end: 'q1' },\n  { id: 'suggest', label: 'Suggested edits', lane: 'editor', start: 'q2', end: 'q3' },\n  { id: 'layouts', label: 'Layout helpers', lane: 'diagrams', start: 0, end: 1 },\n  { id: 'charts', label: 'Charts from rows', lane: 'diagrams', start: 1, end: 2 },\n  { id: 'mermaid', label: 'Mermaid import', lane: 'diagrams', start: 3 },\n  { id: 'export', label: 'Export to PDF and Word', lane: 'platform', start: 'q2', end: 'q4' },\n];\n\nexport default function Plan() {\n  return <Roadmap lanes={lanes} periods={periods} items={items} title=\"Plan for the year\" />;\n}\n",
+    "after": "<b21>",
+    "reason": "Shorter",
+    "mode": "suggest"
+   },
+   "answer": [
+    "error",
+    "The diagram did not build (validate), so nothing changed:\nline 1: Declare a fixed frame width: `export const width = 720;`."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":42,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b17> -->\n# The plan\n\n<!-- bid:<b18> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b19> -->\n> \\[!OTHER]\n>\n> $$\n> x^2\n> $$\n\n<!-- bid:<b20> -->\n> [^1]: ```js title=\"x y\"\n>     —\n>     ```\n\n<!-- bid:<b21> -->\n> ```\n>   https://site.example/a_b?c=d&e=f a*b … delta e.g.\n> ~~~\n> ```\n\n<!-- bid:<b22> -->\n> ```\n> 3) ~**#tag +**—~ [^1]   \n>    next\n> 3) <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">&nbsp;\n> ```\n\n<!-- bid:<b23> -->\n> <details>\n> <summary>- www.site.example</summary>\n>\n> \\$5 日本語 “quoted” 😀 <http://site.example/(x)> 2.\n>\n> </details>\n\n<!-- bid:<b24> -->\n~~\\[<kbd>Ctrl</kbd> <mark>mailto:me\\@site.example 50%</mark> !\\[alt]\\[ref]]\\[ref]!\\[alt]\\[ref]\\[ref]~~ $x$ A� *`` = ` `` ~~<mark>AT\\&T 日本語 a|b</mark> नमस्ते~~ :name[lab*el]{key=value}*\n\n<!-- bid:<b25> -->\n::leaf[…]{a=b}"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "edit_drawing",
+   "arguments": {
+    "path": "c.markdown",
+    "id": "nothing",
+    "find": "export const width = 720;",
+    "replace": "export const width = 640;",
+    "mode": "direct"
+   },
+   "answer": [
+    "error",
+    "c.markdown has no diagram with id nothing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":42,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b17> -->\n# The plan\n\n<!-- bid:<b18> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b19> -->\n> \\[!OTHER]\n>\n> $$\n> x^2\n> $$\n\n<!-- bid:<b20> -->\n> [^1]: ```js title=\"x y\"\n>     —\n>     ```\n\n<!-- bid:<b21> -->\n> ```\n>   https://site.example/a_b?c=d&e=f a*b … delta e.g.\n> ~~~\n> ```\n\n<!-- bid:<b22> -->\n> ```\n> 3) ~**#tag +**—~ [^1]   \n>    next\n> 3) <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">&nbsp;\n> ```\n\n<!-- bid:<b23> -->\n> <details>\n> <summary>- www.site.example</summary>\n>\n> \\$5 日本語 “quoted” 😀 <http://site.example/(x)> 2.\n>\n> </details>\n\n<!-- bid:<b24> -->\n~~\\[<kbd>Ctrl</kbd> <mark>mailto:me\\@site.example 50%</mark> !\\[alt]\\[ref]]\\[ref]!\\[alt]\\[ref]\\[ref]~~ $x$ A� *`` = ` `` ~~<mark>AT\\&T 日本語 a|b</mark> नमस्ते~~ :name[lab*el]{key=value}*\n\n<!-- bid:<b25> -->\n::leaf[…]{a=b}"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "resolve",
+   "arguments": {
+    "path": "a.md",
+    "threadId": "c_nothere"
+   },
+   "answer": [
+    "error",
+    "No comment thread c_nothere in a.md."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":29,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b26> -->\n# The plan\n\n<!-- bid:<b27> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b28> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b29> -->\n$x$ **[`नमस्ते café ``***review***][ref] *#tag 50% the* <mark>—</mark> [a*b gamma $5][ref] ![alt][ref]** <!-- comment -->\n\n<!-- bid:<b30> -->\n:::chart{type=line x=— y=v}\n```csv\na,b\n1,2\n```\n:::\n\n<!-- bid:<b31> -->\n- ```\n  &amp;\n  =\n  ```\n\n<!-- bid:<b32> -->\n- > [!WARNING]\n  > ~~:name{.class #id}\\*\\*:smile:\\*\\*to नमस्ते note:this +~~ **… R\\&D**a to*of*\n\n  :::chart{type=line x=\"日本語 note:this\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n- [ref]: https://site.example/x \"me@site.example\"\n\n<!-- bid:<b33> -->\n::leaf[review]{a=b}\n\nOpen comments:\n- <c7> on \"The plan\" [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "notes/b.md",
+    "heading": "plan",
+    "markdown": "> [!tip]\n> <div>\n> … &amp; mailto:me@site.example 日本語 a|b\n> </div>\n\n\n> [ref]: https://site.example/x \"… $5\"\n\n\n> <details>\n> <summary>@name</summary>\n\n> ![alt *text*](img.png \"Title\") `` the 1) ` `` **!**10:30 ~_<kbd>Ctrl</kbd> :smile:_[^note]~\n\n> </details>\n\n:::other[~![alt *text*](img.png \"Title\") ***_@name_ <br>*** \\ next~ [[^note]***![alt *text*](img.png \"Title\")[ref][]&#x41;&#0;***](<a b> \"&copy; café\")]\n:::chart{type=line x=\"beta\" y=v}\n```csv\na,b\n1,2\n```\n:::\n\n$$x$$\n:::",
+    "after": "<b18>",
+    "reason": ""
+   },
+   "answer": [
+    "error",
+    "No block with id <b18>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":35,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b2> -->\n```mermaid\ngraph TD\n  A[\n```\n\n<!-- bid:<b3> -->\n```\nfoo_bar plan\nR&D x < y\n```\n\n<!-- bid:<b4> -->\n<me@site.example> alpha a|b beta \\~ <mark>``mailto:me@site.example of ` ``</mark> ![alt](img.png)\n\n<!-- bid:<b5> -->\n::leaf[note:this &copy;]{a=b}\n\n<!-- bid:<b6> -->\n3. 1. > $x$\n   2. ```csv\n      a*b = AT&T 50% snake_case_name [x]\n\n        review … note:this note:this 日本語 10:30 x < y\n      ~~~\n      ```\n   3. :::embed{src=\"a b.deck\" kind=\"\" view=\"(y)!A1:B2\" other=1}\n            ```html\n            <p>x</p>\n            ```\n            :::\n   3) $$\n      x^2\n      $$"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "import_review",
+   "arguments": {
+    "path": "a.md",
+    "file": "reviews/one.json"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewer\":\"Sam\",\"exportId\":\"the copy with original\",\"newThreads\":2,\"replies\":2,\"statusChanged\":1,\"skipped\":0}",
+    "Imported Sam's review of a.md: 2 new comments, 2 replies, 1 status change.\n1 new comment could not be placed, because the text is no longer in the doc; they are in the comments list."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":29,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":2,\"waitingOnClaude\":1}",
+    "<!-- bid:<b26> -->\n# The plan\n\n<!-- bid:<b27> -->\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n<!-- bid:<b28> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b29> -->\n$x$ **[`नमस्ते café ``***review***][ref] *#tag 50% the* <mark>—</mark> [a*b gamma $5][ref] ![alt][ref]** <!-- comment -->\n\n<!-- bid:<b30> -->\n:::chart{type=line x=— y=v}\n```csv\na,b\n1,2\n```\n:::\n\n<!-- bid:<b31> -->\n- ```\n  &amp;\n  =\n  ```\n\n<!-- bid:<b32> -->\n- > [!WARNING]\n  > ~~:name{.class #id}\\*\\*:smile:\\*\\*to नमस्ते note:this +~~ **… R\\&D**a to*of*\n\n  :::chart{type=line x=\"日本語 note:this\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n\n- [ref]: https://site.example/x \"me@site.example\"\n\n<!-- bid:<b33> -->\n::leaf[review]{a=b}\n\nOpen comments:\n- <c10> on \"plan\" [waiting on you]\n  - Sam: Which plan?\n  - Sam: @claude look\n- <c12> on \"xyzzy\" (that text has changed or is gone)\n  - Sam: Gone"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ],
+   "files": {
+    "a.canvas/comments/<c10>.json": "{\n  \"id\": \"<c10>\",\n  \"threadId\": \"<c10>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"Which plan?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"plan\",\n    \"prefix\": \"The \",\n    \"suffix\": \"\\n￼\\ngraph TD\\n  A[Start here] --> \"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.canvas/comments/<c11>.json": "{\n  \"id\": \"<c11>\",\n  \"threadId\": \"<c10>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"@claude look\",\n  \"createdAt\": \"<time>\",\n  \"toClaude\": true\n}\n",
+    "a.canvas/comments/<c12>.json": "{\n  \"id\": \"<c12>\",\n  \"threadId\": \"<c12>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"Gone\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"xyzzy\",\n    \"prefix\": \"\",\n    \"suffix\": \"\"\n  },\n  \"status\": \"open\"\n}\n",
+    "a.canvas/comments/<c7>.json": "{\n  \"id\": \"<c7>\",\n  \"threadId\": \"<c7>\",\n  \"author\": {\n    \"name\": \"Dana\",\n    \"kind\": \"person\"\n  },\n  \"body\": \"@claude is this right?\",\n  \"createdAt\": \"<time>\",\n  \"anchor\": {\n    \"quote\": \"The plan\",\n    \"prefix\": \"\",\n    \"suffix\": \"\"\n  },\n  \"status\": \"resolved\"\n}\n",
+    "a.canvas/comments/<c9>.json": "{\n  \"id\": \"<c9>\",\n  \"threadId\": \"<c7>\",\n  \"author\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam\"\n  },\n  \"body\": \"I agree\",\n  \"createdAt\": \"<time>\"\n}\n",
+    "a.canvas/review-imports.json": "{\n  \"applied\": [\n    \"the copy with original\\u0000c_000000000000001\\u0000resolved\\u0000<time>\"\n  ]\n}\n"
+   }
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b34>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b35>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b36>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n$$x$$ __[`नमस्ते café ``***review***][ref] *****#tag 50% the*** <mark>—</mark> [a*b gamma $5][ref]** ![alt][ref]__ <!-- comment -->\n\n:::chart{type=line x=\"—\" y=v}\n```csv\na,b\n1,2\n```\n:::\n\n+     &amp;\n      =\n- > [!WARNING]\n  > ~:name{.class #id}**:smile:**to नमस्ते note:this +~ **… R&D**a to*of*\n\n  :::chart{type=line x=\"日本語 note:this\" y=v}\n  ```csv\n  a,b\n  1,2\n  ```\n  :::\n-   [ref]: https://site.example/x \"me@site.example\"\n\n::leaf[review]{a=b}\n\nThe end\n",
+  "c.markdown": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n> [!OTHER]\n> $$\n> x^2\n> $$\n\n\n> [^1]: ~~~js title=\"x y\"\n>     —\n\n>       https://site.example/a_b?c=d&e=f a*b … delta e.g.\n>     ~~~\n\n\n>     3) ~**#tag +**—~ [^1]   \n>        next\n>     3) <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\">&nbsp;\n\n\n> <details><summary>- www.site.example</summary>\n> $5 日本語 “quoted” 😀 http://site.example/(x) 2.\n> </details>\n\n~[<kbd>Ctrl</kbd> <mark>mailto:me@site.example 50%</mark> ![alt][ref]][ref]![alt][ref][ref]~ $$x$$ &#x41;&#0; *`` = ` `` ~<mark>AT&T 日本語 a|b</mark> *नमस्ते*~ :name[lab*el]{key=value}*\n\n::leaf[…]{a=b}\n\nThe end\n",
+  "notes/b.md": "# The plan\n\n:::diagram{id=flow}\n![A flow](a.canvas/diagrams/flow.svg)\n:::\n\n```mermaid\ngraph TD\n  A[\n```\n\n    foo_bar plan\n    R&D x < y\n\n<me@site.example> alpha a|b beta ~ <mark>`` mailto:me@site.example of `  ``</mark> ![alt](img.png)\n\n::leaf[note:this &copy;]{a=b}\n\n3) 1. > $$x$$\n   10. ````csv\n       a*b = AT&T 50% snake_case_name [x]\n\n         review … note:this note:this 日本語 10:30 x < y\n       ~~~\n   1. :::embed{src=\"a b.deck\" kind=\"\" view=\"(y)!A1:B2\" other=1}\n      ```html\n      <p>x</p>\n      ```\n      :::\n   3) $$\n      x^2\n      $$\n\nThe end\n"
+ }
+}

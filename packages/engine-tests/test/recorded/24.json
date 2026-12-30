@@ -1,0 +1,484 @@
+{
+ "documents": {
+  "a.md": "",
+  "notes/b.md": "# The plan\n\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n/##:::\"\\<!--=|&]*(",
+  "c.markdown": "# The plan\n\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n::l|>\n"
+ },
+ "steps": [
+  {
+   "call": "export",
+   "arguments": {
+    "path": "notes/b.md",
+    "format": "html",
+    "suggestions": "accepted"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"ok\":true,\"blocking\":0,\"warnings\":0,\"notes\":0,\"findings\":[],\"exported\":true,\"file\":\"notes/b.canvas/exports/b.html\",\"bytes\":0,\"format\":\"html\",\"suggestions\":\"accepted\",\"exportId\":\"<export>\"}",
+    "Exported notes/b.md to notes/b.canvas/exports/b.html, with every open suggestion accepted. It is one offline file: reviewers open it in a browser, comment, and download their review, which comes back with import_review. Printing it makes a PDF. The exports folder is ignored by git."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":17,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b2> -->\n/##:::\"\\<!--=|&]\\*("
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.canvas/exports/.gitignore": "*\n",
+    "notes/b.canvas/exports/b.html": "a page"
+   }
+  },
+  {
+   "call": "check",
+   "arguments": {
+    "path": "c.markdown"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"ok\":true,\"blocking\":0,\"warnings\":0,\"notes\":0,\"findings\":[]}",
+    "Checks for c.markdown: No problems found.\n\nNothing blocks an export."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "c.markdown",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"range\":\"all\",\"words\":6,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b13> -->\n# The plan\n\n<!-- bid:<b14> -->\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n<!-- bid:<b15> -->\n:\\:l|>"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "c.markdown",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "c.markdown is now draft."
+   ]
+  },
+  {
+   "call": "reply",
+   "arguments": {
+    "path": "notes/b.md",
+    "threadId": "<c10>",
+    "body": "Done."
+   },
+   "answer": [
+    "error",
+    "No comment thread <c10> in notes/b.md."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":17,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b2> -->\n/##:::\"\\<!--=|&]\\*("
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "quote",
+    "after": "<b14>",
+    "mode": "direct",
+    "markdown": "> [![alt](img.png)](https://site.example/a(b))***![alt](img.png)***",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "title": "x < y"
+   },
+   "answer": [
+    "error",
+    "No block with id <b14>. Read the outline again for current ids."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":17,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b2> -->\n/##:::\"\\<!--=|&]\\*("
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "draw",
+   "arguments": {
+    "path": "notes/b.md",
+    "id": "new-flow",
+    "module": "import { Roadmap } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst lanes = [\n  { id: 'editor', label: 'Editor' },\n  { id: 'diagrams', label: 'Diagrams' },\n  { id: 'platform', label: 'Platform' },\n];\n\nconst periods = [\n  { id: 'q1', label: 'Q1' },\n  { id: 'q2', label: 'Q2' },\n  { id: 'q3', label: 'Q3' },\n  { id: 'q4', label: 'Q4' },\n];\n\nconst items = [\n  { id: 'tables', label: 'Tables', lane: 'editor', start: 'q1', end: 'q1' },\n  { id: 'suggest', label: 'Suggested edits', lane: 'editor', start: 'q2', end: 'q3' },\n  { id: 'layouts', label: 'Layout helpers', lane: 'diagrams', start: 0, end: 1 },\n  { id: 'charts', label: 'Charts from rows', lane: 'diagrams', start: 1, end: 2 },\n  { id: 'mermaid', label: 'Mermaid import', lane: 'diagrams', start: 3 },\n  { id: 'export', label: 'Export to PDF and Word', lane: 'platform', start: 'q2', end: 'q4' },\n];\n\nexport default function Plan() {\n  return <Roadmap lanes={lanes} periods={periods} items={items} title=\"Plan for the year\" />;\n}\n",
+    "alt": " ",
+    "reason": " Clearer "
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"id\":\"new-flow\",\"blockId\":\"<b16>\",\"width\":720,\"height\":252,\"labels\":13}",
+    "Drew new-flow (720×252). Call look with its block id to check labels and spacing."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":17,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b2> -->\n/##:::\"\\<!--=|&]\\*(\n\n<!-- bid:<b16> -->\n:::diagram{id=new-flow}\n![Plan for the year](b.canvas/diagrams/new-flow.svg)\n:::"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.canvas/diagrams/new-flow.jsx": "import { Roadmap } from '@doc-canvas/diagram/kit';\n\nexport const width = 720;\n\nconst lanes = [\n  { id: 'editor', label: 'Editor' },\n  { id: 'diagrams', label: 'Diagrams' },\n  { id: 'platform', label: 'Platform' },\n];\n\nconst periods = [\n  { id: 'q1', label: 'Q1' },\n  { id: 'q2', label: 'Q2' },\n  { id: 'q3', label: 'Q3' },\n  { id: 'q4', label: 'Q4' },\n];\n\nconst items = [\n  { id: 'tables', label: 'Tables', lane: 'editor', start: 'q1', end: 'q1' },\n  { id: 'suggest', label: 'Suggested edits', lane: 'editor', start: 'q2', end: 'q3' },\n  { id: 'layouts', label: 'Layout helpers', lane: 'diagrams', start: 0, end: 1 },\n  { id: 'charts', label: 'Charts from rows', lane: 'diagrams', start: 1, end: 2 },\n  { id: 'mermaid', label: 'Mermaid import', lane: 'diagrams', start: 3 },\n  { id: 'export', label: 'Export to PDF and Word', lane: 'platform', start: 'q2', end: 'q4' },\n];\n\nexport default function Plan() {\n  return <Roadmap lanes={lanes} periods={periods} items={items} title=\"Plan for the year\" />;\n}\n",
+    "notes/b.canvas/diagrams/new-flow.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"720\" height=\"252\" viewBox=\"0 0 720 252\" role=\"img\" aria-label=\"Plan for the year\" font-family=\"Inter, ui-sans-serif, system-ui, sans-serif\" data-diagram=\"\"><title>Plan for the year</title><g data-layout=\"roadmap\" transform=\"translate(16 16)\"><g data-anchor=\"editor\"><rect x=\"0\" y=\"28\" width=\"688\" height=\"52\" rx=\"8\" fill=\"#f6f5f2\"></rect><text data-label=\"editor\" x=\"12\" y=\"58.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Editor</text></g><g data-anchor=\"diagrams\"><text data-label=\"diagrams\" x=\"12\" y=\"128.35\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Diagrams</text></g><g data-anchor=\"platform\"><rect x=\"0\" y=\"168\" width=\"688\" height=\"52\" rx=\"8\" fill=\"#f6f5f2\"></rect><text data-label=\"platform\" x=\"12\" y=\"198.36\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Platform</text></g><g data-anchor=\"q1\"><text data-label=\"q1\" x=\"163\" y=\"17.69\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#5f5d58\">Q1</text></g><g data-anchor=\"q2\"><line x1=\"238.5\" x2=\"238.5\" y1=\"24\" y2=\"220\" stroke=\"#e8e6e1\" stroke-width=\"1\"></line><text data-label=\"q2\" x=\"313\" y=\"17.69\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#5f5d58\">Q2</text></g><g data-anchor=\"q3\"><line x1=\"388.5\" x2=\"388.5\" y1=\"24\" y2=\"220\" stroke=\"#e8e6e1\" stroke-width=\"1\"></line><text data-label=\"q3\" x=\"463\" y=\"17.69\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#5f5d58\">Q3</text></g><g data-anchor=\"q4\"><line x1=\"538.5\" x2=\"538.5\" y1=\"24\" y2=\"220\" stroke=\"#e8e6e1\" stroke-width=\"1\"></line><text data-label=\"q4\" x=\"613\" y=\"17.69\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#5f5d58\">Q4</text></g><g data-anchor=\"tables\"><rect x=\"92.5\" y=\"40.5\" width=\"141\" height=\"27\" rx=\"8\" fill=\"#c2dbf6\" stroke=\"none\" stroke-width=\"1\"></rect><text data-label=\"tables\" x=\"102\" y=\"58.02\" font-size=\"12\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Tables</text></g><g data-anchor=\"suggest\"><rect x=\"242.5\" y=\"40.5\" width=\"291\" height=\"27\" rx=\"8\" fill=\"#c2dbf6\" stroke=\"none\" stroke-width=\"1\"></rect><text data-label=\"suggest\" x=\"252\" y=\"58.02\" font-size=\"12\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Suggested edits</text></g><g data-anchor=\"layouts\"><rect x=\"92.5\" y=\"92.5\" width=\"291\" height=\"27\" rx=\"8\" fill=\"#c2dbf6\" stroke=\"none\" stroke-width=\"1\"></rect><text data-label=\"layouts\" x=\"102\" y=\"110.02\" font-size=\"12\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Layout helpers</text></g><g data-anchor=\"charts\"><rect x=\"242.5\" y=\"128.5\" width=\"291\" height=\"27\" rx=\"8\" fill=\"#c2dbf6\" stroke=\"none\" stroke-width=\"1\"></rect><text data-label=\"charts\" x=\"252\" y=\"146.02\" font-size=\"12\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Charts from rows</text></g><g data-anchor=\"mermaid\"><rect x=\"542.5\" y=\"92.5\" width=\"141\" height=\"27\" rx=\"8\" fill=\"#c2dbf6\" stroke=\"none\" stroke-width=\"1\"></rect><text data-label=\"mermaid\" x=\"552\" y=\"110.02\" font-size=\"12\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Mermaid import</text></g><g data-anchor=\"export\"><rect x=\"242.5\" y=\"180.5\" width=\"441\" height=\"27\" rx=\"8\" fill=\"#c2dbf6\" stroke=\"none\" stroke-width=\"1\"></rect><text data-label=\"export\" x=\"252\" y=\"198.02\" font-size=\"12\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1f1e1c\">Export to PDF and Word</text></g></g></svg>\n",
+    "notes/b.md": "# The plan\n\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n/##:::\"\\<!--=|&]*(\n\n:::diagram{id=new-flow}\n![Plan for the year](b.canvas/diagrams/new-flow.svg)\n:::\n"
+   }
+  },
+  {
+   "call": "POST /mermaid/convert",
+   "arguments": {
+    "body": {
+     "path": "a.md",
+     "bid": "<b14>"
+    }
+   },
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"That document is not open.\"}"
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b17> -->\n\n\nOpen comments:\n- <c3> on \"The plan\" (that text has changed or is gone) [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "a.md",
+    "heading": " ",
+    "markdown": "| to a*beta* <img src=\"img.png\" alt=\"A &amp; b\" width=\"320\"> |  next | ![alt *text*](img.png \"Title\") [`alpha`][ref] |\n| :-- | - | - |",
+    "after": "<b15>",
+    "level": 3
+   },
+   "answer": [
+    "error",
+    "A section needs a heading."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b17> -->\n\n\nOpen comments:\n- <c3> on \"The plan\" (that text has changed or is gone) [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "code",
+    "mode": "suggest",
+    "markdown": "```js\nlet a = 1;\n```",
+    "rows": "Month, \"Sales\",Cost\nJan,1,2\nFeb,3,4\n",
+    "src": "no.csv",
+    "html": "<p>Hello</p>"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"suggest\",\"blockIds\":[\"<b18>\"],\"suggestionId\":\"<s19>\"}",
+    "Suggested a new code (<s19>)."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":17,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b2> -->\n/##:::\"\\<!--=|&]\\*(\n\n<!-- bid:<b16> -->\n:::diagram{id=new-flow}\n![Plan for the year](b.canvas/diagrams/new-flow.svg)\n:::\n\n<!-- bid:<b18> -->\n\n\nOpen suggestions (the text above is the file without them):\n- <s19> by Claude in <b18>: insert \"let a = 1;\" (Added a code)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.canvas/suggestions/<s19>.json": "{\n  \"id\": \"<s19>\",\n  \"author\": {\n    \"kind\": \"claude\",\n    \"name\": \"AI\"\n  },\n  \"reason\": \"Added a code\",\n  \"createdAt\": \"<time>\",\n  \"parts\": [\n    {\n      \"anchor\": {\n        \"quote\": \"\",\n        \"prefix\": \" B -->|no| A\\n/##:::\\\"<!--=|&]*(\\n￼\",\n        \"suffix\": \"\"\n      },\n      \"insert\": \"```js\\nlet a = 1;\\n```\",\n      \"blocks\": true\n    }\n  ]\n}\n"
+   }
+  },
+  {
+   "call": "resolve",
+   "arguments": {
+    "path": "notes/b.md",
+    "threadId": "<c12>"
+   },
+   "answer": [
+    "error",
+    "No comment thread <c12> in notes/b.md."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":17,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":1,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b1> -->\n```mermaid\ngraph TD\n  A[Start here] --> B{Is it good?}\n  B -->|yes| C[Done]\n  B -->|no| A\n```\n\n<!-- bid:<b2> -->\n/##:::\"\\<!--=|&]\\*(\n\n<!-- bid:<b16> -->\n:::diagram{id=new-flow}\n![Plan for the year](b.canvas/diagrams/new-flow.svg)\n:::\n\n<!-- bid:<b18> -->\n\n\nOpen suggestions (the text above is the file without them):\n- <s19> by Claude in <b18>: insert \"let a = 1;\" (Added a code)"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ]
+  },
+  {
+   "call": "write_section",
+   "arguments": {
+    "path": "notes/b.md",
+    "heading": "The plan",
+    "markdown": "<img src=\"a&b.png\" src=\"c.png\"  width=\"50%\" />\n    x < y - C++ AT&T\n    www.site.example 50%",
+    "after": "<b1>",
+    "reason": " Clearer ",
+    "mode": "direct"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"heading\":\"The plan\",\"blockId\":\"<b0>\",\"mode\":\"direct\",\"changes\":1}",
+    "Revised \"The plan\". It takes the place of what you suggested there before: added \"let a = 1;\"."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "notes/b.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"range\":\"all\",\"words\":2,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":0,\"waitingOnClaude\":0}",
+    "<!-- bid:<b0> -->\n# The plan\n\n<!-- bid:<b20> -->\n<img src=\"a&b.png\" src=\"c.png\"  width=\"50%\" />\n    x < y - C++ AT&T\n    www.site.example 50%"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "notes/b.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "notes/b.md is now draft."
+   ],
+   "files": {
+    "notes/b.canvas/suggestions/<s19>.json": null,
+    "notes/b.md": "# The plan\n\n<img src=\"a&b.png\" src=\"c.png\"  width=\"50%\" />\n    x < y - C++ AT&T\n    www.site.example 50%\n"
+   }
+  },
+  {
+   "call": "POST /nothing",
+   "arguments": {},
+   "answer": [
+    "404 application/json",
+    "{\"error\":\"Not found.\"}"
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "no.md",
+    "blockId": "bnothere1",
+    "replace": "",
+    "reason": "Because",
+    "mode": "direct"
+   },
+   "answer": [
+    "error",
+    "There is no doc at no.md. Use open_doc to create it."
+   ]
+  },
+  {
+   "call": "propose_edit",
+   "arguments": {
+    "path": "a.md",
+    "find": "the link",
+    "replace": "",
+    "reason": "Because"
+   },
+   "answer": [
+    "error",
+    "\"the link\" is not in the doc. Read the doc again and quote its text exactly."
+   ]
+  },
+  {
+   "call": "read_doc",
+   "arguments": {
+    "path": "a.md",
+    "range": "all"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"range\":\"all\",\"words\":0,\"reviewState\":\"draft\",\"claudeMode\":\"auto\",\"openSuggestions\":0,\"openThreads\":1,\"waitingOnClaude\":1}",
+    "<!-- bid:<b17> -->\n\n\nOpen comments:\n- <c3> on \"The plan\" (that text has changed or is gone) [waiting on you]\n  - Dana: @claude is this right?"
+   ]
+  },
+  {
+   "call": "set_review_state",
+   "arguments": {
+    "path": "a.md",
+    "state": "draft"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"reviewState\":\"draft\",\"decisions\":0}",
+    "a.md is now draft."
+   ]
+  },
+  {
+   "call": "get_selection",
+   "arguments": {},
+   "answer": [
+    "{\"selection\":null}",
+    "Nobody has the canvas open with a cursor in a doc right now."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "a.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"a.md\",\"mode\":\"direct\",\"blockIds\":[\"<b21>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "notes/b.md",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"notes/b.md\",\"mode\":\"direct\",\"blockIds\":[\"<b22>\"]}",
+    "Added a markdown."
+   ]
+  },
+  {
+   "call": "add_block",
+   "arguments": {
+    "path": "c.markdown",
+    "kind": "markdown",
+    "markdown": "The end"
+   },
+   "answer": [
+    "{\"path\":\"c.markdown\",\"mode\":\"direct\",\"blockIds\":[\"<b23>\"]}",
+    "Added a markdown."
+   ]
+  }
+ ],
+ "end": {
+  "a.md": "The end\n",
+  "c.markdown": "# The plan\n\n```mermaid\nsequenceDiagram\n  A->>B: Hi\n```\n\n::l|>\n\nThe end\n",
+  "notes/b.md": "# The plan\n\n<img src=\"a&b.png\" src=\"c.png\"  width=\"50%\" />\n    x < y - C++ AT&T\n    www.site.example 50%\n\nThe end\n"
+ }
+}

@@ -1,0 +1,469 @@
+{
+  "nodes": [
+    {
+      "name": "paragraph",
+      "content": "inline*",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": true,
+      "attrs": {
+        "bid": null
+      }
+    },
+    {
+      "name": "doc",
+      "content": "block+",
+      "group": "",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {}
+    },
+    {
+      "name": "text",
+      "content": "",
+      "group": "inline",
+      "inline": true,
+      "isolating": false,
+      "marks": false,
+      "attrs": {}
+    },
+    {
+      "name": "heading",
+      "content": "inline*",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": true,
+      "attrs": {
+        "bid": null,
+        "level": 1
+      }
+    },
+    {
+      "name": "blockquote",
+      "content": "block+",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "bid": null
+      }
+    },
+    {
+      "name": "codeBlock",
+      "content": "text*",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "suggestion": null,
+        "bid": null,
+        "language": null
+      }
+    },
+    {
+      "name": "horizontalRule",
+      "content": "",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "suggestion": null,
+        "bid": null
+      }
+    },
+    {
+      "name": "hardBreak",
+      "content": "",
+      "group": "inline",
+      "inline": true,
+      "isolating": false,
+      "marks": false,
+      "attrs": {}
+    },
+    {
+      "name": "image",
+      "content": "",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "suggestion": null,
+        "bid": null,
+        "src": null,
+        "alt": null,
+        "title": null,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "name": "bulletList",
+      "content": "listItem+",
+      "group": "block list",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "bid": null,
+        "spread": false
+      }
+    },
+    {
+      "name": "orderedList",
+      "content": "listItem+",
+      "group": "block list",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "bid": null,
+        "start": 1,
+        "type": null,
+        "spread": false
+      }
+    },
+    {
+      "name": "listItem",
+      "content": "paragraph block*",
+      "group": "",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "bid": null
+      }
+    },
+    {
+      "name": "taskList",
+      "content": "taskItem+",
+      "group": "block list",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "bid": null,
+        "spread": false,
+        "ordered": false,
+        "start": 1
+      }
+    },
+    {
+      "name": "taskItem",
+      "content": "paragraph block*",
+      "group": "",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "bid": null,
+        "checked": false,
+        "plain": false
+      }
+    },
+    {
+      "name": "table",
+      "content": "tableRow+",
+      "group": "block",
+      "inline": false,
+      "isolating": true,
+      "marks": false,
+      "attrs": {
+        "bid": null
+      }
+    },
+    {
+      "name": "tableRow",
+      "content": "(tableCell | tableHeader)*",
+      "group": "",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {}
+    },
+    {
+      "name": "tableHeader",
+      "content": "paragraph+",
+      "group": "",
+      "inline": false,
+      "isolating": true,
+      "marks": false,
+      "attrs": {
+        "colspan": 1,
+        "rowspan": 1,
+        "colwidth": null,
+        "align": null
+      }
+    },
+    {
+      "name": "tableCell",
+      "content": "paragraph+",
+      "group": "",
+      "inline": false,
+      "isolating": true,
+      "marks": false,
+      "attrs": {
+        "colspan": 1,
+        "rowspan": 1,
+        "colwidth": null,
+        "align": null
+      }
+    },
+    {
+      "name": "details",
+      "content": "detailsSummary detailsContent",
+      "group": "block",
+      "inline": false,
+      "isolating": true,
+      "marks": false,
+      "attrs": {
+        "bid": null,
+        "open": false
+      }
+    },
+    {
+      "name": "detailsSummary",
+      "content": "text*",
+      "group": "",
+      "inline": false,
+      "isolating": true,
+      "marks": true,
+      "attrs": {}
+    },
+    {
+      "name": "detailsContent",
+      "content": "block+",
+      "group": "",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {}
+    },
+    {
+      "name": "blockMath",
+      "content": "",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "suggestion": null,
+        "bid": null,
+        "latex": ""
+      }
+    },
+    {
+      "name": "inlineMath",
+      "content": "",
+      "group": "inline",
+      "inline": true,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "latex": ""
+      }
+    },
+    {
+      "name": "callout",
+      "content": "block+",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "bid": null,
+        "kind": "note"
+      }
+    },
+    {
+      "name": "footnoteRef",
+      "content": "",
+      "group": "inline",
+      "inline": true,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "label": "1"
+      }
+    },
+    {
+      "name": "footnoteDef",
+      "content": "block+",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "bid": null,
+        "label": "1"
+      }
+    },
+    {
+      "name": "diagram",
+      "content": "",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "suggestion": null,
+        "bid": null,
+        "id": "",
+        "alt": "",
+        "src": ""
+      }
+    },
+    {
+      "name": "chart",
+      "content": "",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "suggestion": null,
+        "bid": null,
+        "kind": "bar",
+        "src": "",
+        "data": "",
+        "x": "",
+        "y": "",
+        "title": "",
+        "subtitle": "",
+        "highlight": "",
+        "notes": "",
+        "lines": "",
+        "zones": ""
+      }
+    },
+    {
+      "name": "embed",
+      "content": "",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "suggestion": null,
+        "bid": null,
+        "src": "",
+        "html": "",
+        "height": 360,
+        "title": "",
+        "kind": "",
+        "view": ""
+      }
+    },
+    {
+      "name": "rawBlock",
+      "content": "",
+      "group": "block",
+      "inline": false,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "suggestion": null,
+        "bid": null,
+        "source": "",
+        "format": "markdown"
+      }
+    },
+    {
+      "name": "rawInline",
+      "content": "",
+      "group": "inline",
+      "inline": true,
+      "isolating": false,
+      "marks": false,
+      "attrs": {
+        "source": "",
+        "format": "markdown"
+      }
+    }
+  ],
+  "marks": [
+    {
+      "name": "link",
+      "excludes": [
+        "link"
+      ],
+      "attrs": {
+        "href": null,
+        "target": "_blank",
+        "rel": "noopener noreferrer nofollow",
+        "class": null,
+        "title": null
+      }
+    },
+    {
+      "name": "bold",
+      "excludes": [
+        "bold"
+      ],
+      "attrs": {}
+    },
+    {
+      "name": "italic",
+      "excludes": [
+        "italic"
+      ],
+      "attrs": {}
+    },
+    {
+      "name": "strike",
+      "excludes": [
+        "strike"
+      ],
+      "attrs": {}
+    },
+    {
+      "name": "code",
+      "excludes": [],
+      "attrs": {}
+    },
+    {
+      "name": "highlight",
+      "excludes": [
+        "highlight"
+      ],
+      "attrs": {}
+    },
+    {
+      "name": "suggestionInsert",
+      "excludes": [
+        "suggestionDelete"
+      ],
+      "attrs": {
+        "id": "",
+        "author": "claude",
+        "reason": "",
+        "createdAt": ""
+      }
+    },
+    {
+      "name": "suggestionDelete",
+      "excludes": [
+        "suggestionInsert"
+      ],
+      "attrs": {
+        "id": "",
+        "author": "claude",
+        "reason": "",
+        "createdAt": ""
+      }
+    },
+    {
+      "name": "comment",
+      "excludes": [],
+      "attrs": {
+        "id": ""
+      }
+    }
+  ]
+}

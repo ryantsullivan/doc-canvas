@@ -1,0 +1,7 @@
+{
+  "color": {
+    "$type": "color",
+    "accent": { "$value": "#9a3412" },
+    "focus": { "$value": "#9a3412" }
+  }
+}
