@@ -1,7 +1,7 @@
 {
   "name": "doc-canvas",
   "displayName": "doc-canvas",
-  "version": "0.3.2",
+  "version": "0.3.4",
   "description": "Write documents with AI in a live canvas. Its edits arrive as suggestions, comments reach your Claude Code session, and every doc stays a plain Markdown file in the repo.",
   "author": {
     "name": "ryantsullivan",
