@@ -112,19 +112,3 @@
 .dc-comments-status > span {
   margin-inline-end: var(--space-1);
 }
-
-/* The rail can be narrower than the buttons in a row. The field stays in its card, and the keys are left out,
-   which the sheet of shortcuts has too. */
-.dc-composer {
-  container-type: inline-size;
-  grid-template-columns: minmax(0, 1fr);
-}
-@container (max-width: 210px) {
-  .dc-composer-actions {
-    flex-wrap: wrap;
-    gap: 0;
-  }
-  .dc-composer-keys {
-    display: none;
-  }
-}

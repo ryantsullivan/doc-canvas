@@ -91,18 +91,18 @@ ol > .dc-task-plain { list-style: decimal; }
 .dc-task > input { position: absolute; inset-inline-start: 0; top: .5em; width: 13px; height: 13px; margin: 0; }
 .dc-done > p { color: var(--muted); }
 .dc-doc blockquote { border-inline-start: 3px solid var(--line); padding-inline-start: 1em; color: var(--muted); }
-.dc-callout { border-left: 3px solid var(--note); background: color-mix(in srgb, var(--note) 8%, transparent);
-  padding: .75em 1em; border-radius: 0 8px 8px 0; margin: 0 0 1.1em; }
+.dc-callout { border: 1px solid transparent; background: color-mix(in srgb, var(--note) 9%, transparent);
+  padding: .75em 1em; border-radius: 8px; margin: 0 0 1.1em; }
 .dc-callout > :last-child { margin-bottom: 0; }
 .dc-callout-label { font: 600 .85rem/1.2 var(--sans);
   color: var(--note); margin: 0 0 .4em !important; }
-.dc-callout-tip { border-color: var(--tip); background: color-mix(in srgb, var(--tip) 8%, transparent); }
+.dc-callout-tip { background: color-mix(in srgb, var(--tip) 9%, transparent); }
 .dc-callout-tip .dc-callout-label { color: var(--tip); }
-.dc-callout-important { border-color: var(--important); background: color-mix(in srgb, var(--important) 8%, transparent); }
+.dc-callout-important { background: color-mix(in srgb, var(--important) 9%, transparent); }
 .dc-callout-important .dc-callout-label { color: var(--important); }
-.dc-callout-warning { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 9%, transparent); }
+.dc-callout-warning { background: color-mix(in srgb, var(--warning) 9%, transparent); }
 .dc-callout-warning .dc-callout-label { color: var(--warning); }
-.dc-callout-caution { border-color: var(--caution); background: color-mix(in srgb, var(--caution) 8%, transparent); }
+.dc-callout-caution { background: color-mix(in srgb, var(--caution) 9%, transparent); }
 .dc-callout-caution .dc-callout-label { color: var(--caution); }
 .dc-doc code { font: .88em/1.5 var(--mono); background: var(--code-bg); padding: .1em .3em; border-radius: 4px; }
 .dc-code { background: var(--code-bg); border-radius: 8px; padding: .9em 1.1em; overflow-x: auto;

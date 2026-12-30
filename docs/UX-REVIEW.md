@@ -81,7 +81,7 @@ Nine minors are open. None loses words or stops a task.
 | The link field finds no documents by name                                      | `/` and Insert have a link to a document                                                               |
 | Reject leaves a heading where the next paragraph was joined to a suggested one | Part of "Suggesting mode tracks everything" in the plan                                                |
 | Accepting a deletion across two paragraphs leaves two                          | The same                                                                                               |
-| A callout with a list has a broken bar at its left in Word                     | Seen in LibreOffice only; the words are right                                                          |
+| The ground of a callout in Word starts further in beside a list in a list      | Word has room for one level of a list; the words are right                                             |
 | The headings in the pictures on file cards are not in the page's font          | Shared with the other canvases, and small                                                              |
 | The hints in a template are ordinary text, not real hints                      | The first is selected, so typing replaces it; the others need a change to the document format          |
 

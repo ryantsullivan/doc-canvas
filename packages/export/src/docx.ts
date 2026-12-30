@@ -159,10 +159,14 @@ const HEADINGS = [
 
 type Block = Paragraph | Table;
 
+/** How far the number of a list's item stands out from its words, in twentieths of a point. */
+const HANGING = 360;
+
 /** Paragraph properties a container (quote, callout, list item) passes to what it holds. */
 interface Ctx {
   indent: number;
-  border?: { color: string };
+  /** The bar beside a quote or a callout, and the indent of what it stands beside. */
+  border?: { color: string; at: number };
   fill?: string;
   /** The list paragraph numbering for the next paragraph only. */
   numbering?: { reference: string; level: number; instance: number };
@@ -734,7 +738,7 @@ class DocxWriter {
         return this.blocks(node.content ?? [], inner, {
           ...ctx,
           indent: ctx.indent + 360,
-          border: { color: 'C8C8C8' },
+          border: { color: 'C8C8C8', at: ctx.indent + 360 },
         });
       case 'callout': {
         const kind =
@@ -743,7 +747,8 @@ class DocxWriter {
         const c: Ctx = {
           ...ctx,
           indent: ctx.indent + 240,
-          border: { color: kind.color },
+          // In the color of the ground, so that it is only room beside the words.
+          border: { color: kind.fill, at: ctx.indent + 240 },
           fill: kind.fill,
         };
         const label = this.para(
@@ -966,11 +971,15 @@ class DocxWriter {
     if (ctx.numbering) opts.numbering = ctx.numbering;
     // A numbered line keeps the indent of its container (a quote, a callout) as well as its own.
     if (ctx.indent) opts.indent = indentOf(ctx);
-    if (ctx.border)
+    if (ctx.border) {
+      // A list stands further in, and the bar stays where it is. Word has room for 31 points between them.
+      const further = ctx.indent - (ctx.numbering ? HANGING : 0) - ctx.border.at;
+      const space = Math.min(31, 8 + Math.max(0, Math.round(further / 20)));
       opts.border = {
         ...(opts.border as object | undefined),
-        left: { style: BorderStyle.SINGLE, size: 18, color: ctx.border.color, space: 8 },
+        left: { style: BorderStyle.SINGLE, size: 18, color: ctx.border.color, space },
       };
+    }
     if (ctx.align) opts.alignment = ctx.align;
     if (ctx.rtl) opts.bidirectional = true;
     if (ctx.tight && !extra.spacing) opts.spacing = { after: 40 };
@@ -2065,7 +2074,7 @@ function columnsFor(rows: readonly PMNode[], width: number): { widths: number[];
 
 /** Left indent of a paragraph in a container; a numbered one hangs its number as the level does. */
 function indentOf(ctx: Ctx): { left: number; hanging?: number } {
-  return ctx.numbering ? { left: ctx.indent, hanging: 360 } : { left: ctx.indent };
+  return ctx.numbering ? { left: ctx.indent, hanging: HANGING } : { left: ctx.indent };
 }
 
 /** A block that holds no positions inside it: its comment ranges end at its last position. */

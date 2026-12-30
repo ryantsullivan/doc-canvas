@@ -32,6 +32,14 @@ describe('the plain look', () => {
     expect(found(css, /text-transform:\s*uppercase|letter-spacing:\s*[\d.]/)).toEqual([]);
   });
 
+  it('has no stripe at the side of a box', () => {
+    // A quote has its grey bar, and the outline marks where the person is.
+    expect(found(css, /border-(left|inline-start):\s*[2-9]px/).sort()).toEqual([
+      'features/navigation/navigation.css: border-left: 2px solid transparent;',
+      'styles/page.css: border-inline-start: 3px solid var(--color-border-strong);',
+    ]);
+  });
+
   it('has no dots between words', () => {
     // Bullets in text pasted from an office app are read, not shown.
     const dots = found([...pages, ...css], /·/);

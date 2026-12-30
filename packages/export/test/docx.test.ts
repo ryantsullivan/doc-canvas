@@ -621,6 +621,31 @@ describe('exportDocx: second review fixes', () => {
     expect(document).toContain('w:name="_h2"');
   });
 
+  it('keeps the edge of a callout straight beside a list in it', async () => {
+    const doc: PMNode = {
+      type: 'doc',
+      content: [
+        {
+          type: 'callout',
+          attrs: { kind: 'note' },
+          content: [
+            p(text('Before')),
+            { type: 'bulletList', content: [{ type: 'listItem', content: [p(text('One'))] }] },
+          ],
+        },
+      ],
+    };
+    const { document } = await exportParts({ doc });
+    const edges = [...document.matchAll(/<w:pPr>.*?<\/w:pPr>/g)].map(([props]) => {
+      const number = (name: string) => Number(new RegExp(`${name}="(\\d+)"`).exec(props)?.[1] ?? 0);
+      // In the color of the ground: a callout has no stripe.
+      expect(props).toMatch(/<w:left[^>]*w:color="EEF3FC"/);
+      return number('w:left') - number('w:hanging') - 20 * number('w:space');
+    });
+    expect(edges).toHaveLength(3);
+    expect(new Set(edges).size).toBe(1);
+  });
+
   it('numbers a list item once when it starts with a callout, details or a table', async () => {
     const item = (...content: PMNode[]): PMNode => ({ type: 'listItem', content });
     const doc: PMNode = {
