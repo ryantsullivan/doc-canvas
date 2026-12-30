@@ -111,7 +111,7 @@ describe('chartToSvg', () => {
         expect(m.row).toBe(String(i));
         expect(m.series).toBe('revenue');
         expect(Number(m.value)).toBe(q3.rows[i]!.revenue);
-        expect(m.title.startsWith(`${q3.rows[i]!.month} · revenue: `)).toBe(true);
+        expect(m.title.startsWith(`${q3.rows[i]!.month}, revenue: `)).toBe(true);
       });
     }
   });

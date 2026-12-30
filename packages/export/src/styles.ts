@@ -108,8 +108,8 @@ ol > .dc-task-plain { list-style: decimal; }
 .dc-code { background: var(--code-bg); border-radius: 8px; padding: .9em 1.1em; overflow-x: auto;
   font: 14px/1.55 var(--mono); }
 .dc-code code { background: none; padding: 0; font: inherit; }
-.dc-code[data-lang]::before { content: attr(data-lang); display: block; font: 600 11px/1 var(--sans);
-  color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .6em; }
+.dc-code[data-lang]::before { content: attr(data-lang); display: block; font: 12px/1 var(--sans);
+  color: var(--muted); margin-bottom: .6em; }
 .dc-raw { color: var(--muted); white-space: pre-wrap; font: 14px/1.55 var(--mono); }
 .dc-doc hr { border: 0; border-top: 1px solid var(--line); margin: 2.2em 0; }
 .dc-table { overflow-x: auto; }

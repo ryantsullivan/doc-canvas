@@ -50,7 +50,6 @@ test('version history: view an earlier version and restore it (W5)', async ({ pa
   await expect(page.locator('#dc-live')).toContainText('Restored the version from');
   // The doc as it was before the restore is kept as a snapshot.
   await expect(items.nth(1)).toContainText('Before restoring a version');
-  await expect(items.nth(1)).toContainText('Saved by the canvas');
 
   // Escape closes the panel.
   await panel.getByRole('button').first().focus();

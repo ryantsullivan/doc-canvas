@@ -184,7 +184,7 @@ export function valueText(v: number, s: Pick<Series, 'format' | 'compact'>): str
 }
 
 function hoverText(cat: string, series: string, value: string): string {
-  return `${cat} · ${series}: ${value}`;
+  return `${cat}, ${series}: ${value}`;
 }
 
 // ---------------------------------------------------------------------------------------------

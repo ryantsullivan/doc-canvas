@@ -48,7 +48,7 @@ export function Workspace() {
     if (needsMath) void readyForMath().then(() => setMathReady(true));
   }, [needsMath]);
   useEffect(() => {
-    document.title = 'Documents · doc-canvas';
+    document.title = 'Documents';
   }, []);
 
   const changed = async <T,>(change: Promise<T>): Promise<T> => {

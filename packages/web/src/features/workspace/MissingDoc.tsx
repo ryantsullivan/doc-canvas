@@ -16,7 +16,7 @@ export function MissingDoc({
   onMade: () => void;
 }) {
   useEffect(() => {
-    document.title = `${problem ? 'Document not opened' : 'Document not found'} · doc-canvas`;
+    document.title = problem ? 'Document not opened' : 'Document not found';
   }, [problem]);
   return (
     <main className="dc-workspace dc-missing">

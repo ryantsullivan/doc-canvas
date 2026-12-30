@@ -2,10 +2,10 @@ import { forwardRef, useState, type CSSProperties } from 'react';
 import {
   Check,
   Copy,
+  MessageSquare,
   MoreHorizontal,
   PencilLine,
   RotateCcw,
-  Sparkles,
   Trash2,
 } from '@canvas/design/icons';
 import { picture } from '../menus/icons';
@@ -133,6 +133,10 @@ export const ThreadCard = forwardRef<HTMLElement, Props>(function ThreadCard(
   const hearing = useClaudeHearing();
   const resolved = thread.status === 'resolved';
   const first = thread.comments[0];
+  // In the middle of a sentence.
+  const talked = whoTalked(
+    thread.comments.map((c) => (isMine(c.author) ? 'you' : nameOf(c.author))),
+  );
   // Such as a footnote's number, which has no letters of its own.
   const quote = whereOf(thread) ?? thread.anchor.quote.replaceAll(OBJECT_CHAR, '');
   const collapsed = resolved && !active && !composing;
@@ -211,7 +215,7 @@ export const ThreadCard = forwardRef<HTMLElement, Props>(function ThreadCard(
     label: 'Comment actions',
     sections: [
       [
-        ...(canSend ? [{ label: 'Send to the AI', icon: picture(Sparkles), run: send }] : []),
+        ...(canSend ? [{ label: 'Send to the AI', icon: picture(MessageSquare), run: send }] : []),
         resolved
           ? { label: 'Reopen', icon: picture(RotateCcw), run: reopen }
           : { label: 'Resolve', icon: picture(Check), run: resolve },
@@ -274,8 +278,7 @@ export const ThreadCard = forwardRef<HTMLElement, Props>(function ThreadCard(
 
       {collapsed && first ? (
         <ResolvedSummary onExpand={onActivate} onReopen={reopen}>
-          Resolved · {whoTalked(thread.comments.map((c) => nameOf(c.author)))} · “
-          {truncate(first.body, 32)}”
+          Resolved, with {talked}: “{truncate(first.body, 32)}”
         </ResolvedSummary>
       ) : composing && first ? (
         <Composer
@@ -335,7 +338,6 @@ export const ThreadCard = forwardRef<HTMLElement, Props>(function ThreadCard(
           </CommentList>
           {(active || detached) && canSend && (
             <Button size="sm" variant="ghost" className="dc-send-to-claude" onClick={send}>
-              <Sparkles size={14} aria-hidden="true" />
               Send to the AI
             </Button>
           )}
@@ -396,7 +398,7 @@ function CommentHeader({
       time={
         <>
           {when(comment.createdAt)}
-          {comment.editedAt && ' · edited'}
+          {comment.editedAt && ', edited'}
         </>
       }
       actions={

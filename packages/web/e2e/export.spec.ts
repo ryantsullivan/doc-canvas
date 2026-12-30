@@ -104,11 +104,11 @@ test('lists what the checks found and can download anyway', async ({ page }) => 
     `e2e/c-${Date.now()}.md`,
   );
   await runCommand(page, 'export.downloadWord');
-  const dialog = page.getByRole('dialog', { name: 'Fix these before sharing?' });
+  const dialog = page.getByRole('dialog', { name: 'Fix this before sharing?' });
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('The checks found a problem in this document.');
+  await expect(dialog).toContainText('Anyone who gets the Word file would see it.');
   await expect(dialog.getByRole('listitem')).toContainText('a file on this computer');
-  await dialog.getByRole('button', { name: 'Fix them first' }).click();
+  await dialog.getByRole('button', { name: 'Fix it first' }).click();
   await expect(dialog).toBeHidden();
 
   await runCommand(page, 'export.downloadWord');

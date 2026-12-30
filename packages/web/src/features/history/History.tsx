@@ -139,7 +139,6 @@ export function HistoryPanel() {
               onClick={() => historyUi.set({ viewing: null })}
             >
               <span className="dc-history-when">Current version</span>
-              <span className="dc-history-what">What everyone sees now</span>
             </button>
           </li>
           {versions.map((v) => (
@@ -153,9 +152,9 @@ export function HistoryPanel() {
               >
                 <span className="dc-history-when">{formatWhen(v.date)}</span>
                 <span className="dc-history-what">{v.message}</span>
-                <span className="dc-history-who">
-                  {v.kind === 'git' ? `Commit by ${v.author}` : 'Saved by the canvas'}
-                </span>
+                {v.kind === 'git' && (
+                  <span className="dc-history-who">{`Commit by ${v.author}`}</span>
+                )}
               </button>
             </li>
           ))}

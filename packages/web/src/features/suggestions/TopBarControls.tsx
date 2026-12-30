@@ -46,7 +46,7 @@ const MODES: Record<ClaudeMode, { title: string; detail: string }> = {
   auto: {
     title: 'Auto',
     detail:
-      'The AI writes directly in an empty document, in a draft of its own until you edit it or comment on it, and in new sections of a draft. Otherwise it suggests.',
+      'The AI writes drafts and new sections itself. Once you have edited or commented, it suggests.',
   },
   suggest: {
     title: 'Always suggest',
@@ -54,7 +54,7 @@ const MODES: Record<ClaudeMode, { title: string; detail: string }> = {
   },
   direct: {
     title: 'Edit directly',
-    detail: 'The AI changes the document at once. You can still undo each change.',
+    detail: 'The AI changes the document at once.',
   },
 };
 const SAYS = {

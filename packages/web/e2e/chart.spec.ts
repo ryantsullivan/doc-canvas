@@ -11,9 +11,9 @@ test('an inline chart is drawn in the page and shows values on hover (R5)', asyn
   await expect(svg).toBeVisible();
   await expect(svg).toHaveAttribute('aria-label', 'Revenue by quarter');
   const bar = svg.locator('[data-anchor="bar-Q2-revenue"]');
-  await expect(bar).toHaveAttribute('aria-label', 'Q2 · revenue: $12');
+  await expect(bar).toHaveAttribute('aria-label', 'Q2, revenue: $12');
   await bar.hover();
-  await expect(page.locator('.dc-chart-tip')).toHaveText('Q2 · revenue: $12');
+  await expect(page.locator('.dc-chart-tip')).toHaveText('Q2, revenue: $12');
   // The browser's own tooltip would repeat it.
   await expect(bar.locator('title')).toHaveCount(0);
   await page.locator('.dc-prose h1').hover();

@@ -22,7 +22,6 @@
   color: var(--color-text-muted);
   font-size: var(--size-xs);
   font-weight: 600;
-  letter-spacing: 0.01em;
 }
 
 .dc-input {
@@ -383,7 +382,6 @@
   font-family: var(--font-sans);
   font-size: var(--size-sm);
   font-weight: 600;
-  letter-spacing: 0.02em;
   user-select: none;
 }
 .dc-prose > .dc-notes-heading + * {
@@ -684,19 +682,6 @@
   font-family: var(--font-sans);
   font-size: var(--size-sm);
 }
-.dc-spinner {
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--color-border-strong);
-  border-top-color: var(--color-accent);
-  border-radius: var(--radius-full);
-  animation: dc-spin 900ms linear infinite;
-}
-@keyframes dc-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 
 /* ---------- Lists ---------- */
 
@@ -787,7 +772,6 @@
   color: var(--color-text-muted);
   font-size: var(--size-xs);
   font-weight: 600;
-  letter-spacing: 0.02em;
 }
 .dc-card-title {
   color: var(--color-text);

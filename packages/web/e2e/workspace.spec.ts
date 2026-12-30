@@ -17,7 +17,7 @@ test('home shows each doc with a picture, its words and when it changed, and sea
   });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Documents' })).toBeVisible();
-  await expect(page).toHaveTitle('Documents · doc-canvas');
+  await expect(page).toHaveTitle('Documents');
   const file = card(page, `Roadmap ${n}`);
   await expect(file).toContainText(/5 words, changed (just now|.* ago)/);
   await expect(file).toContainText(`ws-${n}/roadmap.md`);

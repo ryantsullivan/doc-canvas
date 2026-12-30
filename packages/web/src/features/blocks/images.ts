@@ -26,12 +26,9 @@ function placeholderWidget(p: Placeholder): HTMLElement {
   el.className = 'dc-image-uploading';
   el.setAttribute('role', 'status');
   el.contentEditable = 'false';
-  const spinner = document.createElement('span');
-  spinner.className = 'dc-spinner';
-  spinner.setAttribute('aria-hidden', 'true');
   const text = document.createElement('span');
   text.textContent = `Adding ${p.name}…`;
-  el.append(spinner, text);
+  el.append(text);
   return el;
 }
 

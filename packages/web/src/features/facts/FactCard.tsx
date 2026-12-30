@@ -4,6 +4,7 @@ import { BubbleMenu } from '@tiptap/react/menus';
 import type { Editor } from '@tiptap/core';
 import type { EditorState } from '@tiptap/pm/state';
 import { Button } from '@canvas/design';
+import { Sparkles } from '@canvas/design/icons';
 import { ROUTES } from '@doc-canvas/core';
 import { useSession } from '../../editor/Editor';
 import { announce } from '../../lib/announce';
@@ -176,6 +177,7 @@ function Card({ editor, fact }: { editor: Editor; fact: PlacedFact }) {
           )}
           {(state === 'none' || state === 'changed') && (
             <Button size="sm" variant="ghost" onClick={ask}>
+              <Sparkles size={14} aria-hidden="true" className="dc-clay" />
               Ask AI
             </Button>
           )}

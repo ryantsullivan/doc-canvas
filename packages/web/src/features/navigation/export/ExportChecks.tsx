@@ -21,17 +21,18 @@ export function ExportChecksDialog() {
     if (exportChecksStore.get().path !== session.path) close();
     return close;
   }, [session]);
+  const isOne = blockers.length === 1;
   const what = format === 'docx' ? 'Word file' : 'review copy';
   return (
     <Dialog.Root open={open} onOpenChange={(o) => !o && close()}>
       <Dialog.Portal>
         <Dialog.Overlay className="dc-switcher-overlay" />
         <Dialog.Content className="dc-switcher dc-export-checks">
-          <Dialog.Title className="dc-export-checks-title">Fix these before sharing?</Dialog.Title>
+          <Dialog.Title className="dc-export-checks-title">
+            {isOne ? 'Fix this before sharing?' : 'Fix these before sharing?'}
+          </Dialog.Title>
           <Dialog.Description className="dc-export-checks-lead">
-            The checks found {blockers.length === 1 ? 'a problem' : `${blockers.length} problems`}{' '}
-            in this document. Anyone who gets the {what} would see{' '}
-            {blockers.length === 1 ? 'it' : 'them'}.
+            Anyone who gets the {what} would see {isOne ? 'it' : 'them'}.
           </Dialog.Description>
           <ul className="dc-export-checks-list">
             {blockers.map((b, i) => (
@@ -42,9 +43,6 @@ export function ExportChecksDialog() {
             ))}
           </ul>
           <div className="dc-export-checks-actions">
-            <Dialog.Close asChild>
-              <Button variant="primary">Fix them first</Button>
-            </Dialog.Close>
             <Button
               variant="ghost"
               onClick={() => {
@@ -54,6 +52,11 @@ export function ExportChecksDialog() {
             >
               Download anyway
             </Button>
+            <Dialog.Close asChild>
+              <Button variant="primary" autoFocus>
+                {isOne ? 'Fix it first' : 'Fix them first'}
+              </Button>
+            </Dialog.Close>
           </div>
         </Dialog.Content>
       </Dialog.Portal>

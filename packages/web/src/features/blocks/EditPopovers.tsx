@@ -1,12 +1,4 @@
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Popover } from 'radix-ui';
 import type { Editor } from '@tiptap/core';
 import type { Transaction } from '@tiptap/pm/state';
@@ -208,7 +200,6 @@ export function AltEditor() {
   const { pos, close } = useTarget(editor, 'alt', ['image']);
   const [value, setValue] = useState('');
   const id = useId();
-  const hint = useMemo(() => `${id}-hint`, [id]);
 
   useEffect(() => {
     if (pos === null || !editor) return;
@@ -249,8 +240,7 @@ export function AltEditor() {
         className="dc-input"
         value={value}
         autoFocus
-        aria-describedby={hint}
-        placeholder="What the image shows"
+        placeholder="What the image shows, for people who cannot see it"
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' && !e.altKey) {
@@ -259,9 +249,6 @@ export function AltEditor() {
           }
         }}
       />
-      <p className="dc-popover-hint" id={hint}>
-        Describe the image for people who cannot see it.
-      </p>
       <div className="dc-popover-actions">
         <Button size="sm" variant="ghost" onClick={close}>
           Cancel
