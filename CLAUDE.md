@@ -43,7 +43,7 @@ stdio MCP server and the web canvas on 127.0.0.1; every document stays a plain M
   written anew for a change that is meant. In `engine/`, run `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`
   and `cargo test` before pushing. After a change to the schema, run
   `pnpm vitest run packages/core/test/engine-schema.test.ts --update`.
-- GitHub's minutes cost money. Test here first, and add the label `ready to merge` only when nothing is left to
+- The checks on GitHub take a while. Test here first, and add the label `ready to merge` only when nothing is left to
   push: it runs the slow checks. Merge when `Everything has passed` is green (`docs/ENGINE.md`).
 - When a PR completes a line of `docs/PARITY.md`, tick it in the same PR.
 - Write user-facing copy in plain, calm sentences; no exclamation marks in the UI.

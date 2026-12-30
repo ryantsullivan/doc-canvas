@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // @ts-check
 /**
- * Decides which checks a run on GitHub needs, since its minutes cost money. A check that passed leaves an
- * artifact named after a hash of the files it depends on. While those files stay the same it is not run again,
+ * Decides which checks a run on GitHub needs, so that nobody waits for one that says nothing new. A check that
+ * passed leaves an artifact named after a hash of the files it depends on. While those files stay the same it is not run again,
  * neither in the pull request nor on main after the merge. The slow checks wait until a pull request has the
  * label `ready to merge`, and the last check fails until all of them have passed.
  *

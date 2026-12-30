@@ -1,7 +1,7 @@
 name: CI
 
-# Minutes cost money. A push to a pull request runs the quick checks. The slow ones run when it has the label
-# `ready to merge`, and never twice for the same files: main takes over what passed in the pull request.
+# A push to a pull request runs the quick checks, for an answer in minutes. The slow ones run when it has the
+# label `ready to merge`, and never twice for the same files: main takes over what passed in the pull request.
 # `scripts/ci-plan.mjs` decides.
 on:
   pull_request:
@@ -224,7 +224,7 @@ jobs:
           rustup target add x86_64-unknown-linux-musl
           cargo build --locked --release --target x86_64-unknown-linux-musl -p doc-canvas --manifest-path engine/Cargo.toml
           file "$PROGRAM" | tee /dev/stderr | grep -q static
-      # Made here, since a minute on Windows costs twice as much. It needs nothing but Windows.
+      # Made here, where it builds faster. It needs nothing but Windows.
       - name: Program for Windows
         run: |
           sudo apt-get install --yes --no-install-recommends gcc-mingw-w64-x86-64
