@@ -6,13 +6,13 @@
   "hero": "canvas",
   "highlights": [
     {
-      "title": "You approve every edit",
+      "title": "Accept or reject each edit",
       "text": "The AI's changes show in the text, each with its reason. Accept or reject them one at a time.",
       "picture": "suggestion",
       "feature": "Work with AI on the same documents"
     },
     {
-      "title": "Diagrams you can correct",
+      "title": "Diagrams you can edit",
       "text": "Ask for a drawing, then double-click a label to change it.",
       "picture": "diagram",
       "feature": "Diagrams you can correct yourself"
@@ -26,7 +26,7 @@
   ],
   "guide": [
     {
-      "title": "Side by side",
+      "title": "Work with the AI",
       "features": {
         "Work with AI on the same documents": {
           "text": "You write in the same document at the same time. Once it has content, the AI's edits arrive as suggestions.",
