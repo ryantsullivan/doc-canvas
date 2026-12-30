@@ -10,7 +10,7 @@ export const EXPORT_CSS = String.raw`
   --accent: #2b5a87; --accent-text: #ffffff; --link: #1f5fa8; --edge: #858078;
   --mark: #fbe7a6; --comment: #fbeab0; --comment-active: #f5d66b;
   --ins: #dcefdc; --ins-text: #1d5b26; --del: #f7dcdc; --del-text: #8a2323;
-  --note: #2f6fb0; --tip: #2f7d4a; --important: #7a4bb3; --warning: #855300; --caution: #b3372f;
+  --note: #2b69a8; --tip: #2f7d4a; --important: #7a4bb3; --warning: #855300; --caution: #b3372f;
   --code-bg: #f3f1ed; --focus: #1f5fa8;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
