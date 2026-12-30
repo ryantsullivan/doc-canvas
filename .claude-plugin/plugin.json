@@ -1,0 +1,24 @@
+{
+  "name": "doc-canvas",
+  "displayName": "doc-canvas",
+  "version": "0.3.2",
+  "description": "Write documents with AI in a live canvas. Its edits arrive as suggestions, comments reach your Claude Code session, and every doc stays a plain Markdown file in the repo.",
+  "author": {
+    "name": "ryantsullivan",
+    "url": "https://github.com/ryantsullivan"
+  },
+  "repository": "https://github.com/ryantsullivan/doc-canvas",
+  "license": "MIT",
+  "keywords": [
+    "documents",
+    "markdown",
+    "editor",
+    "co-writing",
+    "review",
+    "diagrams"
+  ],
+  "icon": "./assets/icon.png",
+  "network": {
+    "hosts": []
+  }
+}

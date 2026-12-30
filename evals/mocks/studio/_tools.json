@@ -1,0 +1,756 @@
+{
+  "tools": [
+    {
+      "name": "open_doc",
+      "description": "Open a Markdown doc in the canvas and return its link, for the person. Creates it when it does not exist, blank or from a template.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The doc, such as docs/prd.md."
+          },
+          "template": {
+            "description": "Template name for a new doc (memo, meeting-notes, project-plan, prd, design-doc, adr, runbook, or a team template). Leave out for blank.",
+            "type": "string"
+          }
+        },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "list_docs",
+      "description": "List the docs in the repo with title, review state, open comments and suggestions; with `everything`, the files of every kind.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "everything": {
+            "description": "Also decks, workbooks, designs, boards and clips, each with its link and what waits for the person.",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "search_docs",
+      "description": "Find text across every doc in the repo. Words match in any order on one line, ignoring case.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "read_doc",
+      "description": "Read a doc. The default outline gives headings and block ids (a long doc lists its blocks in runs of ids); then read only what you need with range: [ids] or a run as \"first..last\", or range: \"all\" for a short doc or a whole-doc task. Blocks come as Markdown with <!-- bid:… --> markers, followed by open suggestions and comments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The doc, such as docs/prd.md."
+          },
+          "range": {
+            "description": "\"outline\" (default), \"all\", or a list of block ids and first..last runs.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["outline", "all"]
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "get_selection",
+      "description": "What the person has selected in the canvas, or where their cursor is. Call it when they say \"this\", \"here\" or \"the selected part\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "write_section",
+      "description": "Draft one section, a heading and its body in Markdown, streamed into the page so the person can read along. A new heading goes after `after` or at the end. An existing one is filled in when it is empty and revised when it is not, as a suggestion once the doc has content. While the doc is only your own draft, changes apply directly.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The doc, such as docs/prd.md."
+          },
+          "heading": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The heading text, without #."
+          },
+          "markdown": {
+            "type": "string",
+            "description": "The section body in Markdown, without the heading."
+          },
+          "after": {
+            "description": "Block id to write after, or \"end\".",
+            "type": "string"
+          },
+          "level": {
+            "description": "Heading level for a new section; defaults to the level around it.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "One plain line, shown beside the suggestion. Needed whenever the edit becomes one."
+          },
+          "mode": {
+            "description": "Leave out, or \"suggest\" to suggest in any case. \"direct\" only when the person asked for it.",
+            "type": "string",
+            "enum": ["suggest", "direct"]
+          }
+        },
+        "required": ["path", "heading", "markdown"]
+      }
+    },
+    {
+      "name": "propose_edit",
+      "description": "Change existing text: an exact quote (find) within one paragraph, or whole blocks (blockId) rewritten as Markdown. It becomes the smallest word-level edit, and a suggestion with your reason once the doc has content, but a direct edit while the doc is only your own draft. An empty replace deletes. To join or split paragraphs, give their ids and the new paragraphs; comments stay on their words. Your own open suggestion can be edited too: quote the words it proposes, or give the block's id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The doc, such as docs/prd.md."
+          },
+          "find": {
+            "description": "The smallest exact quote that is unique in the doc.",
+            "type": "string"
+          },
+          "blockId": {
+            "description": "One block id, or adjacent ids, to rewrite.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "replace": {
+            "type": "string",
+            "description": "The new text: inline Markdown for find, block Markdown for blockId."
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "One plain line, shown beside the suggestion."
+          },
+          "mode": {
+            "description": "Leave out, or \"suggest\" to suggest in any case. \"direct\" only when the person asked for it.",
+            "type": "string",
+            "enum": ["suggest", "direct"]
+          }
+        },
+        "required": ["path", "replace", "reason"]
+      }
+    },
+    {
+      "name": "reshape",
+      "description": "Suggest a new version of a whole doc in one go, such as one cut to two pages or put in another order. The person reads it clean or with its changes, and takes it whole or section by section; comments stay with their words. Read the doc first. In draft, a block that stays as it is needs no text: put its id on a line of its own, `[b1a2b3c4d]`, or `[first..last]` for a run, also in another place than now. What you leave out goes. A new draft takes the place of your open suggestions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "draft": {
+            "type": "string",
+            "description": "The doc from its first block to its last: Markdown, and lines with the ids of blocks to keep."
+          },
+          "reason": {
+            "type": "string",
+            "description": "One plain line for the margin, such as \"Cut to two pages\"."
+          },
+          "mode": {
+            "description": "Leave out, or \"suggest\" to suggest in any case. \"direct\" only when the person asked for it.",
+            "type": "string",
+            "enum": ["suggest", "direct"]
+          }
+        },
+        "required": ["path", "draft", "reason"]
+      }
+    },
+    {
+      "name": "move_blocks",
+      "description": "Move adjacent blocks, or with a heading's id its whole section, to another place in the doc. Their comments go along. Use it rather than deleting and writing again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "blockId": {
+            "description": "One block id, or adjacent ids, to move.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "after": {
+            "type": "string",
+            "description": "Block id to put them after (for a heading, after its section), \"start\" or \"end\"."
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "One plain line, shown beside the suggestion. Needed whenever the edit becomes one."
+          },
+          "mode": {
+            "description": "Leave out, or \"suggest\" to suggest in any case. \"direct\" only when the person asked for it.",
+            "type": "string",
+            "enum": ["suggest", "direct"]
+          }
+        },
+        "required": ["path", "blockId", "after"]
+      }
+    },
+    {
+      "name": "take_back",
+      "description": "Undo your own last change to a doc, or withdraw one open suggestion of yours by its id. What the person wrote stays.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "suggestionId": {
+            "type": "string"
+          }
+        },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "add_block",
+      "description": "Add a table, callout, code, math, list, quote, chart or embed. For most kinds give markdown, the block as it reads in the file (a callout is > [!NOTE]). A chart takes rows or src, with chartType, x and y; its numbers come from the data, never typed into a drawing. Its title says the finding and subtitle what is measured; highlight, notes, lines and zones point out what it shows: with two series, highlight the one it is about. Afterwards, call look. An embed takes html or an https src, or canvas, src and view for a live part of another canvas's file (a slide, a range or a chart, an artboard, a clip, a section): it is drawn again when that file changes, so never copy its numbers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "table",
+              "callout",
+              "code",
+              "math",
+              "list",
+              "quote",
+              "image",
+              "markdown",
+              "chart",
+              "embed"
+            ]
+          },
+          "after": {
+            "description": "Block id to add after, or \"end\" (default).",
+            "type": "string"
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "rows": {
+            "description": "Chart data as CSV with a header row.",
+            "type": "string"
+          },
+          "src": {
+            "description": "Chart: a CSV in the repo. Embed: an https address, or with canvas a file in the repo.",
+            "type": "string"
+          },
+          "canvas": {
+            "description": "Embed: the canvas of the file that src names.",
+            "type": "string",
+            "enum": ["deck", "sheet", "design", "motion", "doc"]
+          },
+          "view": {
+            "description": "Embed with canvas: a slide id, a range such as Costs!A1:D9 or chart:<id>, an artboard id, a version of a clip such as v2 (a clip needs one), or the slug of a heading. Defaults to the first.",
+            "type": "string"
+          },
+          "chartType": {
+            "type": "string",
+            "enum": ["bar", "line", "area", "scatter", "pie", "stacked-bar"]
+          },
+          "x": {
+            "description": "Chart: the column for the x axis.",
+            "type": "string"
+          },
+          "y": {
+            "description": "Chart: the column or columns to plot.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "description": "Chart: what is measured, for whom and when.",
+            "type": "string"
+          },
+          "highlight": {
+            "description": "Chart: the categories or value columns it is about, such as Jun | Jul. The rest turns grey.",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Chart: a few words about a category, such as Jun: Test 1 | Jul: Test 2.",
+            "type": "string"
+          },
+          "lines": {
+            "description": "Chart: values to compare with, as named dashed lines, such as 20%: Target | 34%: Last year.",
+            "type": "string"
+          },
+          "zones": {
+            "description": "Chart: parts to shade, with | between them: values, such as bad below 60: Too cold or good above 90: Goal met, categories, such as Jun to Aug: Trial, or the gap between two lines by their columns, such as Harbor to Hill Street: 40% less. bad is red and good is green; leave them out for a plain shade.",
+            "type": "string"
+          },
+          "html": {
+            "description": "Embed: a self-contained page, shown in a sandboxed frame.",
+            "type": "string"
+          },
+          "height": {
+            "description": "Embed: its height.",
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "One plain line, shown beside the suggestion. Needed whenever the edit becomes one."
+          },
+          "mode": {
+            "description": "Leave out, or \"suggest\" to suggest in any case. \"direct\" only when the person asked for it.",
+            "type": "string",
+            "enum": ["suggest", "direct"]
+          }
+        },
+        "required": ["path", "kind"]
+      }
+    },
+    {
+      "name": "draw",
+      "description": "Draw a diagram as a small React module that returns SVG. An id the doc already has redraws that diagram. The module imports only react and @doc-canvas/diagram/kit, declares its width, uses design tokens for colour, and gives every word a label id so the person can edit it in place. Numbers go in `export const data` as CSV and come in as the prop `rows`: any kind of chart can be drawn from them, and the person can edit them as a table. The kit has whole layouts (Strips, Flow, Architecture, Tree, Quadrant, Pillars, Roadmap, Timeline, Funnel) and parts (Frame, Heading, Marks, Pin, Span, Group, Box, Arrow, Label, Dot): read visuals.md of the doc-canvas skill for their props before the first drawing. A module that does not build changes nothing and comes back with the problems by line. Afterwards, call look.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "The diagram id: lower-case letters, digits and dashes, such as signup-flow."
+          },
+          "module": {
+            "type": "string",
+            "description": "The module source (JSX)."
+          },
+          "alt": {
+            "description": "What the diagram shows, in one sentence, for screen readers and the git host.",
+            "type": "string",
+            "maxLength": 300
+          },
+          "after": {
+            "description": "Block id to add after, or \"end\" (default).",
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "One plain line, shown beside the suggestion. Needed whenever the edit becomes one."
+          },
+          "mode": {
+            "description": "Leave out, or \"suggest\" to suggest in any case. \"direct\" only when the person asked for it.",
+            "type": "string",
+            "enum": ["suggest", "direct"]
+          }
+        },
+        "required": ["path", "id", "module"]
+      }
+    },
+    {
+      "name": "edit_drawing",
+      "description": "Change a diagram by replacing one exact passage of its module (read it with read_doc and the diagram's block id). Use it to fix what look showed, such as a label that runs over its box; redraw with draw only when most of it changes. A drawing that you suggested and that is still open changes in place.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "description": "The diagram id."
+          },
+          "find": {
+            "type": "string",
+            "description": "An exact passage of the module, found once."
+          },
+          "replace": {
+            "type": "string",
+            "description": "What replaces it."
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "One plain line, shown beside the suggestion. Needed whenever the edit becomes one."
+          },
+          "mode": {
+            "description": "Leave out, or \"suggest\" to suggest in any case. \"direct\" only when the person asked for it.",
+            "type": "string",
+            "enum": ["suggest", "direct"]
+          }
+        },
+        "required": ["path", "id", "find", "replace"]
+      }
+    },
+    {
+      "name": "look",
+      "description": "See the page as pictures, the way a reader sees it: what stands where, how large, and how much text comes before the first picture. Up to three pages at a time, each what a printed A4 page holds, with how full it is. With blockId, one diagram or chart, larger: check for labels that overflow, arrows that cross text and boxes that collide before the person looks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "blockId": {
+            "type": "string",
+            "description": "A diagram or chart, by its id from read_doc."
+          },
+          "page": {
+            "description": "The first page to see. Defaults to 1.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "theme": {
+            "description": "Defaults to light.",
+            "type": "string",
+            "enum": ["light", "dark"]
+          }
+        },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "check",
+      "description": "Check a doc before it is exported or shared: broken links and anchors, images and diagrams without alt text, open suggestions and comments, and secrets or local paths (shown redacted). Blockers are the person's to decide on; offer to fix what you can.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "export",
+      "description": "Export a doc to Word (docx) or to one offline HTML file (html), in its <name>.canvas/exports folder, which git ignores. Reviewers open the HTML in a browser to read and comment, or print it as a PDF; the review they download comes back with import_review, and so does a changed Word file. Runs check first: blockers stop the export until the person says to go ahead (anyway: true). Open comments are included. Tell the person where the file is.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["docx", "html"]
+          },
+          "suggestions": {
+            "description": "'original' leaves open ones out (the default for docx), 'accepted' applies them, 'tracked' marks them (the default for html).",
+            "type": "string",
+            "enum": ["original", "accepted", "tracked"]
+          },
+          "anyway": {
+            "description": "Export past blockers. Only after the person says so.",
+            "type": "boolean"
+          }
+        },
+        "required": ["path", "format"]
+      }
+    },
+    {
+      "name": "import_review",
+      "description": "Bring a review back: the <name>.review.json that the HTML review copy saves, or an exported Word file that was changed in Word. Adds new comments and replies, and applies threads they resolved or reopened; tracked changes in Word become suggestions under their author's name. A second import adds nothing. Then read get_feedback and answer what is for you.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The review file or .docx, as a path in the repo."
+          }
+        },
+        "required": ["path", "file"]
+      }
+    },
+    {
+      "name": "cite",
+      "description": "Record the sources of figures, dates, names and other facts in a doc, all in one call once it is drafted. They stay out of the text and of exports: the person sees a quiet mark, and the fact is flagged when its source changes. Leave source out for a fact that you have none for. A fact is forgotten when its words change; cite it again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "facts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "find": {
+                  "type": "string",
+                  "description": "The exact words of the fact, as short as is unique, such as \"2.4% of carts\"."
+                },
+                "source": {
+                  "type": "string",
+                  "description": "A file in the repo with its line or lines (data/visits.csv:4-6), a web address, a comment's id, or who said it, such as \"the brief\"."
+                },
+                "words": {
+                  "type": "string",
+                  "description": "What the source says, exactly. A file with a line does not need it."
+                }
+              },
+              "required": ["find"]
+            }
+          }
+        },
+        "required": ["path", "facts"]
+      }
+    },
+    {
+      "name": "offer_rule",
+      "description": "Ask the person, on the page, whether you should write by a rule in every doc of this repo. Use it when suggestions they rejected, or what they tell you, share a preference that holds beyond one passage. Offer few. If they agree it goes into writing-style.md, which open_doc gives you; never add rules to that file yourself.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The doc that the person has open."
+          },
+          "rule": {
+            "type": "string",
+            "description": "One plain sentence, such as \"Write about, not approximately.\""
+          },
+          "why": {
+            "type": "string",
+            "description": "Where it comes from, said to the person, such as \"You rejected this three times.\""
+          }
+        },
+        "required": ["path", "rule", "why"]
+      }
+    },
+    {
+      "name": "comment",
+      "description": "Leave a comment on a passage: for a fact, number, owner or date you do not have, or a question for the person. Anchor it with an exact quote (find) or a block id: a drawing, a chart, a picture or code is commented on as a whole.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "find": {
+            "type": "string"
+          },
+          "blockId": {
+            "type": "string",
+            "description": "A block id from read_doc."
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["path", "body"]
+      }
+    },
+    {
+      "name": "get_feedback",
+      "description": "Comments and Ask AI requests waiting on you, in one doc or across the repo. Handle each, then answer in its thread with reply.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "await_requests",
+      "description": "Wait until the person leaves a comment or Ask AI request for you, or until the timeout. Rarely needed: once a doc is open, the plugin listens in the background and wakes you. For /doc-canvas:watch, where hooks are turned off.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "timeoutSec": {
+            "description": "Seconds to wait; default 60.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "reply",
+      "description": "Answer in a comment thread: say what you changed, or why you did not.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["path", "threadId", "body"]
+      }
+    },
+    {
+      "name": "resolve",
+      "description": "Resolve a comment thread. Only when the person asked you to, or the thread was your own note and it is done; a reviewer's thread is theirs to close.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": ["path", "threadId"]
+      }
+    },
+    {
+      "name": "settle",
+      "description": "Accept or reject open suggestions: the ids given, every one by an author (\"claude\" or a person's name), or all. Only when the person asks you to in this session, in so many words.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": ["accept", "reject"]
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "author": {
+            "type": "string"
+          }
+        },
+        "required": ["path", "action"]
+      }
+    },
+    {
+      "name": "set_claude_mode",
+      "description": "Switch how your edits land in this doc: auto, suggest (always suggestions) or direct. Only when the person asks you to in this session; they normally set it in the canvas.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["auto", "suggest", "direct"],
+            "description": "Leave out, or \"suggest\" to suggest in any case. \"direct\" only when the person asked for it."
+          }
+        },
+        "required": ["path", "mode"]
+      }
+    },
+    {
+      "name": "set_review_state",
+      "description": "Move a doc between draft, in-review and approved, optionally recording a decision in its review log. A status field in the frontmatter is kept in step.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": ["draft", "in-review", "approved"]
+          },
+          "decision": {
+            "description": "A decision to record, such as \"Ship behind a flag in March\".",
+            "type": "string"
+          }
+        },
+        "required": ["path", "state"]
+      }
+    }
+  ]
+}

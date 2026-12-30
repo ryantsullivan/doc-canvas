@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "studio": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/dist/engine/doc-canvas",
+      "env": {
+        "DOC_CANVAS_ROOT": "${CLAUDE_PROJECT_DIR}",
+        "DOC_CANVAS_DATA": "${CLAUDE_PLUGIN_DATA}",
+        "DOC_CANVAS_PLUGIN_ROOT": "${CLAUDE_PLUGIN_ROOT}"
+      }
+    }
+  }
+}
