@@ -7,7 +7,7 @@
 
 use canvas_engine::LiveDoc;
 use canvas_engine::yrs::{Doc, sync::Awareness};
-use doc_live::{Live, changed_passages, passage_title};
+use doc_live::{changed_passages, passage_title};
 use doc_model::Node;
 use serde_json::{Value, json};
 use std::collections::{HashMap, HashSet};
@@ -243,12 +243,9 @@ impl Hand {
         &self,
         document: &str,
         shared: &Arc<LiveDoc>,
-        live: &Live,
         status: Option<&str>,
-        range: Option<(usize, usize)>,
+        at: Option<Value>,
     ) {
-        // Before the lock: a change of the document waits for that lock while it has the document.
-        let at = range.and_then(|(from, to)| live.cursor(from, to));
         let mut all = self.writers.all();
         let Some(writer) = all.get_mut(&self.id) else { return };
         let name = writer.shown_name();

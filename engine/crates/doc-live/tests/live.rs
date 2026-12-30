@@ -596,6 +596,8 @@ fn a_place_in_the_text_stays_there() {
 
     let two = find_quote(&doc, "Two").expect("the text");
     let cursor = live.cursor(two.from, two.to).expect("a cursor");
+    let looked_for = live.cursor_of(|doc| find_quote(doc, "Two").ok().map(|two| (two.from, two.to)));
+    assert_eq!(looked_for.as_ref(), Some(&cursor));
     change(&live, origin::PERSON, "Title", "A longer title", None);
     let doc = live.node().expect("a document");
     let (from, to) = live.selection(&cursor).expect("a selection");

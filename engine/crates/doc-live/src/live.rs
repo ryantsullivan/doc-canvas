@@ -375,9 +375,20 @@ impl Live {
 
     /// A part of the document as the page shows it, for presence: it stays with its text.
     pub fn cursor(&self, from: usize, to: usize) -> Option<Value> {
+        self.cursor_in(&self.doc.transact(), from, to)
+    }
+
+    /// The same for a part that is looked for in the document as it is now. Nobody else can write between
+    /// the two, which would move the part.
+    pub fn cursor_of(&self, find: impl FnOnce(&Node) -> Option<(usize, usize)>) -> Option<Value> {
         let txn = self.doc.transact();
+        let (from, to) = find(&Tree::read(&txn, &self.root).ok()?.doc)?;
+        self.cursor_in(&txn, from, to)
+    }
+
+    fn cursor_in(&self, txn: &impl ReadTxn, from: usize, to: usize) -> Option<Value> {
         let [anchor, head] =
-            [from, to].map(|at| places::place(&txn, self.doc.offset_kind(), &self.root, at));
+            [from, to].map(|at| places::place(txn, self.doc.offset_kind(), &self.root, at));
         Some(json!({ "anchor": anchor?, "head": head? }))
     }
 
