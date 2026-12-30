@@ -164,6 +164,8 @@ page; a point that a sentence makes does not.
 - Plain, calm sentences. Short words over long ones; no hype and no exclamation marks.
 - Headings that tell the story: "Approvals take four days because of manual checks", not
   "Background". A reader who skims only the headings should get the argument.
+- Nothing only for show: no words strung together with dots ("Draft · May · 3 pages"), no small line in capitals
+  over a heading, no "01" and "02" before headings, no emoji as decoration.
 - One idea per paragraph, the point first. Lists for parallel items, tables for comparisons.
 - Say who does what by when. Name the owner and the date, or leave a comment asking for them.
 - Define jargon and acronyms on first use, or replace them.

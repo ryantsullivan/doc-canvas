@@ -12,7 +12,7 @@ test('the title is renamed where it stands, and undo takes it back', async ({ pa
   await page.keyboard.press('Enter');
   // Only the words that differ change, so the rest keeps its formatting.
   await expectMarkdown(page, path, (md) => expect(md).toBe('# Summer **fair** plan\n\nWords.\n'));
-  await expect(page).toHaveTitle('Summer fair plan · doc-canvas');
+  await expect(page).toHaveTitle('Summer fair plan');
   await button(page, 'Undo').click();
   await expect(title(page)).toHaveValue('Spring fair plan');
 

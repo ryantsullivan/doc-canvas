@@ -202,7 +202,7 @@ for (const scheme of ['light', 'dark'] as const) {
     test('the export checks dialog', async ({ page }) => {
       await openDoc(page, '# Share\n\nSee [notes](/Users/someone/notes.md).\n');
       await runCommand(page, 'export.downloadReviewCopy');
-      await expect(page.getByRole('dialog', { name: 'Fix these before sharing?' })).toBeVisible();
+      await expect(page.getByRole('dialog', { name: 'Fix this before sharing?' })).toBeVisible();
       await expectNoViolations(page, 'export checks dialog');
     });
 

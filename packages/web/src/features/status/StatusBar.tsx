@@ -127,8 +127,9 @@ export function StatusBar() {
   const { synced } = useConnection();
   const counts = useCounts(editor);
   const countsView = useCountsView();
-  // They are of the document as it is now.
-  const isEarlier = !!useHistoryUi().viewing;
+  // They are of the document as it is now, which a git conflict hides like an earlier version does.
+  const [conflict] = useDocMeta('conflict', false);
+  const isHidden = !!useHistoryUi().viewing || conflict === true;
   useClaudeEditAnnouncements(editor, session);
 
   useEffect(
@@ -152,7 +153,7 @@ export function StatusBar() {
       <FactsStatus />
       <StatusGroup>
         <FilePath path={session.path} />
-        {synced && counts && !isEarlier && (
+        {synced && counts && !isHidden && (
           <Tooltip
             side="top"
             content={countsView === 'all' ? 'Show the word count only' : 'Show all counts'}

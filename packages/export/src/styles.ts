@@ -10,7 +10,7 @@ export const EXPORT_CSS = String.raw`
   --accent: #2b5a87; --accent-text: #ffffff; --link: #1f5fa8; --edge: #858078;
   --mark: #fbe7a6; --comment: #fbeab0; --comment-active: #f5d66b;
   --ins: #dcefdc; --ins-text: #1d5b26; --del: #f7dcdc; --del-text: #8a2323;
-  --note: #2f6fb0; --tip: #2f7d4a; --important: #7a4bb3; --warning: #855300; --caution: #b3372f;
+  --note: #2b69a8; --tip: #2f7d4a; --important: #7a4bb3; --warning: #855300; --caution: #b3372f;
   --code-bg: #f3f1ed; --focus: #1f5fa8;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
@@ -91,25 +91,25 @@ ol > .dc-task-plain { list-style: decimal; }
 .dc-task > input { position: absolute; inset-inline-start: 0; top: .5em; width: 13px; height: 13px; margin: 0; }
 .dc-done > p { color: var(--muted); }
 .dc-doc blockquote { border-inline-start: 3px solid var(--line); padding-inline-start: 1em; color: var(--muted); }
-.dc-callout { border-left: 3px solid var(--note); background: color-mix(in srgb, var(--note) 8%, transparent);
-  padding: .75em 1em; border-radius: 0 8px 8px 0; margin: 0 0 1.1em; }
+.dc-callout { border: 1px solid transparent; background: color-mix(in srgb, var(--note) 9%, transparent);
+  padding: .75em 1em; border-radius: 8px; margin: 0 0 1.1em; }
 .dc-callout > :last-child { margin-bottom: 0; }
 .dc-callout-label { font: 600 .85rem/1.2 var(--sans);
   color: var(--note); margin: 0 0 .4em !important; }
-.dc-callout-tip { border-color: var(--tip); background: color-mix(in srgb, var(--tip) 8%, transparent); }
+.dc-callout-tip { background: color-mix(in srgb, var(--tip) 9%, transparent); }
 .dc-callout-tip .dc-callout-label { color: var(--tip); }
-.dc-callout-important { border-color: var(--important); background: color-mix(in srgb, var(--important) 8%, transparent); }
+.dc-callout-important { background: color-mix(in srgb, var(--important) 9%, transparent); }
 .dc-callout-important .dc-callout-label { color: var(--important); }
-.dc-callout-warning { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 9%, transparent); }
+.dc-callout-warning { background: color-mix(in srgb, var(--warning) 9%, transparent); }
 .dc-callout-warning .dc-callout-label { color: var(--warning); }
-.dc-callout-caution { border-color: var(--caution); background: color-mix(in srgb, var(--caution) 8%, transparent); }
+.dc-callout-caution { background: color-mix(in srgb, var(--caution) 9%, transparent); }
 .dc-callout-caution .dc-callout-label { color: var(--caution); }
 .dc-doc code { font: .88em/1.5 var(--mono); background: var(--code-bg); padding: .1em .3em; border-radius: 4px; }
 .dc-code { background: var(--code-bg); border-radius: 8px; padding: .9em 1.1em; overflow-x: auto;
   font: 14px/1.55 var(--mono); }
 .dc-code code { background: none; padding: 0; font: inherit; }
-.dc-code[data-lang]::before { content: attr(data-lang); display: block; font: 600 11px/1 var(--sans);
-  color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .6em; }
+.dc-code[data-lang]::before { content: attr(data-lang); display: block; font: 12px/1 var(--sans);
+  color: var(--muted); margin-bottom: .6em; }
 .dc-raw { color: var(--muted); white-space: pre-wrap; font: 14px/1.55 var(--mono); }
 .dc-doc hr { border: 0; border-top: 1px solid var(--line); margin: 2.2em 0; }
 .dc-table { overflow-x: auto; }

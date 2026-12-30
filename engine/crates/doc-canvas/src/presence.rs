@@ -41,16 +41,16 @@ impl<'a> Claude<'a> {
 
     /// Show what Claude does and where, until the answer is dropped.
     pub fn work(self, status: impl Into<String>, range: Option<(usize, usize)>) -> Working<'a> {
+        let place = range.and_then(|(from, to)| self.live.cursor(from, to));
         let working = Working { claude: self, status: status.into() };
-        working.at(range);
+        working.at(place);
         working
     }
 
-    fn show(&self, status: Option<&str>, range: Option<(usize, usize)>) {
+    fn show(&self, status: Option<&str>, place: Option<Value>) {
         if let Some(OneOf { hand, path, shared }) = &self.one_of {
-            return hand.show(path, shared, self.live, status, range);
+            return hand.show(path, shared, status, place);
         }
-        let place = range.and_then(|(from, to)| self.live.cursor(from, to));
         let mut state = json!({
             "user": { "name": "AI", "color": "#c2410c", "kind": "claude" },
             "working": place,
@@ -101,9 +101,9 @@ pub struct Working<'a> {
 }
 
 impl Working<'_> {
-    /// Show the part of the document that Claude is at now.
-    pub fn at(&self, range: Option<(usize, usize)>) {
-        self.claude.show(Some(&self.status), range);
+    /// Show the part of the document that Claude is at now, as [`Live::cursor`] gives it.
+    pub fn at(&self, place: Option<Value>) {
+        self.claude.show(Some(&self.status), place);
     }
 }
 

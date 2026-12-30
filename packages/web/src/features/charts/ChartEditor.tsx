@@ -270,8 +270,7 @@ function ChartForm({
             Numbers
           </p>
           <p className="dc-popover-hint" id={`${id}-hint`}>
-            The first row names the columns, and the first column names what each number is for. You
-            can paste rows from a spreadsheet.
+            The first row names the columns. You can paste rows from a spreadsheet.
           </p>
           <RowsTable
             cells={cells}

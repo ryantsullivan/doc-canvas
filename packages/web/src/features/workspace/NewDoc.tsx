@@ -184,7 +184,7 @@ function NewDocForm({
   };
 
   const options = [
-    { name: 'blank', title: 'Blank', description: 'An empty page.' },
+    { name: 'blank', title: 'Blank', description: '' },
     ...templates.filter((t) => t.name !== 'blank'),
   ];
 

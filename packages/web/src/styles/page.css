@@ -278,9 +278,10 @@
   --callout: var(--color-callout-note);
   margin: 1.2em 0;
   padding: var(--space-3) var(--space-4);
-  border-left: 3px solid var(--callout);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  background: color-mix(in srgb, var(--callout) 7%, var(--color-surface));
+  /* Seen only where the system draws the colors, which takes the tint away. */
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--callout) 9%, var(--color-surface));
 }
 .dc-prose aside[data-kind='tip'] {
   --callout: var(--color-callout-tip);

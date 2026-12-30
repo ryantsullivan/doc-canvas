@@ -44,11 +44,11 @@ export function useTitle(): {
   };
 }
 
-/** The doc's name in the browser tab. */
+/** The doc's name in the browser tab, where the icon says which canvas it is. */
 export function useTabTitle(): void {
   const { title } = useTitle();
   useEffect(() => {
-    document.title = `${title} · doc-canvas`;
+    document.title = title;
   }, [title]);
 }
 

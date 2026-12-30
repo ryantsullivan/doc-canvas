@@ -60,17 +60,12 @@ test('Claude’s caret follows what Claude types, in Claude’s own client', asy
   ).toBe('The studio may stop. The page keeps the text.');
 });
 
-test('the working passage stops pulsing under reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('the working passage holds still', async ({ page }) => {
   const path = await openDoc(page, DOC);
   await claudePresence(page, path, { status: 'Drafting Risks', from: 'The studio' });
   const working = page.locator('.dc-claude-working');
   await expect(working).toBeVisible();
   expect(await working.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  expect(await working.evaluate((el) => getComputedStyle(el).animationName)).toBe(
-    'dc-claude-pulse',
-  );
 });
 
 test('Claude’s presence, the status bar and the offline banner pass axe', async ({ page }) => {

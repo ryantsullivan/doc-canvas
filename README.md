@@ -360,7 +360,7 @@ its comments and suggestions.
 ## Good to know
 
 - **It runs on Windows, and on Linux with a 64-bit Intel or AMD processor.** Both are tested on every change.
-  For anything else there is an older version, described under [Install](#install).
+  There is no version for a Mac or for ARM Linux yet.
 - **It needs Node 20.19 or later.** The canvas runs without it, but the small scripts that tell Claude Code about
   your comments need it.
 - **Use a current browser on the same computer.** The tests use Chromium.

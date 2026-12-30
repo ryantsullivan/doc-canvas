@@ -18,7 +18,6 @@
   color: var(--color-text-muted);
   font-size: var(--size-xs);
   font-weight: 500;
-  letter-spacing: 0.02em;
 }
 .dc-outline-list {
   list-style: none;

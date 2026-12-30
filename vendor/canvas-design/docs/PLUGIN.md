@@ -75,6 +75,58 @@ out and built beside this repository, and also says when they have different ver
 "Saving several files" in [ARCHITECTURE.md](../engine/ARCHITECTURE.md). Every canvas whose file is a folder, or that
 keeps a second file beside it, has such a test.
 
+## The documentation site
+
+`node plugin/site.mjs <plugin's repository> --out <folder>` builds the site of a plugin: an overview, how to get
+started, a guide, a reference and help. All sites share these pages and one look, with the ground of the plugin's
+icon at the top. The README stays the source: its steps, features, commands, keys, files, limits and problems come
+from there. `site/site.json` in the plugin's repository adds a short line for each feature, something to ask for,
+and the part of each picture to show, wide and on a phone. A feature that is in only one of the two stops the build.
+With `--one-page` all pages are in one file, for showing a draft in private.
+
+`.github/workflows/site.yml` here builds the site for the plugin's GitHub Pages. A plugin's repository calls it from
+`.github/workflows/site.yml` of its own, and publishes what it built. Only that last job may write, and a pull request
+never runs it:
+
+```yaml
+name: Documentation site
+on:
+  pull_request:
+    paths: [README.md, 'site/**', 'assets/**', LICENSE, .github/workflows/site.yml]
+  push:
+    branches: [main]
+    paths: [README.md, 'site/**', 'assets/**', LICENSE, .github/workflows/site.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  site:
+    uses: ryantsullivan/canvas-design-system/.github/workflows/site.yml@<full commit>
+    with:
+      builder: <the same full commit>
+  publish:
+    name: Publish the site
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    concurrency:
+      group: pages
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
+```
+
+The owner turns it on once per repository: Settings, Pages, and "GitHub Actions" as the source. The site is then at
+`https://<owner>.github.io/<plugin>/`. The commit is written out, so nothing that changes here changes a site before
+its repository takes the new commit.
+
 ## The engine
 
 - `scripts/` holds three files: `<name>-engine`, a few lines of shell, `<name>-engine-linux` and

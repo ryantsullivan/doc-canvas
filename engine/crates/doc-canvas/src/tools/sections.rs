@@ -176,11 +176,11 @@ async fn write(
                 blocks.len()
             ));
         }
-        let node = page.node()?;
-        let place = find_block(&node, block.attrs().text("bid"));
-        working
-            .at(place
-                .map(|(at, block)| (at + 1, (at + block.size()).saturating_sub(1).max(at + 1))));
+        // Another Claude may write above it at the same time.
+        working.at(page.live.cursor_of(|doc| {
+            let (at, block) = find_block(doc, block.attrs().text("bid"))?;
+            Some((at + 1, (at + block.size()).saturating_sub(1).max(at + 1)))
+        }));
     }
     Ok(())
 }

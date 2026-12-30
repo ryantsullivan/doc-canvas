@@ -14,7 +14,7 @@ test('a new doc has the name it was given, and the first words go below it', asy
   await expectMarkdown(page, `garden-club-budget-${id}.md`, (md) =>
     expect(md).toBe(`# Garden Club budget ${id}\n\nSeeds first.\n`),
   );
-  await expect(page).toHaveTitle(`Garden Club budget ${id} · doc-canvas`);
+  await expect(page).toHaveTitle(`Garden Club budget ${id}`);
 });
 
 test('typing in a doc from a template replaces its first hint', async ({ page }) => {
@@ -65,11 +65,11 @@ test('a doc with content does not take the focus', async ({ page }) => {
 
 test('the tab follows the first heading', async ({ page }) => {
   await openDoc(page, '# Plan\n\nText.\n');
-  await expect(page).toHaveTitle('Plan · doc-canvas');
+  await expect(page).toHaveTitle('Plan');
   await page.locator('.dc-prose h1').click();
   await page.keyboard.press('End');
   await page.keyboard.type(' B');
-  await expect(page).toHaveTitle('Plan B · doc-canvas');
+  await expect(page).toHaveTitle('Plan B');
 });
 
 test('text pasted from other editors keeps its bold, italic and struck words', async ({ page }) => {

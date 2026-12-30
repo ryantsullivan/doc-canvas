@@ -78,7 +78,7 @@ test('shows the connection state and Claude’s status line', async ({ page }) =
   const path = await openDoc(page, '## Risks\n\nSome risk.\n');
   await expect(page.locator('.dc-connection')).toHaveText(/Saved/);
   await claudePresence(page, path, { status: 'Drafting Risks' });
-  await expect(page.locator('.dc-statusbar')).toContainText('AI·Drafting Risks');
+  await expect(page.locator('.dc-statusbar')).toContainText('AIDrafting Risks');
 });
 
 test('the bars come back when the person pauses, without the mouse', async ({ page }) => {

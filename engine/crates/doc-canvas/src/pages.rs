@@ -290,12 +290,11 @@ impl Page<'_> {
         let title = Look { size: 13.6, bold: true, colour, ..look };
         let name = ["Note", "Tip", "Important", "Warning", "Caution"][at];
         let words = self.words_of(name, title);
-        self.lines(words, left + 19.0, right - 16.0, title, 1.2);
+        self.lines(words, left + 16.0, right - 16.0, title, 1.2);
         self.y += 5.4;
-        self.blocks(inside, left + 19.0, right - 16.0, look);
+        self.blocks(inside, left + 16.0, right - 16.0, look);
         self.y += 11.0;
-        self.ground(left, right, top, colour, 0.07, 6.0);
-        self.ground(left, left + 3.0, top, colour, 1.0, 0.0);
+        self.ground(left, right, top, colour, 0.09, 6.0);
     }
 
     fn list(&mut self, list: &Node, left: f32, right: f32, look: Look) {
