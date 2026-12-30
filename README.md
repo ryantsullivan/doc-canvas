@@ -11,31 +11,36 @@ up control of the text or the file.
 
 ## Install
 
-Clone the `release` branch, which holds the finished plugin, into Claude Code's skills folder. It then
-loads in every session:
-
 ```sh
-git clone --branch release --depth 1 https://github.com/ryantsullivan/doc-canvas "$HOME/.claude/skills/doc-canvas"
+claude plugin marketplace add ryantsullivan/canvas-suite
+claude plugin install doc-canvas@canvas-suite
 ```
 
-The same line works in PowerShell on Windows. To check it, run `claude plugin list`: it shows
-`doc-canvas@skills-dir` as loaded.
+Then start Claude Code, or restart it. The first line adds [canvas-suite](https://github.com/ryantsullivan/canvas-suite),
+the list that the canvas plugins are installed from, and is needed only once. To check the installation, run
+`claude plugin list`: it shows `doc-canvas@canvas-suite` as enabled.
 
 You need Windows, or Linux on a 64-bit Intel or AMD computer, with
 [Claude Code](https://code.claude.com/docs/en/overview), Git and Node 20.19 or later. There is nothing to build, and the plugin fetches nothing from the network when it runs.
 
-Without GitHub, copy a folder that holds the plugin to the same place. To try it in one session only, keep
-the folder anywhere and name it when you start Claude Code: `claude --plugin-dir <folder>`.
-
-To update, close Claude Code, pull the folder you cloned, and start Claude Code again. Windows cannot replace
-the plugin while a session uses it.
+To update later, run these two, then restart Claude Code:
 
 ```sh
-git -C "$HOME/.claude/skills/doc-canvas" pull
-claude
+claude plugin marketplace update canvas-suite
+claude plugin update doc-canvas@canvas-suite
 ```
 
-To remove the plugin, delete that folder. Your documents are not in it.
+Or have it update by itself: type `/plugin` in Claude Code, open **Marketplaces**, choose canvas-suite and turn on
+auto-update.
+
+If you installed it before by cloning it into Claude Code's skills folder, remove that copy first, so that you do not
+have two. Close Claude Code, delete the folder `.claude/skills/doc-canvas` in your home folder, then install as above.
+
+Without GitHub, copy a folder that holds the plugin to `.claude/skills/doc-canvas` in your home folder. To try it in
+one session only, keep the folder anywhere and name it when you start Claude Code: `claude --plugin-dir <folder>`.
+
+To remove the plugin, run `claude plugin uninstall doc-canvas@canvas-suite`. Your documents are not in it, so they
+stay as they are.
 
 ## Your first document
 
@@ -427,7 +432,7 @@ comments cannot wake it: send any message there, or run `/doc-canvas:watch`.
 for each one in the canvas. The file is not changed until you do.
 
 **Claude Code says it has no doc-canvas tools.** Run `/mcp` in Claude Code and look for the `studio` server. If
-it is missing, check `claude plugin list` and that you cloned the `release` branch. If it failed, check that
+it is missing, check that `claude plugin list` shows doc-canvas as enabled, and [install it](#install) if not. If it failed, check that
 your computer is one the plugin [runs on](#good-to-know). Start Claude Code again after any change.
 
 <!-- source-only -->
