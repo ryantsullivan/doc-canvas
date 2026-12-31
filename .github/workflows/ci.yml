@@ -66,6 +66,8 @@ jobs:
       - run: pnpm test
       - name: Evals dry run
         run: node scripts/check-evals.mjs .
+      # names.yml looks at commit messages and pull requests too. This one is here as well so that nothing is
+      # released with a name in a file.
       - name: Names that must stay out
         run: node scripts/plugin.mjs names
         env: { FORBIDDEN_TERMS: '${{ secrets.FORBIDDEN_TERMS }}' }
