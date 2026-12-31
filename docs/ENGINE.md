@@ -72,6 +72,11 @@ anything else.
 - A push to a pull request runs only lint, types and unit tests on GitHub. When it is ready, with `main` merged
   into it once, give it the label `ready to merge`: that runs the slow checks. `Everything has passed` fails
   until all of them have. Merge only when it is green.
+- It also fails when the plugin changed after somebody last held the README against it, since the documentation site is
+  made from the README. `node scripts/plugin.mjs readme` says what to look at and how to note it, in
+  `docs/readme-review.json`. The release workflow looks at that note again.
+- `names.yml` looks for names that must stay out, in files, commit messages and pull requests. The list is in the secret
+  `FORBIDDEN_TERMS`, and `vendor/canvas-design/docs/PLUGIN.md` says what it holds.
 - A check is not run again for files that it passed with. So after the merge `main` takes over the results and
   the plugin of the pull request, unless `main` had changed meanwhile. `scripts/ci-plan.mjs` says which files
   each check depends on.

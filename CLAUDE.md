@@ -45,6 +45,8 @@ stdio MCP server and the web canvas on 127.0.0.1; every document stays a plain M
   `pnpm vitest run packages/core/test/engine-schema.test.ts --update`.
 - The checks on GitHub take a while. Test here first, and add the label `ready to merge` only when nothing is left to
   push: it runs the slow checks. Merge when `Everything has passed` is green (`docs/ENGINE.md`).
+- Before that label, run `node scripts/plugin.mjs readme`, hold `README.md` and `site/site.json` against what it lists,
+  and commit the note that it asks for. It says when there is nothing to do. Without the note nothing is merged or released.
 - When a PR completes a line of `docs/PARITY.md`, tick it in the same PR.
 - Write user-facing copy in plain, calm sentences; no exclamation marks in the UI.
 - Keep the repo generic: no company, client, product-environment or internal tool names anywhere

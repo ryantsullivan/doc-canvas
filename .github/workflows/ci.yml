@@ -66,6 +66,8 @@ jobs:
       - run: pnpm test
       - name: Evals dry run
         run: node scripts/check-evals.mjs .
+      # names.yml looks at commit messages and pull requests too. This one is here as well so that nothing is
+      # released with a name in a file.
       - name: Names that must stay out
         run: node scripts/plugin.mjs names
         env: { FORBIDDEN_TERMS: '${{ secrets.FORBIDDEN_TERMS }}' }
@@ -357,6 +359,10 @@ jobs:
       - run: node scripts/ci-plan.mjs --done
         env:
           NEEDS: ${{ toJSON(needs) }}
+      # The site is made from the README, so nothing is released before somebody held it against the changes.
+      - name: The README was looked at since the plugin last changed
+        if: github.event_name == 'push' || contains(github.event.pull_request.labels.*.name, 'ready to merge')
+        run: node scripts/plugin.mjs readme --check
       # The release workflow looks for the plugin in the run on main.
       - if: github.event_name == 'push' && needs.plan.outputs.plugin == 'passed'
         uses: actions/download-artifact@v4
