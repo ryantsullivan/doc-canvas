@@ -338,7 +338,6 @@ Ask AI `Cmd Option K`, and to undo the AI's last change `Cmd Option Z`.
 | `Alt A`              | Ask AI about the selection                    |
 | `Alt Z`              | Undo the AI's last change                     |
 | `Ctrl Alt .`         | Next suggestion                               |
-| `Ctrl Alt Enter`     | Accept the suggestion                         |
 | `Ctrl Alt Shift S`   | Switch between Editing and Suggesting         |
 | `Ctrl Alt Enter`     | Accept the suggestion at the cursor           |
 | `Ctrl Alt Backspace` | Reject the suggestion at the cursor           |
@@ -347,12 +346,14 @@ Ask AI `Cmd Option K`, and to undo the AI's last change `Cmd Option Z`.
 
 For a document at `docs/plan.md`:
 
-| Path                | What it holds                                                                                                                    | Commit it |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| `docs/plan.md`      | The document. Open suggestions are not in it.                                                                                    | Yes       |
-| `docs/plan.canvas/` | Comments, open suggestions, diagrams and the sources of facts, made when there are any. Its `exports/` folder is ignored by git. | Yes       |
-| `writing-style.md`  | The rules that you agreed to for how the AI writes, made when there are any.                                                     | Yes       |
-| `.doc-canvas/`      | Running state, snapshots, your settings and the documents you delete in the canvas. It is ignored by git.                        | No        |
+| Path                | What it holds                                                                                                                                                              | Commit it |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `docs/plan.md`      | The document. Open suggestions are not in it.                                                                                                                              | Yes       |
+| `docs/plan.canvas/` | Comments, open suggestions, diagrams and the sources of facts, made when there are any. Its `exports/` folder is ignored by git.                                           | Yes       |
+| `writing-style.md`  | The rules that you agreed to for how the AI writes, made when there are any.                                                                                               | Yes       |
+| `.doc-canvas/`      | Running state, snapshots, your settings and the documents you delete in the canvas. It is ignored by git.                                                                  | No        |
+| `.canvas-engine/`   | What the canvas plugins share, such as copies of the files that you give the AI. Those go after about 30 days, unless something may still need them. It is ignored by git. | No        |
+| `sources/`          | The files that you give the AI, when you choose to keep them in the project.                                                                                               | Yes       |
 
 The Markdown is ordinary: callouts are GitHub alerts, toggles are `<details>`, and diagrams show as
 images on GitHub. Anything the editor does not know is kept exactly as it was. Opening a file changes

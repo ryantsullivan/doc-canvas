@@ -6,8 +6,9 @@
  *   node scripts/plugin.mjs notices [--check]   the licences of what is built in, in THIRD-PARTY-NOTICES.txt
  *   node scripts/plugin.mjs advisories          security notices for what is built in; needs a network
  *   node scripts/plugin.mjs names [--stdin]     names that must stay out of the repository (FORBIDDEN_TERMS)
+ *   node scripts/plugin.mjs readme              whether the README was looked at since the last change (docs/readme-review.json)
  *
- * People install doc-canvas by cloning its release branch, and its programs are in `dist/engine/`. So it keeps
+ * canvas-suite installs doc-canvas from its release branch, and its programs are in `dist/engine/`. So it keeps
  * its own scripts for putting the plugin together, trying it and publishing it.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -16,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { checkAdvisories } from '../vendor/canvas-design/plugin/advisories.mjs';
 import { checkNames } from '../vendor/canvas-design/plugin/names.mjs';
 import { notices } from '../vendor/canvas-design/plugin/notices.mjs';
+import { reviewReadme } from '../vendor/canvas-design/plugin/readme.mjs';
 
 const repo = fileURLToPath(new URL('..', import.meta.url));
 const file = join(repo, 'THIRD-PARTY-NOTICES.txt');
@@ -69,7 +71,8 @@ export function allNotices() {
 async function run([script, ...options]) {
   if (script === 'advisories') return checkAdvisories(canvas);
   if (script === 'names') return checkNames(repo, options);
-  if (script !== 'notices') throw new Error('Say which: notices, advisories or names');
+  if (script === 'readme') return reviewReadme(repo, options);
+  if (script !== 'notices') throw new Error('Say which: notices, advisories, names or readme');
   const now = allNotices();
   if (!options.includes('--check')) {
     writeFileSync(file, now);
